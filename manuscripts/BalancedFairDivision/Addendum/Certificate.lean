@@ -1,0 +1,17 @@
+import BalancedFairDivision.Addendum.Headlines.CakeIdentical
+import BalancedFairDivision.Addendum.Headlines.CakeQueryLower
+import BalancedFairDivision.Addendum.Headlines.CakeQueryUpperQueries
+import BalancedFairDivision.Addendum.Headlines.CommonLower
+import BalancedFairDivision.Addendum.Headlines.HeterogeneousLower
+import BalancedFairDivision.Addendum.Headlines.ItemsIdentical
+import BalancedFairDivision.Addendum.Headlines.ItemsSmall
+import BalancedFairDivision.Addendum.Headlines.ItemsThree
+import BalancedFairDivision.Addendum.Headlines.ItemsTwo
+import BalancedFairDivision.Addendum.Headlines.QueryUpper
+import BalancedFairDivision.Addendum.Headlines.QueryUpperComplete
+import BalancedFairDivision.Addendum.Headlines.QueryUpperHeterogeneousThree
+import BalancedFairDivision.Addendum.Headlines.QueryUpperHeterogeneousTwo
+import BalancedFairDivision.Addendum.Headlines.TwoAgent
+import BalancedFairDivision.Addendum.TwoAgentRuntime
+
+/-! Lean certificate for the headlines of the Balanced Fair Division addendum. -/

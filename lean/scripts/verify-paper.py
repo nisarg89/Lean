@@ -59,7 +59,7 @@ def main():
             primary = ['lake', 'lean', paper['audit_file']]
             if audit_args: primary.extend(['--', *audit_args])
         else:
-            primary = ['lake', 'env', 'lean', paper['audit_file']]
+            primary = ['lake', 'env', 'lean', *audit_args, paper['audit_file']]
         run(primary, logs / 'axioms.log')
         checker = [sys.executable, str(ROOT / paper['audit_checker']), str(logs / 'axioms.log'),
                    '--expected', str(ROOT / paper['endpoints'])]

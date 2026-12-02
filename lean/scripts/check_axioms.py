@@ -17,12 +17,12 @@ REPORT = re.compile(
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 
 
-def check(log_path, expected_path):
+def check(log_path, expected_path, *, expected_count=47):
     expected = json.loads(expected_path.read_text(encoding="utf-8"))
-    if (not isinstance(expected, list) or len(expected) != 47
+    if (not isinstance(expected, list) or len(expected) != expected_count
             or any(not isinstance(name, str) or not name for name in expected)
-            or len(set(expected)) != 47):
-        raise ValueError("expected-endpoints.json must contain 47 distinct names")
+            or len(set(expected)) != expected_count):
+        raise ValueError(f"{expected_path.name} must contain {expected_count} distinct names")
 
     text = ANSI.sub("", log_path.read_text(encoding="utf-8"))
     reports = list(REPORT.finditer(text))
@@ -48,7 +48,7 @@ def check(log_path, expected_path):
         issues.append("audit log contains a compiler error")
     if issues:
         raise ValueError("\n".join(issues))
-    print("Axiom audit OK: all 47 expected endpoints; only propext, Classical.choice, Quot.sound.")
+    print(f"Axiom audit OK: all {expected_count} expected endpoints; only propext, Classical.choice, Quot.sound.")
 
 
 def main():
