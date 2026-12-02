@@ -42,9 +42,9 @@ Both randomized lower bounds allow adaptive queries and require success probabil
 
 ## Reusable models and external results formalized
 
-**Cake-cutting model.** The Robertson–Webb model represents an agent's valuation by a finite atomless measure on the unit interval. It defines evaluation and cut queries, proves that every feasible cut has a truthful answer, and allows the choice among truthful answers to depend on the history. The balanced-division results use probability valuations. For these proofs the library also supports deterministic protocols that can ask an infeasible cut and receive a distinguished reply. [Shared cake model](../../Library/FairDivision/Cake.lean) · [Interval measures and cuts](../../Library/FairDivision/Cake/Geometry/MeasureIntervals.lean) · [Deterministic protocols](../../Library/FairDivision/Cake/RobertsonWebb.lean)
+**Cake-cutting model.** The Robertson–Webb model represents an agent's valuation by a finite atomless measure on the unit interval. It defines evaluation and cut queries, proves that every feasible cut has a truthful answer, and allows the choice among truthful answers to depend on the history. The balanced-division query results use probability valuations. For these proofs the library also supports deterministic protocols that can ask an infeasible cut and receive a distinguished reply. [Shared cake model](../../Library/FairDivision/Cake.lean) · [Interval measures and cuts](../../Library/FairDivision/Cake/Geometry/MeasureIntervals.lean) · [Deterministic protocols](../../Library/FairDivision/Cake/RobertsonWebb.lean)
 
-**Canonical cake-cutting protocols.** The shared Even–Paz protocol gives each of $n$ agents one interval using at most $2n\lceil\log_2 n\rceil$ evaluation and cut queries. For ordinary cake each agent receives at least $1/n$ of her own total value. For burnt cake she incurs at most $1/n$ of her own total cost. The proof works for every legal choice of cut replies, including when an agent values the entire cake at zero. This implementation comes from the companion formalization of *Proportional Cake Cutting in Linear Expected Queries*. [Even–Paz algorithm and bound](../../Library/FairDivision/Cake/Algorithms/EvenPaz.lean) · [Protocol correctness](../../Library/FairDivision/Cake/Algorithms/EvenPazController.lean)
+**Canonical cake-cutting protocols.** The shared Even–Paz protocol returns a connected proportional division for $n$ agents using at most $2n\lceil\log_2 n\rceil$ evaluation and cut queries. For ordinary cake each agent receives at least $1/n$ of her own total value. For burnt cake she incurs at most $1/n$ of her own total cost. The proof works for every legal choice of cut replies, including when an agent values the entire cake at zero. This implementation comes from the companion formalization of *Proportional Cake Cutting in Linear Expected Queries*. [Even–Paz algorithm and bound](../../Library/FairDivision/Cake/Algorithms/EvenPaz.lean) · [Protocol correctness](../../Library/FairDivision/Cake/Algorithms/EvenPazController.lean)
 
 **Constrained necklace splitting.** Lean proves the case of Jojić, Panina, and Živaljević’s Theorem 6.14 used by the addendum, with length as the single measure. For a prime-power number of agents, closed favorite sets that cover the configuration space and respect relabeling admit an equal-length division assigning everyone a favorite. Each share has at most two intervals and the division uses at most $2n-2$ cuts. The library also proves the version for continuous equivariant scores on equal-length configurations. [Lean statement and proof](../../Library/FairDivision/Topology/ConstrainedNecklace/FavoriteMatching.lean) · [JPZ, Theorem 6.14](https://arxiv.org/pdf/1907.09740#page=20)
 
@@ -67,11 +67,10 @@ The manuscript and addendum have independent certificate entry points. The manus
 
 ## Restore the compiled proofs
 
-For Linux x86-64 with Lean 4.35.0, check out the source revision attached to the [manuscript and addendum release](https://github.com/nisarg89/Lean/releases/tag/balanced-fair-division-addendum-20261202). Download its three Lake cache archives and `SHA256SUMS` into one directory. The restore requires compiled artifacts for the nine Git packages in the dependency lock, including Mathlib, and for the vendored topology package. From a fresh checkout, run the following from `lean/` to fetch the pinned Mathlib cache and build the vendored topology library.
+For Linux x86-64 with Lean 4.35.0, check out the source revision attached to the [manuscript and addendum release](https://github.com/nisarg89/Lean/releases/tag/balanced-fair-division-addendum-20261202). Download the four Lake cache archives and `SHA256SUMS` into one directory. They contain the pinned vendored topology library, shared fair-division library, original manuscript, and addendum. From `lean/` in a fresh checkout, fetch the cache for Mathlib and the other pinned Git dependencies.
 
 ```sh
 lake exe cache get
-lake build @dkgm_topology_source/RequestProject
 ```
 
 The [earlier manuscript release](https://github.com/nisarg89/Lean/releases/tag/balanced-fair-division-932c28c) provides the cache for that earlier source revision.
@@ -87,12 +86,16 @@ cd lean
 bf_cache_tmp=$(mktemp -d)
 export LAKE_ARTIFACT_CACHE=true
 export LAKE_CACHE_DIR="$bf_cache_tmp/cache"
+mkdir "$bf_cache_tmp/topology"
+tar -xf "$asset_dir/dkgm-topology-source-cache-lean-4.35.0.tar" -C "$bf_cache_tmp/topology"
+lake cache unstage "$bf_cache_tmp/topology" dkgm_topology_source
 for package in fairdivision balanced-fair-division balanced-fair-division-addendum; do
   mkdir "$bf_cache_tmp/$package"
   tar -xf "$asset_dir/$package-cache-lean-4.35.0.tar" -C "$bf_cache_tmp/$package"
   lake cache unstage "$bf_cache_tmp/$package"
 done
-lake --no-cache --rehash --no-build build +FairDivision.BF.Certificate +BalancedFairDivision.Addendum.Certificate
+lake --no-cache --rehash --no-build build @dkgm_topology_source/RequestProject \
+  FairDivision +FairDivision +FairDivision.BF.Certificate +BalancedFairDivision.Addendum.Certificate
 python3 scripts/verify-paper.py BF --skip-cache
 python3 scripts/verify-paper.py BFAddendum --skip-cache
 )
