@@ -1,0 +1,14 @@
+import BalancedFairDivision.Addendum.HeterogeneousRandomTranscript
+import FairDivision.Query.MembershipExposure
+
+/-! Compatibility names for the addendum proofs. -/
+
+namespace FairDivision.BF.Addendum.HeterogeneousRandomExposure
+
+export FairDivision.Query.MembershipExposure (prefixFiber sum_prefixFiber mean mean_indicator mean_le_of_prefix hitCount expected_hits_le
+  markov_hitCount exposure_markov_bound heavy_agents_le hitCount_eq_card_hitAgents exposure_bounds_of_prefix
+  answerHistory answerHistory_eq_iff membershipAnswer membershipBatches membership_replay
+  prefixFiber_eq_transcriptFiber countingLaw_prefix_unhitRow card_remaining_bound countingLaw_prefix_firstHit_le
+  eligibleHit eligibleHit_targets_injOn membership_exposure_bounds)
+
+end FairDivision.BF.Addendum.HeterogeneousRandomExposure

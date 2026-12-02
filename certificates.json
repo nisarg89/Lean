@@ -80,6 +80,26 @@
         "-Ddebug.proofAsSorry=false",
         "-Ddebug.skipKernelTC=false"
       ]
+    },
+    "BFAddendum": {
+      "title": "Balanced Fair Division: Addendum",
+      "reader": "manuscripts/BalancedFairDivision/README.md",
+      "status": "build-and-axiom-audit-passed",
+      "regression_required": true,
+      "target": "BalancedFairDivision.Addendum.Certificate",
+      "audit_file": "../manuscripts/BalancedFairDivision/Addendum/CertificateAudit.lean",
+      "endpoints": "lean/verification/bf-addendum-endpoints.json",
+      "audit_checker": "lean/scripts/check-bf-addendum-audit.py",
+      "comparator": "lean/ComparatorChallenges/BFAddendumRegression.json",
+      "semantic_baseline": null,
+      "audit_lean_args": [
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-Ddebug.byAsSorry=false",
+        "-Ddebug.proofAsSorry=false",
+        "-Ddebug.skipKernelTC=false"
+      ]
     }
   }
 }

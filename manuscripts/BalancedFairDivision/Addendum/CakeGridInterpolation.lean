@@ -1,0 +1,13 @@
+import BalancedFairDivision.Addendum.CakeQueryModel
+import FairDivision.Cake.GridInterpolation
+
+/-! Compatibility names for the addendum proofs. -/
+
+namespace FairDivision.BF.Addendum.CakeGridInterpolation
+
+export FairDivision.Cake.GridInterpolation (grid grid_monotone interpolate continuous_interpolate monotone_interpolate interpolate_on_cell
+  interpolate_at_grid interpolate_grid_value exists_interpolated_cut interpolatedValuation
+  interpolatedValuation_value interpolate_strictly_inside_cell original_cut_matches_target
+  exists_original_cut_matching_target grid_width_le interior_grid_count query_count_le)
+
+end FairDivision.BF.Addendum.CakeGridInterpolation

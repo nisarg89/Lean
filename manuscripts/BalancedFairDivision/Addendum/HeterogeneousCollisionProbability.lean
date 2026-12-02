@@ -1,0 +1,11 @@
+import FairDivision.Probability.UniformCollisions
+
+/-! Compatibility names for the addendum proofs. -/
+
+namespace FairDivision.Addendum.HeterogeneousCollisionProbability
+
+export FairDivision.Probability.UniformCollisions (average probability_ge_of_second_moment covariance_nonpos_of_conditional probability_ge_of_pairwise
+  average_powersetCard_mono collision collision_covariance_nonpos collision_probability_ge
+  average_indicator_eq_uniformOfFinset collision_probability_ge_uniform)
+
+end FairDivision.Addendum.HeterogeneousCollisionProbability

@@ -1,0 +1,14 @@
+import BalancedFairDivision.Addendum.WitnessTableSearch
+import FairDivision.Query.RestrictedWitnessSearch
+
+/-! Compatibility names for the addendum proofs. -/
+
+namespace FairDivision.BF.Addendum
+
+export FairDivision.Query (restrictedQueryBundles card_restrictedQueryBundles card_restrictedQueryRows RestrictedWitnessFeasible
+  restrictedWitnessFeasible_of_items_le_agents searchRestrictedQueryRows searchRestrictedQueryCommon
+  searchRestrictedQueryRows_spec queryUpper_common queryUpper_heterogeneous_two
+  queryUpper_heterogeneous_three queryUpper_common_counted queryUpper_rows_counted
+  queryUpper_common_vs_rows_counted)
+
+end FairDivision.BF.Addendum

@@ -1,0 +1,35 @@
+{
+  "challenge_module": "ComparatorChallenges.BFAddendumRegressionBaseline",
+  "solution_module": "BalancedFairDivision.Addendum.Certificate",
+  "theorem_names": [
+    "FairDivision.BF.Headlines.cake_identical",
+    "FairDivision.BF.Headlines.items_identical",
+    "FairDivision.BF.Headlines.items_two",
+    "FairDivision.BF.Addendum.HeterogeneousTwoRestrictedWitnesses.two_deletion_restricted_witnesses",
+    "FairDivision.BF.Headlines.items_three",
+    "FairDivision.BF.Addendum.ItemsThreeWitnessFeasibility.three_interval_restricted_witnesses",
+    "FairDivision.BF.Headlines.query_upper_identical_unconditional",
+    "FairDivision.BF.Headlines.query_upper_heterogeneous_two_unconditional",
+    "FairDivision.BF.Headlines.query_upper_heterogeneous_three_unconditional",
+    "FairDivision.BF.Headlines.query_upper_unconditional",
+    "FairDivision.BF.Headlines.query_upper_heterogeneous",
+    "FairDivision.BF.Headlines.two_agent",
+    "FairDivision.BF.Addendum.twoAgent_encoded",
+    "FairDivision.BF.Headlines.common_lower",
+    "FairDivision.BF.Headlines.heterogeneous_lower_deterministic",
+    "FairDivision.BF.Headlines.heterogeneous_lower_randomized",
+    "FairDivision.BF.Headlines.cake_query_upper",
+    "FairDivision.BF.Headlines.CakeQueryUpperQueries.cake_query_upper_queries",
+    "FairDivision.BF.Headlines.cake_query_lower",
+    "FairDivision.BF.Headlines.items_small",
+    "FairDivision.BF.Addendum.ItemsSmall.items_small_two_agents",
+    "FairDivision.BF.Addendum.SmallThreeAllItems.three_agents_all_m",
+    "FairDivision.BF.Addendum.FourAgentTorusFamily.four_agents_balanced_two_interval_ef11"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

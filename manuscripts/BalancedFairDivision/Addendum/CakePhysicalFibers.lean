@@ -1,0 +1,13 @@
+import BalancedFairDivision.Addendum.CakePhysicalPieces
+import FairDivision.Cake.EndpointFibers
+
+/-! Compatibility names for the addendum proofs. -/
+
+namespace BalancedFairDivision.Addendum.CakePhysicalFibers
+
+export FairDivision.Cake.EndpointFibers (Ends Ordered length intervalUnion sortWithDouble continuous_sortWithDouble
+  isPathConnected_sortWithDouble sortWithDouble_spec Separated separated_unique endpointFiber
+  endpointFiber_eq_singleton endpointFiber_eq_sortWithDouble isPathConnected_endpointFiber
+  physicalFiber isPathConnected_physicalFiber joinedIn_physicalFiber)
+
+end BalancedFairDivision.Addendum.CakePhysicalFibers
