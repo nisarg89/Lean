@@ -39,7 +39,7 @@ private theorem valuation_measure_eq {f : Point → ℝ} (hc : Continuous f) (hm
     rw [stieltjes_interval, show clamp 0 = leftEndpoint from clamp_coe leftEndpoint,
       show clamp 1 = rightEndpoint from clamp_coe rightEndpoint, hn.1, hn.2, sub_zero,
       ENNReal.ofReal_one]
-  change (stieltjes hc hm).measure.restrict (Icc 0 1) = _
+  simp only [valuation, FairDivision.Cake.Valuation.measure_ofRealMeasure]
   apply Measure.restrict_eq_self_of_ae_mem
   rw [ae_iff]
   change (stieltjes hc hm).measure (Icc 0 1)ᶜ = 0
