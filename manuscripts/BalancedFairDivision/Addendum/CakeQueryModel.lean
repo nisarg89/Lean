@@ -6,11 +6,11 @@ namespace FairDivision.BF.Addendum.CakeQueryModel
 
 open Set
 
-export FairDivision.Cake (Point length Valuation Profile
+export FairDivision.Cake (Point length Valuation
   Valuation.value Valuation.value_nonneg Valuation.value_self Valuation.value_cake Valuation.value_mono
   Valuation.value_add Valuation.continuousOn_cumulative Valuation.continuousOn_reverse
   Valuation.cut_exists Valuation.reverse_cut_exists)
-export FairDivision.Cake.RobertsonWebb (Query IsCut History Protocol Oracle exists_valid_oracle
+export FairDivision.Cake.RobertsonWebb (Profile Query IsCut History Protocol Oracle exists_valid_oracle
   Query.Reply Query.Valid Query.cut_feasible_iff Query.exists_valid
   Query.eval Query.cut Oracle.Valid Protocol.advance Protocol.run Protocol.HaltsAt Protocol.Terminates)
 

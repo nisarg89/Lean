@@ -1,4 +1,5 @@
 import FairDivision.Topology.OrderedIntervalPacking.FixedMinimum
+import FairDivision.Topology.FiniteOrderComplex.Restriction
 import FairDivision.Topology.NerveConnectivity.NullHomotopyZero
 import FairDivision.Topology.NerveConnectivity.OperationalOpenCoverGluing
 
@@ -9,7 +10,7 @@ set_option autoImplicit false
 namespace FairDivision.Topology.OrderedIntervalPacking.PackingConnectivity
 
 open FairDivision.Topology.OrderedIntervalPacking.Spec FairDivision.Topology.OrderedIntervalPacking.FixedMinimum
-open FairDivision.Topology.NerveConnectivity
+open FairDivision.Topology.FiniteOrderComplex FairDivision.Topology.NerveConnectivity
 open scoped BigOperators
 
 theorem packingComplex_noPairs (m k : ℕ) {columns : ℕ} (problem : PackingSpec columns)

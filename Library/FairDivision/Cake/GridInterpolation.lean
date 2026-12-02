@@ -170,7 +170,7 @@ noncomputable def interpolatedValuation (valuation : Valuation) {cells : ℕ}
       interpolate_at_grid positive le_rfl (valuation.value 0)
   have hfull : stieltjes.measure (Icc (0 : ℝ) 1) = 1 := by
     simp only [stieltjes, stieltjes_interval, hzero, hone, sub_zero, ENNReal.ofReal_one]
-  refine ⟨stieltjes.measure.restrict (Icc 0 1), ⟨?_⟩, ⟨?_⟩, ?_⟩
+  refine Valuation.ofRealMeasure (stieltjes.measure.restrict (Icc 0 1)) ⟨?_⟩ ⟨?_⟩ ?_
   · simpa only [Measure.restrict_apply_univ] using hfull
   · intro point
     have hsingle : stieltjes.measure {point} = 0 := by
@@ -183,8 +183,7 @@ theorem interpolatedValuation_value (valuation : Valuation) {cells : ℕ} (posit
     {left right : ℝ} (hleft : 0 ≤ left) (ordered : left ≤ right) (hright : right ≤ 1) :
     (interpolatedValuation valuation positive).value left right =
       interpolate cells (valuation.value 0) right - interpolate cells (valuation.value 0) left := by
-  change ((asStieltjes cells (valuation_cumulative_monotone valuation)).measure.restrict
-    (Icc 0 1)).real (Icc left right) = _
+  simp only [Valuation.value, interpolatedValuation, Valuation.measure_ofRealMeasure]
   rw [Measure.real, Measure.restrict_eq_self _ (Icc_subset_Icc hleft hright), stieltjes_interval,
     ENNReal.toReal_ofReal (sub_nonneg.mpr
       (monotone_interpolate cells (valuation_cumulative_monotone valuation) ordered))]

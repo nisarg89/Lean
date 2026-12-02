@@ -17,14 +17,12 @@ namespace FairDivision.BF.Addendum.CakeQueryLowerRejection
 open MeasureTheory Set CakeQueryModel CakeQueryLowerHeadline
 
 /-- The uniform valuation on the cake, as a sixteen-agent identical profile. -/
-noncomputable def uniform : Valuation where
-  measure := volume.restrict (Icc (0 : ℝ) 1)
-  probability := ⟨by simp⟩
-  atomless := ⟨fun x => by
-    rw [Measure.restrict_apply (measurableSet_singleton x)]
-    exact measure_mono_null inter_subset_left (measure_singleton x)⟩
-  full := by
-    rw [Measure.restrict_apply measurableSet_Icc, inter_self, Real.volume_Icc]
+noncomputable def uniform : Valuation := by
+  refine FairDivision.Cake.Valuation.ofRealMeasure (volume.restrict (Icc (0 : ℝ) 1))
+    ⟨by simp⟩ ⟨fun x => ?_⟩ ?_
+  · rw [Measure.restrict_apply (measurableSet_singleton x)]
+    exact measure_mono_null inter_subset_left (measure_singleton x)
+  · rw [Measure.restrict_apply measurableSet_Icc, inter_self, Real.volume_Icc]
     simp
 
 /-- The identical profile: every agent has the uniform valuation. -/
@@ -42,7 +40,7 @@ def RejectionRequirement (ε : ℝ) (profile : Profile (Fin 16)) (d : Division 1
 
 theorem uniform_measure_apply (s : Set ℝ) :
     uniform.measure s = volume (s ∩ Icc (0 : ℝ) 1) := by
-  change (volume.restrict (Icc (0 : ℝ) 1)) s = _
+  simp only [uniform, FairDivision.Cake.Valuation.measure_ofRealMeasure]
   rw [Measure.restrict_apply' measurableSet_Icc]
 
 theorem equalBlock_subset (i : Fin 16) : equalBlocks i ⊆ Icc (0 : ℝ) 1 := by

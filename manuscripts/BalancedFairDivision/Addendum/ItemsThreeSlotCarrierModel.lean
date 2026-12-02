@@ -6,8 +6,9 @@ import FairDivision.Topology.NerveConnectivity.BarycentricSubdivision
 
 set_option autoImplicit false
 
-namespace FairDivision.Topology.EquivariantCarrier
+namespace FairDivision.BF.Addendum.ItemsThreeCarrierFilling
 
+open FairDivision.Topology.EquivariantCarrier
 open FairDivision.Topology.NerveConnectivity
 open FairDivision.Topology.ConstrainedNecklace.Configuration
 open FairDivision.Topology.ConstrainedNecklace.FullLabelFaces FairDivision.Topology.FiniteOrderComplex ItemsThreeSlotAction ItemsThreeSlotTarget
@@ -110,4 +111,4 @@ theorem slotEquivariantCarrier_value {n m : ℕ} (C : OrderFace (AllowedFace n))
     (slotEquivariantCarrier n m).carrier C.val = slotCarrier (greatestSourceFace C) :=
   slotChainCarrier_eq C
 
-end FairDivision.Topology.EquivariantCarrier
+end FairDivision.BF.Addendum.ItemsThreeCarrierFilling

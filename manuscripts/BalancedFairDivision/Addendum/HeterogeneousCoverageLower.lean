@@ -10,7 +10,8 @@ open scoped BigOperators
 namespace FairDivision.BF.Addendum.HeterogeneousCoverage
 
 export FairDivision.Query.ValueOracle (Valuation Query ValueProgram NormalizedMonotone covered
-  mem_covered card_covered_le seen card_coverage_of_pairwise ValueProgram.run ValueProgram.run_eq_of_agree)
+  mem_covered card_covered_le seen mem_seen bundle_owner card_coverage_of_pairwise
+  ValueProgram.run ValueProgram.run_eq_of_agree)
 
 noncomputable def thresholdOracle {n m : ℕ} (q : ℕ) (marks : Fin n → Finset (Fin m)) :
     Valuation n m := by

@@ -8,6 +8,8 @@ namespace FairDivision.Cake.RobertsonWebb
 
 open MeasureTheory Set
 
+abbrev Profile (Agent : Type*) := Agent → Valuation
+
 inductive Query (Agent : Type*) where
   | eval (agent : Agent) (left right : Point) (ordered : left ≤ right)
   | cut (agent : Agent) (left : Point) (amount : ℝ)
@@ -30,13 +32,11 @@ theorem Query.cut_feasible_iff {Agent : Type*} (profile : Profile Agent) (agent 
     (left : Point) (amount : ℝ) :
     (∃ right, IsCut profile agent left amount right) ↔
       0 ≤ amount ∧ amount ≤ (profile agent).value left 1 := by
-  constructor
-  · rintro ⟨right, _, hvalue⟩
-    rw [← hvalue]
-    exact ⟨(profile agent).value_nonneg _ _, (profile agent).value_mono le_rfl right.property.2⟩
-  · rintro ⟨hnonneg, havailable⟩
-    obtain ⟨right, mem, hvalue⟩ := (profile agent).cut_exists left.property.2 hnonneg havailable
-    exact ⟨⟨right, left.property.1.trans mem.1, mem.2⟩, mem.1, hvalue⟩
+  have endpoint : (profile agent).value left 1 = (profile agent).toCakeMeasure.eval left 1 :=
+    (profile agent).value_coe_eq_eval left 1
+  simpa only [IsCut, Valuation.value_coe_eq_eval, endpoint, CutQuery.Answers, CutQuery.Feasible] using
+    (Replay.feasible_iff_exists_answer (fun _ => (profile agent).toCakeMeasure)
+      ((0 : Fin 1), left, amount)).symm
 
 theorem Query.exists_valid {Agent : Type*} (profile : Profile Agent) (query : Query Agent) :
     ∃ reply, query.Valid profile reply := by

@@ -9,7 +9,8 @@ open scoped Topology BigOperators
 
 namespace FairDivision.BF.Addendum.FourAgentTorusFamilyModel
 
-open FairDivision FairDivision.Finite.ProjectionRanking.Model FairDivision.Finite.ProjectionRanking.WeightModel FourAgentStockTransport
+open FairDivision FairDivision.Finite.ProjectionRanking.Model FairDivision.Finite.ProjectionRanking.WeightModel
+open FairDivision.Finite.CyclicStockTransport
 open FourAgentTorusAssembly FourAgentObstructionModel
 
 private abbrev PairIndex (m : ℕ) := Binary m × Binary m

@@ -1,4 +1,7 @@
 import FairDivision.Cake.NecklaceItemOverlaps
+import FairDivision.Finite.AdmissibleRoundingFlow
+import FairDivision.Finite.AdmissibleScoreIntervals
+import FairDivision.Finite.ItemGrid
 
 /-! Threshold admissibility and geometric deletion witnesses for two cake intervals. -/
 
@@ -7,7 +10,7 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.HeterogeneousTwoSupport
 
 open scoped BigOperators
-open Set AdmissibleRounding CakeRoundingGeometry
+open Set FairDivision.Finite.AdmissibleRounding FairDivision.Finite.ItemGrid
 open FairDivision.Cake.NecklaceItemOverlaps
 open FairDivision.Topology.ConstrainedNecklace.Configuration FairDivision.Topology
 
@@ -379,7 +382,7 @@ theorem exists_piece_score {piece : OrderedPiece} {m s q : ℕ} {ε : ℝ}
     obtain ⟨last, _, _, _, hw⟩ := own_endpoint_deletion (Finset.card_pos.mp (hsPos.trans_le hlower))
       hupper (thresholdAdmissible_two_intervals hε hadm)
     exact ⟨items.erase last, hw⟩
-  obtain ⟨threshold, hthreshold⟩ := AdmissibleScoreIntervals.exists_common_threshold
+  obtain ⟨threshold, hthreshold⟩ := FairDivision.Finite.AdmissibleScoreIntervals.exists_common_threshold
     hfamily score (partialItems_card piece m) hadmissible hsize hinter hself
   exact ⟨threshold, fun items hadm => hthreshold items ((hmem _).2 hadm)⟩
 

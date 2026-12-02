@@ -1,4 +1,6 @@
+import Mathlib.Data.Nat.Init
 import Mathlib.Data.Nat.Size
+import Mathlib.Tactic.Conv
 
 /-! Counted word computations and separate counters for oracle calls and additional work. -/
 

@@ -67,6 +67,7 @@ private theorem pairedOwner_members {n : ℕ} (pair : Fin (n / 2)) :
   dsimp [left, right] at same
   omega
 
+/-- One shared-OR profile forces the ceiling of `log₂(q/k)` queries to every pair. -/
 theorem heterogeneous_halving_lower {n q k : ℕ} (hn : 2 ≤ n) (hk : 0 < k) (hkq : k < q)
     (program : QueryProgram n (n * q) (Allocation n (n * q)))
     (correct : ∀ marks : Fin (n / 2) → Finset (Fin (n * q)),

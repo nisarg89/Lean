@@ -12,29 +12,22 @@ namespace FairDivision.BF.Addendum.CakeRigidMeasureLedger
 open CakeQueryModel FairDivision.Cake.CumulativeLimits MeasureTheory Set Filter
 open scoped Topology
 
-private noncomputable def clamp (point : ℝ) : CakeQueryModel.Point :=
-  ⟨max 0 (min 1 point), le_max_left _ _, max_le (by norm_num) (min_le_left _ _)⟩
+private noncomputable abbrev clamp : ℝ → CakeQueryModel.Point := FairDivision.Cake.clampPoint
 
-private theorem clamp_coe (point : CakeQueryModel.Point) : clamp point = point := by
-  apply Subtype.ext
-  exact (congrArg (max 0) (min_eq_right point.property.2)).trans (max_eq_right point.property.1)
+private theorem clamp_coe (point : CakeQueryModel.Point) : clamp point = point :=
+  Set.projIcc_val zero_le_one point
 
 private noncomputable def stieltjes {cumulative : CakeQueryModel.Point → ℝ}
     (hcont : Continuous cumulative) (hmono : Monotone cumulative) : StieltjesFunction ℝ where
   toFun := cumulative ∘ clamp
-  mono' := hmono.comp (fun _ _ hle => max_le_max_left _ (min_le_min_left _ hle))
-  right_continuous' _ := (hcont.comp (by
-    apply Continuous.subtype_mk
-    exact continuous_const.max (continuous_const.min continuous_id))).continuousAt.continuousWithinAt
+  mono' := hmono.comp (Set.monotone_projIcc zero_le_one)
+  right_continuous' _ := (hcont.comp continuous_projIcc).continuousAt.continuousWithinAt
 
 private theorem stieltjes_interval {cumulative : CakeQueryModel.Point → ℝ}
     (hcont : Continuous cumulative) (hmono : Monotone cumulative) (left right : ℝ) :
     (stieltjes hcont hmono).measure (Icc left right) =
       ENNReal.ofReal (cumulative (clamp right) - cumulative (clamp left)) := by
-  have hcontinuous : Continuous (stieltjes hcont hmono : ℝ → ℝ) :=
-    hcont.comp (by
-      apply Continuous.subtype_mk
-      exact continuous_const.max (continuous_const.min continuous_id))
+  have hcontinuous : Continuous (stieltjes hcont hmono : ℝ → ℝ) := hcont.comp continuous_projIcc
   rw [StieltjesFunction.measure_Icc, hcontinuous.continuousAt.continuousWithinAt.leftLim_eq]
   rfl
 
@@ -48,7 +41,7 @@ noncomputable def valuation {cumulative : CakeQueryModel.Point → ℝ}
     rw [stieltjes_interval, show clamp 0 = leftEndpoint from clamp_coe leftEndpoint,
       show clamp 1 = rightEndpoint from clamp_coe rightEndpoint, hnorm.1, hnorm.2,
       sub_zero, ENNReal.ofReal_one]
-  refine ⟨measure.restrict (Icc 0 1), ⟨?_⟩, ⟨?_⟩, ?_⟩
+  refine FairDivision.Cake.Valuation.ofRealMeasure (measure.restrict (Icc 0 1)) ⟨?_⟩ ⟨?_⟩ ?_
   · simpa only [Measure.restrict_apply_univ] using hfull
   · intro point
     have hsingle : measure {point} = 0 := by
@@ -61,7 +54,7 @@ theorem valuation_value {cumulative : CakeQueryModel.Point → ℝ}
     (hcont : Continuous cumulative) (hmono : Monotone cumulative)
     (hnorm : Normalized cumulative) {left right : CakeQueryModel.Point} (hle : left ≤ right) :
     (valuation hcont hmono hnorm).value left right = cumulative right - cumulative left := by
-  change ((stieltjes hcont hmono).measure.restrict (Icc 0 1)).real (Icc (left : ℝ) right) = _
+  simp only [Valuation.value, valuation, FairDivision.Cake.Valuation.measure_ofRealMeasure]
   rw [Measure.real, Measure.restrict_eq_self _ (Icc_subset_Icc left.property.1 right.property.2),
     stieltjes_interval, clamp_coe, clamp_coe, ENNReal.toReal_ofReal (sub_nonneg.mpr (hmono hle))]
 

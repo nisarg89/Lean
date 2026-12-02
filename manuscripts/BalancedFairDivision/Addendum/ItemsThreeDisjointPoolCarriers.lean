@@ -9,7 +9,7 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.ItemsThreeDisjointPoolCarriers
 
 open FairDivision.Topology.ConstrainedNecklace.Configuration
-open FairDivision.Topology.EquivariantCarrier ItemsThreeModel FairDivision.Topology.FiniteOrderComplex ItemsThreeSlotConnectivity
+open ItemsThreeCarrierFilling ItemsThreeModel FairDivision.Topology.FiniteOrderComplex ItemsThreeSlotConnectivity
 open ItemsThreeSlotPools
 open scoped BigOperators
 

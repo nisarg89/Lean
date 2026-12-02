@@ -6,8 +6,9 @@ import FairDivision.Topology.ConstrainedNecklace.FullLabelFaces.Chains
 
 set_option autoImplicit false
 
-namespace FairDivision.Topology.EquivariantCarrier
+namespace FairDivision.BF.Addendum.ItemsThreeCarrierFilling
 
+open FairDivision.Topology.EquivariantCarrier
 open FairDivision.Topology FairDivision.Topology.NerveConnectivity
 open FairDivision.Topology.ConstrainedNecklace.Configuration
 open FairDivision.Topology.ConstrainedNecklace.FullLabelFaces FairDivision.Topology.FiniteOrderComplex ItemsThreeSlotAction ItemsThreeSlotTarget
@@ -58,4 +59,4 @@ theorem exists_carried_slot_rounding {n m : ℕ} (hn : 0 < n)
           (simplexIndexHomeomorph_weight (relabelFace perm) (sliceToAllowedChains hn x).val F).symm
     exact hf.2 perm (sliceToAllowedChains hn x) (sliceToAllowedChains hn y) source
 
-end FairDivision.Topology.EquivariantCarrier
+end FairDivision.BF.Addendum.ItemsThreeCarrierFilling

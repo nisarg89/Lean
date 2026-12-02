@@ -9,7 +9,6 @@ namespace FairDivision.Topology.AAK.CyclicPrismSelection
 open Dvoretzky Dvoretzky.Dold
 open FairDivision.Topology FairDivision.Topology.NerveConnectivity FairDivision.Topology.AAK
 open ZeroFreeBipyramid
-open SuspendedJoinPrismSelection (gridTime gridTime_step_dist)
 open scoped Classical
 
 variable (p N D : ℕ) [Fact p.Prime]
@@ -195,7 +194,7 @@ theorem exists_fine_prism_selection (hDN : D < N)
   have hq1 : q < 1 := by dsimp [q]; rw [div_lt_one (by positivity)]; linarith
   obtain ⟨r, hr⟩ := exists_pow_lt_of_lt_one hδpos hq1
   let sel : Fin (K + 1) → SourceSpace p N → TargetVertex p D :=
-    fun j => selector p N D H (gridTime K hK j)
+    fun j => selector p N D H (SuspendedJoinPrismSelection.gridTime K hK j)
   refine ⟨K, hK, r, sel, ?_, ?_, ?_, ?_⟩
   · intro x hx
     simp [sel, selector, hx, hSouth]
@@ -204,9 +203,9 @@ theorem exists_fine_prism_selection (hDN : D < N)
   · intro j g x hx
     have hgx := joinAct_mem g hx
     simp only [sel, selector, dif_pos hx, dif_pos hgx]
-    rw [show H (gridTime K hK j, ⟨joinAct g x, hgx⟩) =
-      suspensionRelabel p D (-g.toAdd) (H (gridTime K hK j, ⟨x, hx⟩)) from
-      heq g (gridTime K hK j) ⟨x, hx⟩]
+    rw [show H (SuspendedJoinPrismSelection.gridTime K hK j, ⟨joinAct g x, hgx⟩) =
+      suspensionRelabel p D (-g.toAdd) (H (SuspendedJoinPrismSelection.gridTime K hK j, ⟨x, hx⟩)) from
+      heq g (SuspendedJoinPrismSelection.gridTime K hK j) ⟨x, hx⟩]
     exact vertexSelection_relabel p D (-g.toAdd) _
   · intro k hk l hl
     obtain ⟨l₀, hl₀, hl'⟩ := mem_support_map hl
@@ -229,9 +228,9 @@ theorem exists_fine_prism_selection (hDN : D < N)
       nlinarith
     refine ⟨hlen.trans hlen', hJ, ?_⟩
     intro j
-    apply prismFace_of_small p N D H hδ hδpos (gridTime K hK j.castSucc)
-      (gridTime K hK j.succ) ?_ l (by have := hlen.trans hlen'; intro hz; simp [hz] at this) hJ hd
-    rw [gridTime_step_dist]
+    apply prismFace_of_small p N D H hδ hδpos (SuspendedJoinPrismSelection.gridTime K hK j.castSucc)
+      (SuspendedJoinPrismSelection.gridTime K hK j.succ) ?_ l (by have := hlen.trans hlen'; intro hz; simp [hz] at this) hJ hd
+    rw [SuspendedJoinPrismSelection.gridTime_step_dist]
     simpa [K, Nat.cast_add, Nat.cast_one] using hKδ
 
 end FairDivision.Topology.AAK.CyclicPrismSelection

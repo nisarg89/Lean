@@ -13,7 +13,7 @@ namespace FairDivision.BF.Addendum.FourAgentRankedParent
 open FairDivision FairDivision.Finite.ProjectionRanking.Model FairDivision.Finite.ProjectionRanking.WeightModel FairDivision.Finite.ProjectionRanking.EquivariantLoops
 open FourAgentTorusAssembly FourAgentObstructionModel FourAgentTorusFamilyModel
 open FourAgentRankCylinder FairDivision.Finite.ProjectionRanking.StockSchedule FairDivision.Finite.ProjectionRanking.StockRanking FairDivision.Finite.ProjectionRanking.EndpointRanking
-open FourAgentStockTransport
+open FairDivision.Finite.CyclicStockTransport
 
 private def HasLoop {m : ℕ} (S : RankProfile m) (ε : ℝ) : Prop :=
   ∃ L : StockLoop S.1, ∀ u P, (L.map u).val.val P = rankWeight ε S (direction u) P

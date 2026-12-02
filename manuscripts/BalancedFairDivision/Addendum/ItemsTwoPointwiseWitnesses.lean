@@ -8,7 +8,8 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.ItemsTwoPointwiseWitnesses
 
 open FairDivision.Topology.ConstrainedNecklace.Configuration
-open HeterogeneousTwoAssembly FairDivision.Cake.NecklaceItemOverlaps HeterogeneousTwoSupport AdmissibleRounding
+open HeterogeneousTwoAssembly FairDivision.Cake.NecklaceItemOverlaps HeterogeneousTwoSupport
+open FairDivision.Finite.AdmissibleRounding
 
 /-- Favorite score brackets at the selected point yield a two-interval allocation
 whose EF[2,2] comparisons use only the fixed query family. -/

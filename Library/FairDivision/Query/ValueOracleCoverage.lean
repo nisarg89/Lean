@@ -58,11 +58,11 @@ def seen {n m : ℕ} (coverage : Finset (Fin n × Fin m)) (observer : Fin n) :
     Finset (Fin m) :=
   Finset.univ.filter fun item => (observer, item) ∈ coverage
 
-private theorem mem_seen {n m : ℕ} {coverage : Finset (Fin n × Fin m)}
+theorem mem_seen {n m : ℕ} {coverage : Finset (Fin n × Fin m)}
     {observer : Fin n} {item : Fin m} : item ∈ seen coverage observer ↔
       (observer, item) ∈ coverage := by simp [seen]
 
-private theorem bundle_owner {n m : ℕ} {A : Allocation n m} {owner : Fin n}
+theorem bundle_owner {n m : ℕ} {A : Allocation n m} {owner : Fin n}
     {item : Fin m} (h : item ∈ bundle A owner) : A item = owner := by
   simpa [bundle] using h
 

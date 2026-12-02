@@ -1,4 +1,5 @@
 import BalancedFairDivision.Addendum.FourAgentObstructionModel
+import FairDivision.Topology.ThreeTorusObstruction.Action
 import BalancedFairDivision.Addendum.SmallAgentFlag
 
 /-! Compare four position scores and the three signed-axis coordinates. -/
@@ -11,6 +12,7 @@ namespace FairDivision.BF.Addendum.FourAgentFairFromTorus
 
 open FairDivision FourAgentTorusAssembly FourAgentObstructionModel
 open FairDivision.Topology FairDivision.Topology.NerveConnectivity
+open FairDivision.Topology.ThreeTorusObstruction (leftAction rightAction parentAction)
 
 theorem differenceCoordinates_continuous : Continuous differenceCoordinates := by
   apply continuous_pi

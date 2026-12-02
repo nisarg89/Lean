@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 namespace FairDivision.Matroid.BasisPolytopeDeletion
 
-open Matroid
+open _root_.Matroid
 open FairDivision.Matroid.BasisPolytopeFaces
 open FairDivision.Matroid.SmallRankThresholds
 

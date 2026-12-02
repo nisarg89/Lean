@@ -12,7 +12,8 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.HeterogeneousTwoScoreCorrespondence
 
-open Set AdmissibleRounding FairDivision.Cake.NecklaceItemOverlaps HeterogeneousTwoSupport
+open Set FairDivision.Finite.AdmissibleRounding
+open FairDivision.Cake.NecklaceItemOverlaps HeterogeneousTwoSupport
 open FairDivision.Topology.ConstrainedNecklace.Configuration
 
 private def Brackets {m : ℕ} (q : ℕ) (v : Finset (Fin m) → ℝ)

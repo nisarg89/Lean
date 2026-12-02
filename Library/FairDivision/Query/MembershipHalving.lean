@@ -157,5 +157,4 @@ theorem sum_hits_le_length {Pair : Type*} [Fintype Pair] [DecidableEq Pair] {n :
     simp only [count, Finset.sum_add_distrib, List.length_cons]
     exact Nat.add_le_add ih one
 
-/-- One shared-OR profile forces the ceiling of `log₂(q/k)` queries to every pair. -/
 end FairDivision.Query.MembershipHalving
