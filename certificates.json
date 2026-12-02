@@ -59,6 +59,27 @@
         "-Ddebug.proofAsSorry=false",
         "-Ddebug.skipKernelTC=false"
       ]
+    },
+    "RandomizedProportionalCake": {
+      "title": "Proportional Cake Cutting in Linear Expected Queries",
+      "reader": "manuscripts/RandomizedProportionalCake/README.md",
+      "status": "build-and-axiom-audit-passed",
+      "regression_required": true,
+      "target": "RandomizedProportionalCake.Certificate",
+      "audit_file": "../manuscripts/RandomizedProportionalCake/CertificateAudit.lean",
+      "endpoints": "lean/verification/randomized-proportional-cake-endpoints.json",
+      "audit_checker": "lean/scripts/check-randomized-proportional-cake-audit.py",
+      "comparator": "lean/ComparatorChallenges/RandomizedProportionalCakeRegression.json",
+      "semantic_baseline": null,
+      "dependency_aware_audits": true,
+      "audit_lean_args": [
+        "-j1",
+        "-DElab.async=false",
+        "-Dlinter.all=false",
+        "-Ddebug.byAsSorry=false",
+        "-Ddebug.proofAsSorry=false",
+        "-Ddebug.skipKernelTC=false"
+      ]
     }
   }
 }

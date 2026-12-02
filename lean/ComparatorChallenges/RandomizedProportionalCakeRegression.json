@@ -1,0 +1,21 @@
+{
+  "challenge_module": "ComparatorChallenges.RandomizedProportionalCakeRegressionBaseline",
+  "solution_module": "RandomizedProportionalCake.Certificate",
+  "theorem_names": [
+    "RandomizedProportionalCake.cake_queries_theta",
+    "RandomizedProportionalCake.burnt_cake_queries_theta",
+    "RandomizedProportionalCake.connected_queries_theta",
+    "RandomizedProportionalCake.deterministic_queries_theta",
+    "RandomizedProportionalCake.divide_and_conquer_queries",
+    "RandomizedProportionalCake.connected_queries_lower_bound",
+    "RandomizedProportionalCake.LinearLowerBound.linear_query_lower_bound",
+    "RandomizedProportionalCake.deterministic_cake_queries_lower_bound",
+    "RandomizedProportionalCake.deterministic_burnt_cake_queries_lower_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -116,3 +116,8 @@ moreLeanArgs = ["-DautoImplicit=false", "-DmaxHeartbeats=100000000"]
 name = "EF1FPO"
 srcDir = "../manuscripts"
 globs = ["EF1FPO.+"]
+
+[[lean_lib]]
+name = "RandomizedProportionalCake"
+srcDir = "../manuscripts"
+globs = ["RandomizedProportionalCake.+"]

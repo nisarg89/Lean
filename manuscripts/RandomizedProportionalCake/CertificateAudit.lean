@@ -1,0 +1,13 @@
+import RandomizedProportionalCake.Certificate
+
+/-! Transitive axiom audit of the manuscript results. -/
+
+#print axioms RandomizedProportionalCake.cake_queries_theta
+#print axioms RandomizedProportionalCake.burnt_cake_queries_theta
+#print axioms RandomizedProportionalCake.connected_queries_theta
+#print axioms RandomizedProportionalCake.deterministic_queries_theta
+#print axioms RandomizedProportionalCake.divide_and_conquer_queries
+#print axioms RandomizedProportionalCake.connected_queries_lower_bound
+#print axioms RandomizedProportionalCake.LinearLowerBound.linear_query_lower_bound
+#print axioms RandomizedProportionalCake.deterministic_cake_queries_lower_bound
+#print axioms RandomizedProportionalCake.deterministic_burnt_cake_queries_lower_bound
