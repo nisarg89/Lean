@@ -1,4 +1,4 @@
-import BalancedFairDivision.ApproximateLimit
+import BalancedFairDivision.Topology.PreferenceScores.ApproximateLimit
 
 set_option autoImplicit false
 

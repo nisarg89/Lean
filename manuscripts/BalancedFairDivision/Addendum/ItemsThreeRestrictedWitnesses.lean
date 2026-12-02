@@ -1,7 +1,7 @@
 import FairDivision.Topology.ConstrainedNecklace.FavoriteMatching
 import BalancedFairDivision.Addendum.ItemsThreeFiniteCompletion
 import BalancedFairDivision.Addendum.ItemsThreePoolScores
-import BalancedFairDivision.PaddingArithmetic
+import BalancedFairDivision.Finite.PaddingArithmetic
 
 /-! Produce restricted one-deletion witnesses from an equivariant pool carrier. -/
 

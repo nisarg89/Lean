@@ -1,5 +1,5 @@
 import BalancedFairDivision.Addendum.TwoAgentRuntime
-import BalancedFairDivision.PrimePowerHeterogeneousExistence
+import BalancedFairDivision.Topology.PrimePower.PrimePowerHeterogeneousExistence
 import FairDivision.Finite.SmallOrderedAllocation
 
 /-! Base cases of the addendum's `thm:items-small`. -/

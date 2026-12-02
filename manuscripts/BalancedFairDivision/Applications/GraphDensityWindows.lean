@@ -1,5 +1,5 @@
 import BalancedFairDivision.Applications.GraphDensityBasics
-import BalancedFairDivision.IdenticalExistence
+import BalancedFairDivision.Recording.IdenticalExistence
 
 /-!
 # Exact augmented deletions give the paper's density windows

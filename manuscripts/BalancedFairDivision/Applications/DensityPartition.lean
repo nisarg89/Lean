@@ -1,5 +1,5 @@
 import BalancedFairDivision.Applications.GraphDensityWindows
-import BalancedFairDivision.ReplacementFairnessWitness
+import BalancedFairDivision.Applications.ReplacementFairness.ReplacementFairnessWitness
 
 /-!
 # The equal-size and general mixed-size density upper bounds

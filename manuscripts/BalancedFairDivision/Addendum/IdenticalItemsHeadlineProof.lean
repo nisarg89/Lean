@@ -2,7 +2,7 @@ import BalancedFairDivision.Addendum.IdenticalApproximateRows
 import BalancedFairDivision.Addendum.IdenticalRounding
 import BalancedFairDivision.Addendum.IdenticalItemsThresholdLimit
 import BalancedFairDivision.Addendum.IdenticalOverlapWitnessBridge
-import BalancedFairDivision.PaddingArithmetic
+import BalancedFairDivision.Finite.PaddingArithmetic
 
 /-! Assembly of the identical-items existence proof. -/
 

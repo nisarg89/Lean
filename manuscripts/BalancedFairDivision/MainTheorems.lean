@@ -1,6 +1,6 @@
-import BalancedFairDivision.PrimePowerIdenticalExistence
-import BalancedFairDivision.IdenticalExistence
-import BalancedFairDivision.PrimePowerHeterogeneousExistence
+import BalancedFairDivision.Topology.PrimePower.PrimePowerIdenticalExistence
+import BalancedFairDivision.Recording.IdenticalExistence
+import BalancedFairDivision.Topology.PrimePower.PrimePowerHeterogeneousExistence
 
 /-!
 # Balanced EF[1,1] existence

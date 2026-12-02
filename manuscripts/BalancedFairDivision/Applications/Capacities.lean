@@ -1,5 +1,5 @@
-import BalancedFairDivision.MonotoneFairness
-import BalancedFairDivision.ReplacementFairnessWitness
+import BalancedFairDivision.Applications.MonotoneFairness
+import BalancedFairDivision.Applications.ReplacementFairness.ReplacementFairnessWitness
 
 /-!
 # Full equal capacities and the exact feasible-subset comparison

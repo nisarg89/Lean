@@ -1,4 +1,4 @@
-import BalancedFairDivision.IdenticalExistence
+import BalancedFairDivision.Recording.IdenticalExistence
 import Mathlib.Data.Int.Interval
 
 /-!

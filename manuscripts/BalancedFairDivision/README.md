@@ -15,7 +15,7 @@ For $n\ge1$ agents and $m$ items, write $q=\lceil m/n\rceil$. A **balanced** all
 | Identical valuations | A balanced EF[1,1] allocation exists for every positive number of agents and every item count. | [Existence theorems](../BalancedFairDivision/MainTheorems.lean) |
 | Heterogeneous valuations | A balanced EF[1,1] allocation exists for every prime-power number of agents and every item count. | [Existence theorems](../BalancedFairDivision/MainTheorems.lean) |
 | **Applications** | | |
-| Size-preserving swaps | For $t\ge1$ and equal bundle size $q\le2t$, every equal-size allocation is $t$-swap envy-free. For $q>2t$ and all sufficiently large $n$, a common valuation can rule out $t$-swap envy-freeness for every equal-size allocation. | [Sharp swap threshold](../BalancedFairDivision/SwapThreshold.lean) |
+| Size-preserving swaps | For $t\ge1$ and equal bundle size $q\le2t$, every equal-size allocation is $t$-swap envy-free. For $q>2t$ and all sufficiently large $n$, a common valuation can rule out $t$-swap envy-freeness for every equal-size allocation. | [Sharp swap threshold](../BalancedFairDivision/Applications/Swap/SwapThreshold.lean) |
 | Bounded value spread | If adding an item changes a set function by at most $L$, a balanced partition has value spread at most $2L$, or $L$ when the function is monotone. Both bounds are sharp. | [Partition](../BalancedFairDivision/Applications/NonlinearDiscrepancy.lean) · [Sharpness](../BalancedFairDivision/Applications/DiscrepancySharpness.lean) |
 | Induced graph densities | For every graph order $N$ and every $2\le k\le N$, every graph admits a balanced partition into $k$ parts whose induced-density spread is at most the stated bound, with a sharp example for each $N,k$. | [Partition](../BalancedFairDivision/Applications/DensityExistence.lean) · [Sharpness](../BalancedFairDivision/Applications/DensitySharpness.lean) |
 | Equal graph parameters | When deleting a vertex lowers an integer graph parameter by at most one and never increases it, every $N$-vertex graph contains $k$ disjoint induced subgraphs of order $\lfloor N/k\rfloor-1$ with equal parameter values, for $1\le k\le N/2$. This includes clique, independence, and chromatic numbers. | [General theorem](../BalancedFairDivision/Applications/EqualParameters.lean) · [Graph parameters](../BalancedFairDivision/Applications/EqualParametersGraphs.lean) |
@@ -67,11 +67,13 @@ The manuscript and addendum have independent certificate entry points. The manus
 
 ## Restore the compiled proofs
 
-For Linux x86-64 with Lean 4.35.0, check out the source revision attached to the [manuscript and addendum release](https://github.com/nisarg89/Lean/releases/tag/balanced-fair-division-addendum-20261202). Download the four Lake cache archives and `SHA256SUMS` into one directory. They contain the pinned vendored topology library, shared fair-division library, original manuscript, and addendum. From `lean/` in a fresh checkout, fetch the cache for Mathlib and the other pinned Git dependencies.
+For Linux x86-64 with Lean 4.35.0, check out the source revision attached to the [manuscript and addendum release](https://github.com/nisarg89/Lean/releases/tag/balanced-fair-division-layout-20261202). Download the four Lake cache archives and `SHA256SUMS` into one directory. They contain the pinned vendored topology library, shared fair-division library, original manuscript, and addendum. From `lean/` in a fresh checkout, fetch the cache for Mathlib and the other pinned Git dependencies.
 
 ```sh
 lake exe cache get
 ```
+
+The [previous addendum release](https://github.com/nisarg89/Lean/releases/tag/balanced-fair-division-addendum-20261202) provides caches for its source revision and file layout.
 
 The [earlier manuscript release](https://github.com/nisarg89/Lean/releases/tag/balanced-fair-division-932c28c) provides the cache for that earlier source revision.
 
@@ -95,7 +97,7 @@ for package in fairdivision balanced-fair-division balanced-fair-division-addend
   lake cache unstage "$bf_cache_tmp/$package"
 done
 lake --no-cache --rehash --no-build build @dkgm_topology_source/RequestProject \
-  FairDivision +FairDivision +FairDivision.BF.Certificate +BalancedFairDivision.Addendum.Certificate
+  +FairDivision +FairDivision.BF.Certificate +BalancedFairDivision.Addendum.Certificate
 python3 scripts/verify-paper.py BF --skip-cache
 python3 scripts/verify-paper.py BFAddendum --skip-cache
 )

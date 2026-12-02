@@ -1,4 +1,4 @@
-import BalancedFairDivision.IdenticalExistence
+import BalancedFairDivision.Recording.IdenticalExistence
 
 /-!
 # Balanced nonlinear discrepancy from the common threshold

@@ -1,8 +1,8 @@
 import BalancedFairDivision.MainTheorems
-import BalancedFairDivision.Existence
-import BalancedFairDivision.MonotoneFairness
-import BalancedFairDivision.SwapThreshold
-import BalancedFairDivision.ReplacementFairnessExistence
+import BalancedFairDivision.Finite.Existence
+import BalancedFairDivision.Applications.MonotoneFairness
+import BalancedFairDivision.Applications.Swap.SwapThreshold
+import BalancedFairDivision.Applications.ReplacementFairness.ReplacementFairnessExistence
 import BalancedFairDivision.Applications.Capacities
 import BalancedFairDivision.Applications.DensityExistence
 import BalancedFairDivision.Applications.Coverage
