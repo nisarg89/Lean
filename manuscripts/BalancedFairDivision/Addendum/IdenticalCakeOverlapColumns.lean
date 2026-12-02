@@ -1,6 +1,6 @@
 import BalancedFairDivision.Addendum.IdenticalCakeOverlapInvariant
 import BalancedFairDivision.Addendum.CakeGridPlanExistence
-import BalancedFairDivision.Addendum.IdenticalDummyBasisLift
+import FairDivision.Matroid.BasisPolytopeComap
 
 /-! Column totals of the overlap matrix of an actual balanced physical cake partition. -/
 
@@ -10,9 +10,9 @@ namespace BalancedFairDivision.Addendum.IdenticalCakeOverlapColumns
 
 open scoped BigOperators
 open CakeIdenticalExistence CakeFeasibilityClosed CakeGridPlanExistence CakePhysicalPieces
-open IdenticalCakeScoreBridge IdenticalCakeOverlapInvariant IdenticalHeadlineOverlapDomain
-open IdenticalDummyBasisLift
-open FairDivision.BF.Addendum.IdenticalHeadlineOverlapEndpoints
+open IdenticalCakeScoreBridge IdenticalCakeOverlapInvariant FairDivision.Cake.TwoIntervalOverlap.Domain
+open FairDivision.Matroid.BasisPolytopeComap
+open FairDivision.Cake.CellOverlaps
 
 /-- Each real item is covered exactly once; the unsplit dummy has total mass `n*q - m`. -/
 theorem overlap_column_sums {m n : ℕ} (hn : 0 < n) (pieces : Fin n → Parent n 1)

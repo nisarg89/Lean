@@ -1,5 +1,5 @@
 import BalancedFairDivision.Addendum.CakeIdenticalExistence
-import BalancedFairDivision.Addendum.IdenticalHeadlineOverlapClosed
+import FairDivision.Cake.TwoIntervalOverlap.Compactness
 
 /-! An overlap score on the identical-items domain gives a cake score once it is independent
 of the endpoint representative of a physical piece. Only continuity on the overlap domain is
@@ -10,7 +10,7 @@ set_option autoImplicit false
 namespace BalancedFairDivision.Addendum.IdenticalCakeScoreBridge
 
 open CakeIdenticalExistence CakePhysicalPieces CakeFeasibilityClosed
-open IdenticalHeadlineOverlapDomain IdenticalHeadlineOverlapClosed
+open FairDivision.Cake.TwoIntervalOverlap.Domain FairDivision.Cake.TwoIntervalOverlap.Compactness
 
 /-- Convert unit-cake endpoints to the item-cell coordinates on `[0, m]`. -/
 noncomputable def parentOverlap (m : ℕ) {n : ℕ} (parent : Parent n 1) : Option (Fin m) → ℝ :=

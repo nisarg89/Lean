@@ -8,7 +8,7 @@ noncomputable section
 
 namespace FairDivision.BF.Addendum.FourAgentCylinderConcat
 
-open FourAgentRankModel FourAgentRankWeightModel FourAgentTorusAssembly FourAgentTorusFamilyModel
+open FairDivision.Finite.ProjectionRanking.Model FairDivision.Finite.ProjectionRanking.WeightModel FourAgentTorusAssembly FourAgentTorusFamilyModel
 
 private def firstHalf (t : unitInterval) : unitInterval :=
   ⟨min 1 (2 * t.val), le_min zero_le_one (mul_nonneg (by norm_num) t.2.1), min_le_left _ _⟩
@@ -50,10 +50,10 @@ theorem append_parent_cylinders {m : ℕ}
     rw [timeL, timeR, agree]
   let H : C(ParentCylinder, AllocationFlagRealization m) :=
     ⟨cut.piecewise left right, cLeft.piecewise boundary cRight⟩
-  have selectedLeft (u v : FourAgentRankModel.Circle) (t : unitInterval)
+  have selectedLeft (u v : FairDivision.Finite.ProjectionRanking.Model.Circle) (t : unitInterval)
       (earlier : t.val ≤ (1/2 : ℝ)) : H (u,v,t) = F (u,v,firstHalf t) :=
     Set.piecewise_eq_of_mem cut left right earlier
-  have selectedRight (u v : FourAgentRankModel.Circle) (t : unitInterval)
+  have selectedRight (u v : FairDivision.Finite.ProjectionRanking.Model.Circle) (t : unitInterval)
       (later : ¬t.val ≤ (1/2 : ℝ)) : H (u,v,t) = G (u,v,secondHalf t) :=
     Set.piecewise_eq_of_notMem cut left right later
   refine ⟨H,⟨?_,?_⟩,?_,?_⟩

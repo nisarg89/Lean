@@ -12,7 +12,7 @@ namespace FairDivision.BF.Addendum.CakeLowerEvalPolicy
 open Set CakeQueryModel CakePerturbation CakeRigidMeasureLedger CakeRigidLedgerStep
 open CakeLowerReplyBridge
 open CakeRigidBlocks (bandMass)
-open CakeTranscriptLimits (leftEndpoint rightEndpoint)
+open FairDivision.Cake.CumulativeLimits (leftEndpoint rightEndpoint)
 
 private abbrev interior (cut : Fin 3) : Fin 5 := cut.succ.castSucc
 

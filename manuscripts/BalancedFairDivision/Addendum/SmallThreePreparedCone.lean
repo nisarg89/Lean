@@ -9,7 +9,7 @@ noncomputable section
 namespace FairDivision.BF.Addendum.SmallThreePreparedCone
 
 open SmallThreeGridModel SmallThreeRoundingWeights SmallThreeRoundingEncoding
-open SmallThreeFiveCutFace SmallThreeFiveInteriors SmallThreeExceptionalPattern
+open SmallThreeFiveCutFace FairDivision.Cake.OrderedCutIncidence.FiveInteriors SmallThreeExceptionalPattern
 open ThreeAgentExceptionalCone SmallThreeExceptionalOwners
 
 structure PreparedCone {m : ℕ} {hm : 0 < m} {F : GridFace m}

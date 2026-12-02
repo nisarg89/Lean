@@ -8,7 +8,7 @@ namespace BalancedFairDivision.Addendum.IdenticalCakeOverlapInvariant
 
 open Set MeasureTheory
 open CakeIdenticalExistence CakePhysicalPieces IdenticalCakeScoreBridge
-open FairDivision.BF.Addendum.IdenticalHeadlineOverlapEndpoints
+open FairDivision.Cake.CellOverlaps
 
 private theorem cellOverlap_eq_clippedLength {index left right : ℝ} (h : left ≤ right) :
     cellOverlap index left right = max (min right (index + 1) - max left index) 0 := by

@@ -1,5 +1,5 @@
 import BalancedFairDivision.Addendum.SmallThreeGridChoices
-import BalancedFairDivision.Addendum.SmallThreeGridArithmetic
+import FairDivision.Topology.TriangularHats.GridArithmetic
 
 /-! The four floor/ceiling corners of the active source plane. -/
 
@@ -8,7 +8,7 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.SmallThreeGridCorners
 
 open FairDivision.Topology
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
+open FairDivision.Topology.ConstrainedNecklace.Configuration
 open SmallThreeGridModel SmallThreeGridRows SmallThreeGridChoices
 open scoped BigOperators
 

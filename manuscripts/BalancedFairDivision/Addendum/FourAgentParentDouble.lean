@@ -8,9 +8,11 @@ open scoped Topology
 
 namespace FairDivision.BF.Addendum.FourAgentTorusFamilyModel
 
-open FairDivision FourAgentTorusAssembly FourAgentObstructionModel FourAgentRankWeightModel
+open FairDivision.Topology.ThreeTorusObstruction
 
-abbrev ParentLine := FourAgentRankModel.Circle × FourAgentRankModel.Circle × ℝ
+open FairDivision FourAgentTorusAssembly FourAgentObstructionModel FairDivision.Finite.ProjectionRanking.WeightModel
+
+abbrev ParentLine := FairDivision.Finite.ProjectionRanking.Model.Circle × FairDivision.Finite.ProjectionRanking.Model.Circle × ℝ
 
 /-- The relabeling preserves the flag realization and acts coordinatewise. -/
 def relabelFlag {m : ℕ} (p : Equiv.Perm (Fin 4)) (x : AllocationFlagRealization m) :
@@ -84,27 +86,27 @@ private theorem continuous_clampParent : Continuous clampParent :=
   norm_num [clampParent, endTime]
 
 /-- First run the given cylinder, then run its exchanged and relabeled copy. -/
-noncomputable def doubleParent {m : ℕ} (H : C(FourAgentRankModel.ParentCylinder, AllocationFlagRealization m))
+noncomputable def doubleParent {m : ℕ} (H : C(FairDivision.Finite.ProjectionRanking.Model.ParentCylinder, AllocationFlagRealization m))
     (x : ParentLine) : AllocationFlagRealization m :=
   if x.2.2 ≤ 1 then H (x.1, x.2.1, clampParent x.2.2)
   else relabelFlag parentPermutation (H (x.2.1, x.1, clampParent (x.2.2 - 1)))
 
-private theorem seam {m : ℕ} (H : C(FourAgentRankModel.ParentCylinder, AllocationFlagRealization m))
+private theorem seam {m : ℕ} (H : C(FairDivision.Finite.ProjectionRanking.Model.ParentCylinder, AllocationFlagRealization m))
     (hp : ∀ u v, (H (v, u, endTime)).1 =
       relabelWeights (relabelAllocation parentPermutation) (H (u, v, startTime)).1)
-    (u v : FourAgentRankModel.Circle) :
+    (u v : FairDivision.Finite.ProjectionRanking.Model.Circle) :
     H (u, v, endTime) = relabelFlag parentPermutation (H (v, u, startTime)) :=
   Subtype.ext (hp v u)
 
-theorem doubleParent_low {m : ℕ} (H : C(FourAgentRankModel.ParentCylinder, AllocationFlagRealization m))
-    (u v : FourAgentRankModel.Circle) (t : ℝ) (ht : t ≤ 1) :
+theorem doubleParent_low {m : ℕ} (H : C(FairDivision.Finite.ProjectionRanking.Model.ParentCylinder, AllocationFlagRealization m))
+    (u v : FairDivision.Finite.ProjectionRanking.Model.Circle) (t : ℝ) (ht : t ≤ 1) :
     doubleParent H (u, v, t) = H (u, v, clampParent t) := by
   simp only [doubleParent, ite_eq_left ht]
 
-theorem doubleParent_high {m : ℕ} (H : C(FourAgentRankModel.ParentCylinder, AllocationFlagRealization m))
+theorem doubleParent_high {m : ℕ} (H : C(FairDivision.Finite.ProjectionRanking.Model.ParentCylinder, AllocationFlagRealization m))
     (hp : ∀ u v, (H (v, u, endTime)).1 =
       relabelWeights (relabelAllocation parentPermutation) (H (u, v, startTime)).1)
-    (u v : FourAgentRankModel.Circle) (t : ℝ) (ht : 1 ≤ t) :
+    (u v : FairDivision.Finite.ProjectionRanking.Model.Circle) (t : ℝ) (ht : 1 ≤ t) :
     doubleParent H (u, v, t) = relabelFlag parentPermutation (H (v, u, clampParent (t - 1))) := by
   by_cases h : t ≤ 1
   · have heq := le_antisymm h ht
@@ -119,7 +121,7 @@ private noncomputable instance : DecidablePred (· ∈ lowerParentHalf) :=
   fun x => inferInstanceAs (Decidable (x.2.2 ≤ (1 : ℝ)))
 
 theorem continuous_doubleParent {m : ℕ}
-    (H : C(FourAgentRankModel.ParentCylinder, AllocationFlagRealization m))
+    (H : C(FairDivision.Finite.ProjectionRanking.Model.ParentCylinder, AllocationFlagRealization m))
     (hp : ∀ u v, (H (v, u, endTime)).1 =
       relabelWeights (relabelAllocation parentPermutation) (H (u, v, startTime)).1) :
     Continuous (doubleParent H) := by
@@ -156,45 +158,45 @@ theorem continuous_doubleParent {m : ℕ}
   exact continuous_piecewise (s := lowerParentHalf) hagree hlow.continuousOn hhigh.continuousOn
 
 theorem doubleParent_endpoints {m : ℕ}
-    (H : C(FourAgentRankModel.ParentCylinder, AllocationFlagRealization m))
+    (H : C(FairDivision.Finite.ProjectionRanking.Model.ParentCylinder, AllocationFlagRealization m))
     (hp : ∀ u v, (H (v, u, endTime)).1 =
       relabelWeights (relabelAllocation parentPermutation) (H (u, v, startTime)).1)
-    (u v : FourAgentRankModel.Circle) : doubleParent H (u, v, 2) = doubleParent H (u, v, 0) := by
+    (u v : FairDivision.Finite.ProjectionRanking.Model.Circle) : doubleParent H (u, v, 2) = doubleParent H (u, v, 0) := by
   rw [doubleParent_high H hp u v 2 (by norm_num), doubleParent_low H u v 0 (by norm_num),
     show (2 : ℝ) - 1 = 1 by norm_num, clampParent_zero, clampParent_one, seam H hp v u,
     relabelFlag_mul, parentPermutation_mul_self, relabelFlag_one]
 
 theorem doubleParent_left {m : ℕ}
-    (H : C(FourAgentRankModel.ParentCylinder, AllocationFlagRealization m))
+    (H : C(FairDivision.Finite.ProjectionRanking.Model.ParentCylinder, AllocationFlagRealization m))
     (hc : ChildEquivariant H)
     (hp : ∀ u v, (H (v, u, endTime)).1 =
       relabelWeights (relabelAllocation parentPermutation) (H (u, v, startTime)).1)
-    (u v : FourAgentRankModel.Circle) (t : ℝ) :
-    doubleParent H (FourAgentRankModel.halfTurn u, v, t) =
+    (u v : FairDivision.Finite.ProjectionRanking.Model.Circle) (t : ℝ) :
+    doubleParent H (FairDivision.Finite.ProjectionRanking.Model.halfTurn u, v, t) =
       relabelFlag leftPermutation (doubleParent H (u, v, t)) := by
   by_cases ht : t ≤ 1
   · rw [doubleParent_low H _ _ _ ht, doubleParent_low H _ _ _ ht]
     exact Subtype.ext (hc.1 u v (clampParent t))
   · rw [doubleParent_high H hp _ _ _ (le_of_not_ge ht),
       doubleParent_high H hp _ _ _ (le_of_not_ge ht)]
-    rw [show H (v, FourAgentRankModel.halfTurn u, clampParent (t - 1)) =
+    rw [show H (v, FairDivision.Finite.ProjectionRanking.Model.halfTurn u, clampParent (t - 1)) =
         relabelFlag rightPermutation (H (v, u, clampParent (t - 1))) from
       Subtype.ext (hc.2 v u _), relabelFlag_mul, relabelFlag_mul, parent_mul_right]
 
 theorem doubleParent_right {m : ℕ}
-    (H : C(FourAgentRankModel.ParentCylinder, AllocationFlagRealization m))
+    (H : C(FairDivision.Finite.ProjectionRanking.Model.ParentCylinder, AllocationFlagRealization m))
     (hc : ChildEquivariant H)
     (hp : ∀ u v, (H (v, u, endTime)).1 =
       relabelWeights (relabelAllocation parentPermutation) (H (u, v, startTime)).1)
-    (u v : FourAgentRankModel.Circle) (t : ℝ) :
-    doubleParent H (u, FourAgentRankModel.halfTurn v, t) =
+    (u v : FairDivision.Finite.ProjectionRanking.Model.Circle) (t : ℝ) :
+    doubleParent H (u, FairDivision.Finite.ProjectionRanking.Model.halfTurn v, t) =
       relabelFlag rightPermutation (doubleParent H (u, v, t)) := by
   by_cases ht : t ≤ 1
   · rw [doubleParent_low H _ _ _ ht, doubleParent_low H _ _ _ ht]
     exact Subtype.ext (hc.2 u v (clampParent t))
   · rw [doubleParent_high H hp _ _ _ (le_of_not_ge ht),
       doubleParent_high H hp _ _ _ (le_of_not_ge ht)]
-    rw [show H (FourAgentRankModel.halfTurn v, u, clampParent (t - 1)) =
+    rw [show H (FairDivision.Finite.ProjectionRanking.Model.halfTurn v, u, clampParent (t - 1)) =
         relabelFlag leftPermutation (H (v, u, clampParent (t - 1))) from
       Subtype.ext (hc.1 v u _), relabelFlag_mul, relabelFlag_mul, parent_mul_left]
 

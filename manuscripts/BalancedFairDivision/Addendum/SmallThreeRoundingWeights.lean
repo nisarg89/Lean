@@ -9,8 +9,8 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.SmallThreeRoundingWeights
 
 open FairDivision.Topology
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
-open HeterogeneousTwoEquivariantFavorite HeterogeneousTwoExistence SmallThreeGridModel
+open FairDivision.Topology.ConstrainedNecklace.Configuration
+open HeterogeneousTwoEquivariantFavorite FairDivision.Cake.NecklaceItemOverlaps SmallThreeGridModel
 open scoped BigOperators Classical
 
 private theorem gridRow_cast {m : ℕ} (k : GridVertex m) (s : Fin 3) :

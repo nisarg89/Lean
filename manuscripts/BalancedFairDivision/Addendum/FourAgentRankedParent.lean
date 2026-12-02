@@ -1,7 +1,7 @@
 import BalancedFairDivision.Addendum.FourAgentRankCylinder
 import BalancedFairDivision.Addendum.FourAgentStockProduct
-import BalancedFairDivision.Addendum.FourAgentRankWeights
-import BalancedFairDivision.Addendum.FourAgentEndpointRanking
+import FairDivision.Finite.ProjectionRanking.EquivariantLoops
+import FairDivision.Finite.ProjectionRanking.EndpointRanking
 
 /-! The ranked window schedule gives the full parent exchange cylinder. -/
 
@@ -10,9 +10,9 @@ noncomputable section
 
 namespace FairDivision.BF.Addendum.FourAgentRankedParent
 
-open FairDivision FourAgentRankModel FourAgentRankWeightModel FourAgentRankWeights
+open FairDivision FairDivision.Finite.ProjectionRanking.Model FairDivision.Finite.ProjectionRanking.WeightModel FairDivision.Finite.ProjectionRanking.EquivariantLoops
 open FourAgentTorusAssembly FourAgentObstructionModel FourAgentTorusFamilyModel
-open FourAgentRankCylinder FourAgentStockSchedule FourAgentStockRanking FourAgentEndpointRanking
+open FourAgentRankCylinder FairDivision.Finite.ProjectionRanking.StockSchedule FairDivision.Finite.ProjectionRanking.StockRanking FairDivision.Finite.ProjectionRanking.EndpointRanking
 open FourAgentStockTransport
 
 private def HasLoop {m : ℕ} (S : RankProfile m) (ε : ℝ) : Prop :=
@@ -50,7 +50,7 @@ private theorem step_profiles {m : ℕ} {P Q : FramePair m}
       (profileWeight_from_distributions ε Q u v _ _ (l' u) (r' v) A)
 
 private def HasDummyMove {m : ℕ} (S : Finset (Fin m)) (d e : Plane) (ε : ℝ) : Prop :=
-  ∃ H : C(FourAgentRankModel.Circle × unitInterval, StockPoint S),
+  ∃ H : C(FairDivision.Finite.ProjectionRanking.Model.Circle × unitInterval, StockPoint S),
     (∀ u t P, (H (u,t)).val.val P = rankWeight ε (S,dummyMotion d e t) (direction u) P) ∧
     (∀ u t, (H (halfTurn u,t)).val = relabelWeights (binaryPerm m) (H (u,t)).val)
 

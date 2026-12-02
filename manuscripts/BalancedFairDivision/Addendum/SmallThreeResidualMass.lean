@@ -10,8 +10,8 @@ open scoped BigOperators
 
 namespace FairDivision.BF.Addendum.SmallThreeRoundingEncoding
 
-open FairDivision FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
-open HeterogeneousTwoAssembly HeterogeneousTwoExistence SmallThreeGridModel
+open FairDivision FairDivision.Topology.ConstrainedNecklace.Configuration
+open HeterogeneousTwoAssembly FairDivision.Cake.NecklaceItemOverlaps SmallThreeGridModel
 open SmallThreeRoundingWeights SmallThreeRoundingMasks
 
 theorem mem_frozenCore_iff {m : ℕ} {hm : 0 < m} {F : GridFace m}

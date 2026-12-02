@@ -7,8 +7,8 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.ItemsThreeSlotAction
 
-open ItemsThreeSlotTarget ItemsThreePoolRealization ItemsThreeSourceFaces
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
+open ItemsThreeSlotTarget FairDivision.Topology.FiniteOrderComplex FairDivision.Topology.ConstrainedNecklace.FullLabelFaces
+open FairDivision.Topology.ConstrainedNecklace.Configuration
 open FairDivision.Topology FairDivision.Topology.NerveConnectivity
 open scoped BigOperators
 
@@ -95,8 +95,8 @@ def relabelSlotTarget {n m : ℕ} (perm : Equiv.Perm (Fin n)) :
     (relabelSlotTarget perm x).val = relabelAmbient perm x := rfl
 
 private theorem image_chain {V W : Type*} [Preorder V] [Preorder W] [DecidableEq W]
-    (f : V →o W) {S : Finset V} (chain : S ∈ poolOrderComplex V) :
-    S.image f ∈ poolOrderComplex W := by
+    (f : V →o W) {S : Finset V} (chain : S ∈ orderComplex V) :
+    S.image f ∈ orderComplex W := by
   refine ⟨chain.1.image _, ?_⟩
   intro a ha b hb
   obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp ha
@@ -105,21 +105,21 @@ private theorem image_chain {V W : Type*} [Preorder V] [Preorder W] [DecidableEq
 
 /-- Order equivalences push support chains forward and backward. -/
 noncomputable def poolPointOrderIso {V W : Type*} [Fintype V] [Fintype W]
-    [Preorder V] [Preorder W] (e : V ≃o W) : PoolPoint V ≃ₜ PoolPoint W := by
+    [Preorder V] [Preorder W] (e : V ≃o W) : OrderPoint V ≃ₜ OrderPoint W := by
   classical
-  exact realizationHomeomorphOfVertexEquiv (poolOrderComplex V) (poolOrderComplex W) e.toEquiv
+  exact realizationHomeomorphOfVertexEquiv (orderComplex V) (orderComplex W) e.toEquiv
     (fun _ chain => image_chain e.toOrderEmbedding.toOrderHom chain)
     (fun _ chain => image_chain e.symm.toOrderEmbedding.toOrderHom chain)
 
 noncomputable def relabelSlotPoint {n m : ℕ} (perm : Equiv.Perm (Fin n)) :
-    PoolPoint (SlotTarget n m) ≃ₜ PoolPoint (SlotTarget n m) :=
+    OrderPoint (SlotTarget n m) ≃ₜ OrderPoint (SlotTarget n m) :=
   poolPointOrderIso (relabelSlotTarget perm)
 
 @[simp] theorem relabelSlotPoint_val {n m : ℕ} (perm : Equiv.Perm (Fin n))
-    (x : PoolPoint (SlotTarget n m)) :
+    (x : OrderPoint (SlotTarget n m)) :
     (relabelSlotPoint perm x).val = stdSimplex.map (relabelSlotTarget perm).toEquiv x.val := rfl
 
-theorem relabelSlotPoint_refl {n m : ℕ} (x : PoolPoint (SlotTarget n m)) :
+theorem relabelSlotPoint_refl {n m : ℕ} (x : OrderPoint (SlotTarget n m)) :
     relabelSlotPoint (Equiv.refl (Fin n)) x = x := by
   apply Subtype.ext
   rw [relabelSlotPoint_val]
@@ -129,7 +129,7 @@ theorem relabelSlotPoint_refl {n m : ℕ} (x : PoolPoint (SlotTarget n m)) :
   rw [idMap, stdSimplex.map_id_apply]
 
 theorem relabelSlotPoint_trans {n m : ℕ} (first second : Equiv.Perm (Fin n))
-    (x : PoolPoint (SlotTarget n m)) :
+    (x : OrderPoint (SlotTarget n m)) :
     relabelSlotPoint second (relabelSlotPoint first x) =
     relabelSlotPoint (first.trans second) x := by
   apply Subtype.ext
@@ -137,7 +137,7 @@ theorem relabelSlotPoint_trans {n m : ℕ} (first second : Equiv.Perm (Fin n))
   congr 1
 
 theorem slotCarrier_relabel_iff {n m : ℕ} (perm : Equiv.Perm (Fin n)) (F : AllowedFace n)
-    (x : PoolPoint (SlotTarget n m)) :
+    (x : OrderPoint (SlotTarget n m)) :
     relabelSlotPoint perm x ∈ slotCarrier (relabelFace perm F) ↔ x ∈ slotCarrier F := by
   classical
   change (∀ v ∈ finiteSimplexSupport (relabelSlotPoint perm x).val,

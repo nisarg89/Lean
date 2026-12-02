@@ -1,22 +1,22 @@
-import BalancedFairDivision.Addendum.ItemsThreeCarrierFilling
+import FairDivision.Topology.EquivariantCarrier
 import BalancedFairDivision.Addendum.ItemsThreeSlotCarrierModel
-import BalancedFairDivision.Addendum.ItemsThreeSourceChains
+import FairDivision.Topology.ConstrainedNecklace.FullLabelFaces.Chains
 
 /-! Apply the equivariant carrier filling to the equal-length cake slice. -/
 
 set_option autoImplicit false
 
-namespace FairDivision.BF.Addendum.ItemsThreeCarrierFilling
+namespace FairDivision.Topology.EquivariantCarrier
 
 open FairDivision.Topology FairDivision.Topology.NerveConnectivity
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
-open ItemsThreeSourceFaces ItemsThreePoolRealization ItemsThreeSlotAction ItemsThreeSlotTarget
+open FairDivision.Topology.ConstrainedNecklace.Configuration
+open FairDivision.Topology.ConstrainedNecklace.FullLabelFaces FairDivision.Topology.FiniteOrderComplex ItemsThreeSlotAction ItemsThreeSlotTarget
 
 /-- The slice maps continuously and equivariantly into its ordered-rounding
 carriers, given connectivity of each carrier. -/
 theorem exists_carried_slot_rounding {n m : ℕ} (hn : 0 < n)
     (connected : ∀ F : AllowedFace n, NullConnectedSpace (n - 1) ↥(slotCarrier (m := m) F)) :
-    ∃ round : C(↥(slice n), PoolPoint (SlotTarget n m)),
+    ∃ round : C(↥(slice n), OrderPoint (SlotTarget n m)),
       (∀ x, round x ∈ slotCarrier (supportFace hn x)) ∧
       ∀ (perm : Equiv.Perm (Fin n)) (x : ↥(slice n)),
         round ⟨relabel perm x.val, relabel_mem_slice perm x.property⟩ =
@@ -31,11 +31,11 @@ theorem exists_carried_slot_rounding {n m : ℕ} (hn : 0 < n)
     rw [slotEquivariantCarrier_value (m := m) ⟨F, hF⟩]
     exact connected _
   obtain ⟨f, hf⟩ := exists_carried_equivariant_map E (n - 1) dim localConnected
-  let round : C(↥(slice n), PoolPoint (SlotTarget n m)) := f.comp (sliceToAllowedChains hn)
+  let round : C(↥(slice n), OrderPoint (SlotTarget n m)) := f.comp (sliceToAllowedChains hn)
   refine ⟨round, ?_, ?_⟩
   · intro x
     let w := sliceToAllowedChains hn x
-    let F : PoolFace (AllowedFace n) := ⟨finiteSimplexSupport w.val, w.property⟩
+    let F : OrderFace (AllowedFace n) := ⟨finiteSimplexSupport w.val, w.property⟩
     have top : greatestSourceFace F = supportFace hn x := by
       apply le_antisymm
       · exact source_chain_le_supportFace hn x _ (greatestSourceFace_mem F)
@@ -58,4 +58,4 @@ theorem exists_carried_slot_rounding {n m : ℕ} (hn : 0 < n)
           (simplexIndexHomeomorph_weight (relabelFace perm) (sliceToAllowedChains hn x).val F).symm
     exact hf.2 perm (sliceToAllowedChains hn x) (sliceToAllowedChains hn y) source
 
-end FairDivision.BF.Addendum.ItemsThreeCarrierFilling
+end FairDivision.Topology.EquivariantCarrier

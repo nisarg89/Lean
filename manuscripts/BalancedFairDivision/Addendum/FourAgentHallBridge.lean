@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 open scoped BigOperators
 
-namespace FairDivision.BF.Addendum.FourAgentObstruction
+namespace FairDivision.BF.Addendum.FourAgentFairFromTorus
 
 open FairDivision FourAgentTorusAssembly FourAgentObstructionModel
 open FairDivision.Topology FairDivision.Topology.NerveConnectivity
@@ -106,4 +106,4 @@ theorem flagPoint_of_fourAgent {m : ℕ} (x : AllocationFlagRealization m) :
     exact x.2.2 A B ((mem_finiteSimplexSupport_iff _ _).1 hA)
       ((mem_finiteSimplexSupport_iff _ _).1 hB)
 
-end FairDivision.BF.Addendum.FourAgentObstruction
+end FairDivision.BF.Addendum.FourAgentFairFromTorus

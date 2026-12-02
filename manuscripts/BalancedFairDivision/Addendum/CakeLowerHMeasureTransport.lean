@@ -17,7 +17,7 @@ open CakeLowerPrefixRetention (OrderedSlots)
 open CakeLowerHClipping (clipLeft clipRight value_inter_eq_retained_clip)
 open CakeLowerLocalH (LocalPartition pieceValue unnormalized)
 open CakeRigidBlocks (bandMass)
-open CakeTranscriptLimits (Normalized)
+open FairDivision.Cake.CumulativeLimits (Normalized)
 open BalancedFairDivision.Addendum.CakePrefixGeometry (Meets prefixExtras)
 
 private noncomputable def point (block : HBlock) (copy : Fin 2) (x : Point) : Point :=
@@ -226,7 +226,7 @@ end
 section Prefix
 
 open CakeLowerPrefixSupport
-open CakeTranscriptLimits (SlopeBounds)
+open FairDivision.Cake.CumulativeLimits (SlopeBounds)
 
 variable {extent : ℝ} (positive : 0 < extent) (full : extent ≤ 1)
   (f : LocalCdfs) (fc : ∀ row, Continuous (f row)) (fm : ∀ row, Monotone (f row))

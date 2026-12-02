@@ -48,38 +48,12 @@ theorem run_eq_baseline_of_not_mem {n m : ℕ} {α : Type} (program : ValueProgr
     program.run (specialOracle special) = program.run baseline :=
   ValueProgram.run_eq_of_agree program baseline (specialOracle special) (agree_of_not_mem missed)
 
-private theorem run_eq_of_agree_take {n m budget : ℕ} {α : Type}
-    (program : ValueProgram n m α) (reference alternative : HeterogeneousCoverage.Valuation n m)
-    (capped : (program.run alternative).2.length ≤ budget)
-    (agree : ∀ query ∈ (program.run reference).2.take budget,
-      alternative query.1 query.2 = reference query.1 query.2) :
-    program.run alternative = program.run reference := by
-  induction budget generalizing program with
-  | zero =>
-    cases program with
-    | done output => rfl
-    | ask agent items next => simp [ValueProgram.run] at capped
-  | succ budget ih =>
-    cases program with
-    | done output => rfl
-    | ask agent items next =>
-      have sameAnswer : alternative agent items = reference agent items :=
-        agree (agent, items) (by simp [ValueProgram.run])
-      have tailAgree : ∀ query ∈ ((next (reference agent items)).run reference).2.take budget,
-          alternative query.1 query.2 = reference query.1 query.2 := by
-        intro query queried
-        exact agree query (by
-          simpa only [ValueProgram.run, List.take_succ_cons] using
-            List.mem_cons_of_mem (agent, items) queried)
-      simp only [ValueProgram.run, sameAnswer, List.length_cons, Nat.succ_le_succ_iff] at capped ⊢
-      rw [ih _ capped tailAgree]
-
 theorem run_eq_baseline_of_not_mem_take {n m budget : ℕ} {α : Type}
     (program : ValueProgram n m α) {special : Fin m}
     (capped : (program.run (specialOracle special)).2.length ≤ budget)
     (missed : special ∉ queriedSingletons ((program.run baseline).2.take budget)) :
     program.run (specialOracle special) = program.run baseline :=
-  run_eq_of_agree_take program baseline (specialOracle special) capped (agree_of_not_mem missed)
+  FairDivision.Query.ValueOracle.ValueProgram.run_eq_of_agree_take program baseline (specialOracle special) capped (agree_of_not_mem missed)
 
 theorem card_queriedSingletons_le {n m : ℕ} (trace : List (Query n m)) :
     (queriedSingletons trace).card ≤ trace.length := by

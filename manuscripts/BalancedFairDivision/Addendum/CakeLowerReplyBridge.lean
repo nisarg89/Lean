@@ -20,7 +20,7 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.CakeLowerReplyBridge
 
 open CakeQueryModel CakeAdversaryAssembly CakeRigidMeasureLedger CakeRigidLedgerStep
-open CakeTranscriptLimits (Normalized)
+open FairDivision.Cake.CumulativeLimits (Normalized)
 
 /-- Within each copy the four moving rows precede the four auxiliary agents. -/
 def agentEquiv : RigidAgent ≃ Fin 16 :=

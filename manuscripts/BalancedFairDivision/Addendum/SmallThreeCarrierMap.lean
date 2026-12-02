@@ -1,4 +1,4 @@
-import BalancedFairDivision.Addendum.ItemsThreeCarrierFilling
+import FairDivision.Topology.EquivariantCarrier
 import BalancedFairDivision.Addendum.SmallThreeCutIncidence
 import BalancedFairDivision.Addendum.SmallThreeFlagAction
 import BalancedFairDivision.Addendum.SmallThreeGridHats
@@ -12,8 +12,8 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.SmallThreeCarrierMap
 
 open FairDivision.Topology FairDivision.Topology.NerveConnectivity
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
-open ItemsThreeCarrierFilling SmallAgentFlag SmallThreeCutIncidence SmallThreeFlagAction
+open FairDivision.Topology.ConstrainedNecklace.Configuration
+open FairDivision.Topology.EquivariantCarrier SmallAgentFlag SmallThreeCutIncidence SmallThreeFlagAction
 open SmallThreeGridModel SmallThreeGridHats SmallThreeMaskStability SmallThreeRoundingWeights
 open SmallThreeRoundingAction
 

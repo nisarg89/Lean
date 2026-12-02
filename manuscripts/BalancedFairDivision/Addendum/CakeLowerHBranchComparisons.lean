@@ -10,7 +10,7 @@ namespace FairDivision.BF.Addendum.CakeLowerHBranchComparisons
 
 open Set MeasureTheory CakeQueryModel CakeQueryLowerHeadline CakeLowerHClipping CakeLowerHNormalize
 open CakeLowerPrefixSupport CakeLowerReplyBridge CakeRigidMeasureLedger CakeRigidBlocks
-open CakeTranscriptLimits (Normalized)
+open FairDivision.Cake.CumulativeLimits (Normalized)
 open CakeLowerPrefixRetention (OrderedSlots prefixValue)
 open BalancedFairDivision.Addendum.CakePrefixGeometry (Meets prefixExtras eq_protected_slot_of_meets_on_both_sides)
 

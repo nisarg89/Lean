@@ -1,5 +1,5 @@
 import BalancedFairDivision.Addendum.IdenticalAugmentedRounding
-import BalancedFairDivision.Addendum.IdenticalOverlapFiber
+import FairDivision.Cake.TwoIntervalOverlap.ThresholdFibers
 
 /-! Transport the option-ground deletion intervals to the actual augmented allocation. -/
 
@@ -7,53 +7,12 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.IdenticalOverlapWitnessBridge
 
-open Recording IdenticalOverlapFiber
+open Recording FairDivision.Cake.TwoIntervalOverlap.ThresholdFibers
 open IdenticalAugmentedRounding (projectLabel projectedRestrictedJ)
-open BalancedFairDivision.Addendum.IdenticalDummyBasisLift (dummyProjection)
-open BalancedFairDivision.Addendum.IdenticalHeadlineEndpointDelete
+open FairDivision.Matroid.BasisPolytopeComap (dummyProjection)
+open FairDivision.Cake.TwoIntervalOverlap.EndpointDeletion
 
-private theorem itemInterval_ordConnected (m a b : ℕ) :
-    (itemInterval m a b : Set (Fin m)).OrdConnected := by
-  constructor
-  intro x hx y hy z hz
-  simp only [Finset.mem_coe, itemInterval, Finset.mem_filter, Finset.mem_univ, true_and] at hx hy ⊢
-  exact ⟨Nat.le_trans hx.1 hz.1, Nat.lt_of_le_of_lt hz.2 hy.2⟩
-
-private theorem ordConnected_eq_itemInterval {m : ℕ} {S : Set (Fin m)}
-    (hS : S.OrdConnected) : ∃ ab : ℕ × ℕ, S = itemInterval m ab.1 ab.2 := by
-  by_cases hne : S.Nonempty
-  · obtain ⟨a, ha, hmin⟩ := Set.exists_min_image S id (Set.toFinite S) hne
-    obtain ⟨b, hb, hmax⟩ := Set.exists_max_image S id (Set.toFinite S) hne
-    refine ⟨(a.val, b.val + 1), ?_⟩
-    ext z
-    simp only [Finset.mem_coe, itemInterval, Finset.mem_filter, Finset.mem_univ, true_and]
-    exact ⟨fun hz => ⟨hmin z hz, Nat.lt_succ_of_le (hmax z hz)⟩,
-      fun hz => hS.out ha hb ⟨hz.1, Nat.le_of_lt_succ hz.2⟩⟩
-  · refine ⟨(0, 0), ?_⟩
-    rw [Set.not_nonempty_iff_eq_empty.mp hne]
-    ext z
-    simp [itemInterval]
-
-/-- The geometric and query formulations describe exactly the same real bundles. -/
-theorem twoBlocks_iff_hasAtMostIntervals {m : ℕ} (B : Finset (Fin m)) :
-    TwoBlocks (B : Set (Fin m)) ↔ HasAtMostIntervals 2 B := by
-  classical
-  constructor
-  · rintro ⟨S, T, h, hS, hT⟩
-    obtain ⟨a, rfl⟩ := ordConnected_eq_itemInterval hS
-    obtain ⟨b, rfl⟩ := ordConnected_eq_itemInterval hT
-    refine ⟨{a, b}, Finset.card_le_two, Finset.coe_injective ?_⟩
-    simpa only [Finset.biUnion_insert, Finset.singleton_biUnion, Finset.coe_union] using h
-  · rintro ⟨I, hI, rfl⟩
-    have hc : I.card = 0 ∨ I.card = 1 ∨ I.card = 2 := by omega
-    rcases hc with hc | hc | hc
-    · obtain rfl := Finset.card_eq_zero.mp hc
-      exact ⟨∅, ∅, by simp, inferInstance, inferInstance⟩
-    · obtain ⟨a, rfl⟩ := Finset.card_eq_one.mp hc
-      exact ⟨_, ∅, by simp, itemInterval_ordConnected m a.1 a.2, inferInstance⟩
-    · obtain ⟨a, b, _, rfl⟩ := Finset.card_eq_two.mp hc
-      exact ⟨_, _, by simp, itemInterval_ordConnected m a.1 a.2,
-        itemInterval_ordConnected m b.1 b.2⟩
+export FairDivision.Finite.TwoOrderBlocks (twoBlocks_iff_hasAtMostIntervals)
 
 private theorem some_image_ordConnected {m : ℕ} {S : Set (Fin m)} (hS : S.OrdConnected) :
     ((fun i : Fin m => (i : WithBot (Fin m))) '' S).OrdConnected := by

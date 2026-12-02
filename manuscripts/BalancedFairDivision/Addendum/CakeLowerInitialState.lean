@@ -11,7 +11,7 @@ open CakeQueryModel CakePerturbation CakeRigidMeasureLedger CakeLowerReplyBridge
 open CakeLowerEvalPolicy (HiddenState)
 open CakeForcedCuts (Favorite)
 open CakeRigidBlocks (bandMass)
-open CakeTranscriptLimits (Normalized leftEndpoint rightEndpoint)
+open FairDivision.Cake.CumulativeLimits (Normalized leftEndpoint rightEndpoint)
 
 private noncomputable def abscissa (cut : Fin 5) : ℝ := (cut.val : ℝ) / 4
 

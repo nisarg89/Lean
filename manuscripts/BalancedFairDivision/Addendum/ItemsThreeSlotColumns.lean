@@ -7,8 +7,8 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.ItemsThreeSlotColumns
 
-open ItemsThreeModel ItemsThreeSlotTarget ItemsThreeSourceFaces
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
+open ItemsThreeModel ItemsThreeSlotTarget FairDivision.Topology.ConstrainedNecklace.FullLabelFaces
+open FairDivision.Topology.ConstrainedNecklace.Configuration
 open scoped BigOperators
 
 def activeSlots {n : ℕ} (F : AllowedFace n) : Finset (Slot n) := F.val.image Prod.snd

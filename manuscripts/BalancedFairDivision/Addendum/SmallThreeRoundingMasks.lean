@@ -7,8 +7,8 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.SmallThreeRoundingMasks
 
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
-open HeterogeneousTwoAssembly HeterogeneousTwoExistence HeterogeneousTwoScoreCells
+open FairDivision.Topology.ConstrainedNecklace.Configuration
+open HeterogeneousTwoAssembly FairDivision.Cake.NecklaceItemOverlaps FairDivision.Cake.NecklaceItemOverlaps.AffineCells
 open HeterogeneousTwoSupport SmallThreeGridModel SmallThreeRoundingWeights
 open SmallThreeGridCuts SmallThreeMeanEndpoints
 open scoped BigOperators Classical

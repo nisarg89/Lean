@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.SmallThreeSparseDistance
 
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
+open FairDivision.Topology.ConstrainedNecklace.Configuration
 open SmallThreeGridModel SmallThreeGridRows SmallThreeHatGeometry
 open SmallThreeSparseRow SmallThreeTwoRowDistance
 open scoped BigOperators

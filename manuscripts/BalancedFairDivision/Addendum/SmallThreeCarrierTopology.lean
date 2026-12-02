@@ -1,4 +1,4 @@
-import BalancedFairDivision.Addendum.SmallThreeConeCover
+import FairDivision.Topology.SimplicialCones
 import BalancedFairDivision.Addendum.SmallThreeRoundingAction
 
 /-! Exceptional carriers are finite cones over their induced rounding flag. -/
@@ -8,7 +8,7 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.SmallThreeCarrierTopology
 
 open FairDivision.Topology FairDivision.Topology.NerveConnectivity
-open SmallAgentFlag SmallThreeConeCover SmallThreeFlagConnectivity SmallThreeGridModel
+open SmallAgentFlag FairDivision.Topology.SimplicialCones SmallThreeGridModel
 open SmallThreeRoundingAction SmallThreeRoundingWeights
 
 private def IsCarrierFace {m : ℕ} (hm : 0 < m) (F : GridFace m)

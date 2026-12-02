@@ -13,7 +13,7 @@ namespace FairDivision.BF.Addendum.IdenticalItemsHeadlineProof
 open scoped BigOperators ENat
 open Set Recording
 open IdenticalAugmentedRounding IdenticalItemsThresholdLimit
-open BalancedFairDivision.Addendum.IdenticalHeadlineOverlapDomain
+open FairDivision.Cake.TwoIntervalOverlap.Domain
 
 private theorem ceilQuot_eq_upperSize {n m : ℕ} (hn : 0 < n) :
     ceilQuot m n = upperSize n m := by
@@ -32,7 +32,7 @@ private theorem ceilQuot_eq_upperSize {n m : ℕ} (hn : 0 < n) :
 private def RoundedShape {n m d : ℕ} (A : Allocation n (m + d)) : Prop :=
   (∀ i : Fin n, (bundle A i).card = upperSize n m ∧
     (bundle A i ∩ dummyLabels m d).card ≤ 1) ∧
-  ∀ i : Fin n, IdenticalOverlapFiber.augmentedTwoBlocks
+  ∀ i : Fin n, FairDivision.Cake.TwoIntervalOverlap.ThresholdFibers.augmentedTwoBlocks
     (projectLabel '' (bundle A i : Set (Fin (m + d))))
 
 private theorem exists_rounded_common_threshold {n m d : ℕ} (v : Finset (Fin m) → ℝ)
@@ -54,7 +54,7 @@ private theorem exists_rounded_common_threshold {n m d : ℕ} (v : Finset (Fin m
         hJ, hnear⟩)
   exact ⟨A, (Finset.mem_filter.mp hmem).2, t, ht⟩
 
-open IdenticalApproximateRows IdenticalOverlapFiber IdenticalOverlapWitnessBridge
+open IdenticalApproximateRows FairDivision.Cake.TwoIntervalOverlap.ThresholdFibers IdenticalOverlapWitnessBridge
 open BalancedFairDivision.Addendum.IdenticalCakeScoreBridge
 open BalancedFairDivision.Addendum.IdenticalCakeOverlapColumns
 

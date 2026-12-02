@@ -1,5 +1,5 @@
 import BalancedFairDivision.Addendum.FourAgentObstructionModel
-import BalancedFairDivision.Addendum.FourAgentRankWeightModel
+import FairDivision.Finite.ProjectionRanking.WeightModel
 
 /-! Combining two complementary binary stocks into a complete four-position allocation. -/
 
@@ -9,7 +9,7 @@ noncomputable section
 
 namespace FairDivision.BF.Addendum.FourAgentTorusFamilyModel
 
-open FairDivision FourAgentRankModel FourAgentTorusAssembly FourAgentObstructionModel
+open FairDivision FairDivision.Finite.ProjectionRanking.Model FourAgentTorusAssembly FourAgentObstructionModel
 
 def combinedAllocation {m : ℕ} (P Q : Binary m) : Allocation 4 m :=
   fun j => if j ∈ P 0 then 0 else if j ∈ P 1 then 1 else if j ∈ Q 0 then 2 else 3
@@ -19,7 +19,7 @@ def BalancedParents {m : ℕ} (S T : Finset (Fin m)) : Prop :=
     S.card ≤ upperSize 2 m ∧ m / 2 ≤ T.card ∧ T.card ≤ upperSize 2 m
 
 def ChildEquivariant {m : ℕ} {Z : Type*} [TopologicalSpace Z]
-    (f : C(FourAgentRankModel.Circle × FourAgentRankModel.Circle × Z, AllocationFlagRealization m)) : Prop :=
+    (f : C(FairDivision.Finite.ProjectionRanking.Model.Circle × FairDivision.Finite.ProjectionRanking.Model.Circle × Z, AllocationFlagRealization m)) : Prop :=
   (∀ u v t, (f (halfTurn u,v,t)).val = relabelWeights (relabelAllocation leftPermutation)
     (f (u,v,t)).val) ∧
   (∀ u v t, (f (u,halfTurn v,t)).val = relabelWeights (relabelAllocation rightPermutation)

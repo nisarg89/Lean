@@ -1,5 +1,5 @@
-import BalancedFairDivision.Addendum.ItemsThreePackingSpec
-import BalancedFairDivision.Addendum.ItemsThreeSourceFaces
+import FairDivision.Topology.OrderedIntervalPacking.Spec
+import FairDivision.Topology.ConstrainedNecklace.FullLabelFaces
 import FairDivision.Topology.NerveConnectivity.ClosedRealization
 
 /-! One persistent finite target for the ordered roundings of all source faces. -/
@@ -8,8 +8,8 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.ItemsThreeSlotTarget
 
-open ItemsThreeSourceFaces ItemsThreePoolRealization ItemsThreePackingSpec
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
+open FairDivision.Topology.ConstrainedNecklace.FullLabelFaces FairDivision.Topology.FiniteOrderComplex FairDivision.Topology.OrderedIntervalPacking.Spec
+open FairDivision.Topology.ConstrainedNecklace.Configuration
 open FairDivision.Topology FairDivision.Topology.NerveConnectivity
 open scoped BigOperators
 
@@ -41,7 +41,7 @@ theorem facePacking_mono {n m : ℕ} {F G : Finset (Vertex n)} (hFG : F ⊆ G)
   ⟨hx.1, fun a outside => hx.2.1 a (fun present => outside (hFG present)), hx.2.2⟩
 
 /-- The common target carries a face when all positive support vertices satisfy its guard. -/
-def slotCarrier {n m : ℕ} (F : AllowedFace n) : Set (PoolPoint (SlotTarget n m)) :=
+def slotCarrier {n m : ℕ} (F : AllowedFace n) : Set (OrderPoint (SlotTarget n m)) :=
   {x | ∀ vertex ∈ finiteSimplexSupport x.val, facePacking F.val vertex.val}
 
 theorem slotCarrier_mono {n m : ℕ} {F G : AllowedFace n} (le : F ≤ G) :
@@ -52,7 +52,7 @@ theorem slotCarrier_mono {n m : ℕ} {F G : AllowedFace n} (le : F ≤ G) :
 theorem slotCarrier_isClosed {n m : ℕ} (F : AllowedFace n) :
     IsClosed (slotCarrier (m := m) F) := by
   let good (v : SlotTarget n m) := facePacking F.val v.val
-  have eq : slotCarrier (m := m) F = (Subtype.val : PoolPoint (SlotTarget n m) → _)
+  have eq : slotCarrier (m := m) F = (Subtype.val : OrderPoint (SlotTarget n m) → _)
       ⁻¹' simplicialRealization (constrainedComplex good) := by
     ext x
     exact ⟨fun valid => ⟨x.property, valid⟩, fun valid => valid.2⟩

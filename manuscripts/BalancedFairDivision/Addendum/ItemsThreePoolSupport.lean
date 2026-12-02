@@ -1,5 +1,5 @@
 import BalancedFairDivision.Addendum.ItemsThreeModel
-import BalancedFairDivision.Addendum.ItemsThreePoolRealization
+import FairDivision.Topology.FiniteOrderComplex.Realization
 import FairDivision.Topology.FiniteSimplexSkeleton
 
 /-! Retain the same pool witnesses under enlargement and attained coordinatewise maxima. -/
@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.ItemsThreePoolSupport
 
-open ItemsThreeModel ItemsThreePoolRealization FairDivision.Topology
+open ItemsThreeModel FairDivision.Topology.FiniteOrderComplex FairDivision.Topology
 
 theorem poolChoice_mono {n m q : ℕ} {v : Fin n → Finset (Fin m) → ℝ}
     {owner : Fin n} {score : Fin n → ℝ} {small large : Pool m (q - 1)}
@@ -45,7 +45,7 @@ theorem poolChoice_raise {n m q : ℕ} {v : Fin n → Finset (Fin m) → ℝ}
 one bundle for every lower comparison and its own upper comparison. -/
 def SupportsPoolChoices {n m q : ℕ} (v : Fin n → Finset (Fin m) → ℝ)
     (S : Finset (Pool m (q - 1))) (score : Fin n → ℝ) : Prop :=
-  S.Nonempty ∧ (S ∈ poolOrderComplex (Pool m (q - 1)) →
+  S.Nonempty ∧ (S ∈ orderComplex (Pool m (q - 1)) →
     ∀ top ∈ S, (∀ p ∈ S, p ≤ top) → ∀ owner, PoolChoice v owner score top)
 
 theorem supportLocalMaxClosed_poolChoices {n m q : ℕ} (hn : 0 < n)
@@ -55,8 +55,8 @@ theorem supportLocalMaxClosed_poolChoices {n m q : ℕ} (hn : 0 < n)
   · intro S T score subset valid
     refine ⟨valid.1.mono subset, ?_⟩
     intro hT top _ above owner
-    have chainT := ((mem_poolOrderComplex_iff T).mp hT).2
-    have chainS : S ∈ poolOrderComplex (Pool m (q - 1)) :=
+    have chainT := ((mem_orderComplex_iff T).mp hT).2
+    have chainS : S ∈ orderComplex (Pool m (q - 1)) :=
       ⟨valid.1, fun a ha b hb => chainT a (subset ha) b (subset hb)⟩
     obtain ⟨largest, maxS⟩ := Finset.exists_maximal valid.1
     have below (p : Pool m (q - 1)) (hp : p ∈ S) : p ≤ largest :=

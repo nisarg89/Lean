@@ -1,4 +1,4 @@
-import BalancedFairDivision.Addendum.CakeFavoriteMatching
+import FairDivision.Topology.ConstrainedNecklace.FavoriteMatching
 import BalancedFairDivision.Addendum.HeterogeneousTwoContinuousScore
 import BalancedFairDivision.Addendum.ItemsTwoPointwiseWitnesses
 
@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.HeterogeneousTwoRestrictedWitnesses
 
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteMatching
+open FairDivision.Topology.ConstrainedNecklace.FavoriteMatching
 open HeterogeneousTwoContinuousScore ItemsTwoPointwiseWitnesses
 
 /-- At a prime-power agent count, arbitrary valuations have a balanced two-interval

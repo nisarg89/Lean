@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.FourAgentTorusFamilyModel
 
-open FairDivision FourAgentRankModel FourAgentRankWeightModel FourAgentStockTransport
+open FairDivision FairDivision.Finite.ProjectionRanking.Model FairDivision.Finite.ProjectionRanking.WeightModel FourAgentStockTransport
 open FourAgentTorusAssembly FourAgentObstructionModel
 
 private theorem nested_balanced_sizes {m parent child : ℕ} (hlo : m / 2 ≤ parent)

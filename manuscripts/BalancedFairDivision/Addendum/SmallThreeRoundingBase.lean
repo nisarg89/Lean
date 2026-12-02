@@ -1,7 +1,7 @@
 import BalancedFairDivision.Addendum.SmallThreeRoundingBaseModel
 import BalancedFairDivision.Addendum.SmallThreeRoundingEdges
-import BalancedFairDivision.Addendum.SmallThreeGraphMap
-import BalancedFairDivision.Addendum.SmallThreeFlagConnectivity
+import FairDivision.Finite.GraphCertificateMaps
+import FairDivision.Topology.FlagComplexConnectivity
 import BalancedFairDivision.Addendum.SmallThreeRoundingEncoding
 
 /-! Connectivity of the flag complex of actual roundings of a grid face. -/
@@ -12,8 +12,8 @@ namespace FairDivision.BF.Addendum.SmallThreeRoundingBase
 
 open FairDivision FairDivision.Topology.NerveConnectivity
 open SmallAgentFlag SmallThreeGridModel SmallThreeRoundingWeights SmallThreeRoundingAction
-open SmallThreeFlagPaths SmallThreeFlagConnectivity SmallThreeRoundingMasks
-open ThreeAgentRoundingClassification SmallThreeRoundingEncoding
+open FairDivision.Topology.FlagComplexConnectivity FairDivision.Topology.FlagComplexConnectivity SmallThreeRoundingMasks FairDivision.Topology.SimplicialCones
+open ThreeAgentRoundingClassification FairDivision.Finite.GraphCertificates SmallThreeRoundingEncoding
 
 private theorem oneClose_self {m : ℕ} (A : Allocation 3 m) : OneClose A A := by
   intro s
@@ -106,13 +106,13 @@ private theorem base_connectivity {m : ℕ} (hm : 0 < m) (F : GridFace m) :
     rw [← flagOn_eq_base hm F _ members]
     obtain ⟨rooted, attachment⟩ := three_round support quota positive bounded admissible
     refine ⟨rooted_flag_pathConnected _ _ allocationEdge_symm
-      (SmallThreeGraphMap.rooted_map lift edgeMap rooted), ?_⟩
+      (FairDivision.Finite.GraphCertificates.rooted_map lift edgeMap rooted), ?_⟩
     intro ordinary
     have nonexceptional : ¬ exceptional support quota = true := fun hex => ordinary (exception hex)
     have attachments : Attachment edge (vertices support quota) := by
       simpa only [ite_eq_right nonexceptional] using attachment
     exact attachment_flag_simplyConnected _ _ allocationEdge_symm
-      (SmallThreeGraphMap.attachment_map lift edgeMap attachments)
+      (FairDivision.Finite.GraphCertificates.attachment_map lift edgeMap attachments)
 
 theorem base_connected_zero {m : ℕ} (hm : 0 < m) (F : GridFace m) :
     NullConnectedSpace 0 (simplicialRealization (baseComplex hm F)) :=

@@ -1,6 +1,6 @@
 import BalancedFairDivision.Addendum.SmallThreeCutIncidence
-import BalancedFairDivision.Addendum.SmallThreeCutSaturation
-import BalancedFairDivision.Addendum.SmallThreeFiveInteriors
+import FairDivision.Cake.OrderedCutIncidence.Saturation
+import FairDivision.Cake.OrderedCutIncidence.FiveInteriors
 import BalancedFairDivision.Addendum.SmallThreeResidualMass
 
 /-! The five-run geometry of a face with four partial items. -/
@@ -9,8 +9,8 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.SmallThreeFiveCutFace
 
-open SmallThreeGridModel SmallThreeRoundingWeights SmallThreeIncidenceTable
-open SmallThreeCutIncidence SmallThreeCutSaturation SmallThreeFiveInteriors
+open SmallThreeGridModel SmallThreeRoundingWeights FairDivision.Cake.OrderedCutIncidence
+open SmallThreeCutIncidence FairDivision.Cake.OrderedCutIncidence.Saturation FairDivision.Cake.OrderedCutIncidence.FiveInteriors
 open SmallThreeRoundingEncoding
 
 structure FiveCutFace {m : ℕ} (hm : 0 < m) (F : GridFace m) where

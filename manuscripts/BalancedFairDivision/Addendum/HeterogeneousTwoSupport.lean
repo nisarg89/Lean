@@ -1,4 +1,4 @@
-import BalancedFairDivision.Addendum.HeterogeneousTwoExistence
+import FairDivision.Cake.NecklaceItemOverlaps
 
 /-! Threshold admissibility and geometric deletion witnesses for two cake intervals. -/
 
@@ -8,8 +8,8 @@ namespace FairDivision.BF.Addendum.HeterogeneousTwoSupport
 
 open scoped BigOperators
 open Set AdmissibleRounding CakeRoundingGeometry
-open HeterogeneousTwoExistence
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource FairDivision.Topology
+open FairDivision.Cake.NecklaceItemOverlaps
+open FairDivision.Topology.ConstrainedNecklace.Configuration FairDivision.Topology
 
 noncomputable def mandatory {m : ℕ} (overlap : Fin m → ℝ) (ε : ℝ) : Finset (Fin m) :=
   open Classical in Finset.univ.filter fun item => 1 - ε < overlap item

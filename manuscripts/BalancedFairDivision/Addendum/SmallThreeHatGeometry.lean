@@ -9,7 +9,7 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.SmallThreeHatGeometry
 
 open FairDivision.Topology
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
+open FairDivision.Topology.ConstrainedNecklace.Configuration
 open SmallThreeGridModel
 open scoped BigOperators Classical
 

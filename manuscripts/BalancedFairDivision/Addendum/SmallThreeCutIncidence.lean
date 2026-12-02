@@ -8,7 +8,7 @@ open scoped BigOperators
 namespace FairDivision.BF.Addendum.SmallThreeCutIncidence
 
 open SmallThreeGridModel SmallThreeRoundingWeights SmallThreeRoundingMasks
-open SmallThreeIncidenceTable SmallThreeCutRepresentation
+open FairDivision.Cake.OrderedCutIncidence SmallThreeCutRepresentation
 
 private theorem partial_support {m k : ℕ} {hm : 0 < m} {F : GridFace m}
     {cuts : OrderedCuts m k} {label : Fin k → Fin 3}

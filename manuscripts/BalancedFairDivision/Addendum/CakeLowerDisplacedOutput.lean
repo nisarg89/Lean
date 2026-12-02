@@ -24,7 +24,7 @@ open CakeLowerPrefixRetention (OrderedSlots exists_orderedSlots)
 open CakeLowerResponseAssembly (State)
 open CakeQueryLowerHeadline (Division Acceptable IsTwoIntervalUnion not_acceptable_of_not_two_connected)
 open CakeRigidBlocks (bandMass)
-open CakeTranscriptLimits (leftEndpoint rightEndpoint)
+open FairDivision.Cake.CumulativeLimits (leftEndpoint rightEndpoint)
 open scoped Topology
 
 /-- A finite grid for one copy, with genuinely fixed knots for every interior record.
@@ -283,11 +283,11 @@ theorem exists_output_realization {Index : Type*} [Finite Index] {fixed : FixedC
     rcases lt_or_eq_of_le point.property.1 with h0 | h0
     · rcases lt_or_eq_of_le point.property.2 with h1 | h1
       · exact (moved row.1).keepsInterior row.2 point value hrecord h0 h1
-      · have hp : point = CakeTranscriptLimits.rightEndpoint := Subtype.ext h1
+      · have hp : point = FairDivision.Cake.CumulativeLimits.rightEndpoint := Subtype.ext h1
         rw [hp, (ledger.stage.normalized row).2] at old
         rw [old.symm, h1]
         exact ((moved row.1).fits row.2).2.2.2.1
-    · have hp : point = CakeTranscriptLimits.leftEndpoint := Subtype.ext h0.symm
+    · have hp : point = FairDivision.Cake.CumulativeLimits.leftEndpoint := Subtype.ext h0.symm
       rw [hp, (ledger.stage.normalized row).1] at old
       rw [old.symm, ← h0]
       exact ((moved row.1).fits row.2).2.2.1

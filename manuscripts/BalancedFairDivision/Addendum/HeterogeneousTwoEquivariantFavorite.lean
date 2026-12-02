@@ -6,8 +6,8 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.HeterogeneousTwoEquivariantFavorite
 
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
-open FairDivision.BF.Addendum.HeterogeneousTwoExistence
+open FairDivision.Topology.ConstrainedNecklace.Configuration
+open FairDivision.Cake.NecklaceItemOverlaps
 open FairDivision.BF.Addendum.HeterogeneousTwoAssembly
 
 theorem overlap_relabel {n m : ℕ} (perm : Equiv.Perm (Fin n)) (weight : Weights n)

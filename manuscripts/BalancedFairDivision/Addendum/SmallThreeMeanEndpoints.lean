@@ -1,4 +1,4 @@
-import BalancedFairDivision.Addendum.HeterogeneousTwoScoreCells
+import FairDivision.Cake.NecklaceItemOverlaps.AffineCells
 import BalancedFairDivision.Addendum.SmallThreeRoundingWeights
 
 /-! Left and right endpoints are affine in the mean of a grid face. -/
@@ -7,8 +7,8 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.SmallThreeMeanEndpoints
 
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
-open HeterogeneousTwoExistence HeterogeneousTwoScoreCells
+open FairDivision.Topology.ConstrainedNecklace.Configuration
+open FairDivision.Cake.NecklaceItemOverlaps FairDivision.Cake.NecklaceItemOverlaps.AffineCells
 open SmallThreeGridModel SmallThreeRoundingWeights
 open scoped BigOperators
 

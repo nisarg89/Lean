@@ -12,8 +12,8 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.HeterogeneousTwoContinuousScore
 
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
-open HeterogeneousTwoExistence HeterogeneousTwoSupport
+open FairDivision.Topology.ConstrainedNecklace.Configuration
+open FairDivision.Cake.NecklaceItemOverlaps HeterogeneousTwoSupport
 open HeterogeneousTwoEquivariantFavorite HeterogeneousTwoScoreCorrespondence
 
 private abbrev AttainableRow (n m : ℕ) : Type :=

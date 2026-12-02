@@ -1,4 +1,4 @@
-import BalancedFairDivision.Addendum.FourAgentParentCover
+import FairDivision.Topology.ThreeTorusObstruction.FundamentalCover
 import BalancedFairDivision.Addendum.FourAgentParentDouble
 
 /-! Descend the doubled parent cylinder to the period-two circle. -/
@@ -9,7 +9,9 @@ open scoped Topology
 
 namespace FairDivision.BF.Addendum.FourAgentTorusFamilyModel
 
-open FairDivision FourAgentTorusAssembly FourAgentObstructionModel FourAgentRankWeightModel
+open FairDivision.Topology.ThreeTorusObstruction
+
+open FairDivision FourAgentTorusAssembly FourAgentObstructionModel FairDivision.Finite.ProjectionRanking.WeightModel
 
 private theorem coe_parent_add_half (z : AddCircle (2 : ℝ)) :
     ((parentCoordinate z + 1 : ℝ) : AddCircle (2 : ℝ)) = z + ((1 : ℝ) : AddCircle (2 : ℝ)) := by
@@ -26,13 +28,13 @@ private theorem coe_parent_sub_half (z : AddCircle (2 : ℝ)) :
     _ = _ := coe_parent_add_half z
 /-- Close the doubled cylinder to a torus and retain all three relabeling laws. -/
 theorem double_parent_cylinder {m : ℕ}
-    (H : C(FourAgentRankModel.ParentCylinder, AllocationFlagRealization m)) (hc : ChildEquivariant H)
+    (H : C(FairDivision.Finite.ProjectionRanking.Model.ParentCylinder, AllocationFlagRealization m)) (hc : ChildEquivariant H)
     (hp : ∀ u v, (H (v, u, endTime)).1 =
       relabelWeights (relabelAllocation parentPermutation) (H (u, v, startTime)).1) :
     ∃ F : C(ThreeTorus, AllocationFlagRealization m), AllocationEquivariant F := by
   let F : ThreeTorus → AllocationFlagRealization m := fun x =>
     doubleParent H (x.1, x.2.1, parentCoordinate x.2.2)
-  have onCover (u v : FourAgentRankModel.Circle) (t : ℝ) (ht : t ∈ Set.Icc 0 2) :
+  have onCover (u v : FairDivision.Finite.ProjectionRanking.Model.Circle) (t : ℝ) (ht : t ∈ Set.Icc 0 2) :
       F (u, v, (t : AddCircle (2 : ℝ))) = doubleParent H (u, v, t) := by
     change doubleParent H (u, v, parentCoordinate (t : AddCircle (2 : ℝ))) = _
     by_cases hlt : t < 2

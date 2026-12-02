@@ -1,6 +1,6 @@
 import BalancedFairDivision.Addendum.ItemsThreePoolBases
 import BalancedFairDivision.Addendum.ItemsThreeExchangeArithmetic
-import BalancedFairDivision.Addendum.PoolScoreExchange
+import FairDivision.Topology.ExchangeScoreInterpolation
 import Mathlib.Topology.Path
 
 /-! Actual owner-specific witnesses along a single augmented exchange. -/
@@ -10,7 +10,7 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.ItemsThreePoolEdgeScore
 
 open ItemsThreeModel ItemsThreeBoundedIntervals ItemsThreePoolBases
-open PoolExchangeConnectivity PoolScoreExchange ItemsThreeExchangeArithmetic
+open PoolExchangeConnectivity FairDivision.Topology.ExchangeScoreInterpolation ItemsThreeExchangeArithmetic
 
 private structure Residual {m : ℕ} (q : ℕ) (bundle residual : Finset (Fin m)) : Prop where
   subset : residual ⊆ bundle

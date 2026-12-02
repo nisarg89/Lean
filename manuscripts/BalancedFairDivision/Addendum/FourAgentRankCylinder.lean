@@ -1,5 +1,5 @@
 import BalancedFairDivision.Addendum.FourAgentCylinderConcat
-import BalancedFairDivision.Addendum.FourAgentStockSchedule
+import FairDivision.Finite.ProjectionRanking.StockSchedule
 
 /-! Rank profiles prescribe the exact boundaries of the parent cylinders. -/
 
@@ -9,15 +9,15 @@ noncomputable section
 
 namespace FairDivision.BF.Addendum.FourAgentRankCylinder
 
-open FairDivision FourAgentRankModel FourAgentRankWeightModel FourAgentTorusAssembly
-open FourAgentTorusFamilyModel FourAgentCylinderConcat FourAgentStockSchedule
+open FairDivision FairDivision.Finite.ProjectionRanking.Model FairDivision.Finite.ProjectionRanking.WeightModel FourAgentTorusAssembly
+open FourAgentTorusFamilyModel FourAgentCylinderConcat FairDivision.Finite.ProjectionRanking.StockSchedule
 
 abbrev FramePair (m : ℕ) := RankProfile m × RankProfile m
 
 def windowFrames (m i : ℕ) : FramePair m := (intervalProfile m i, complementProfile m i)
 
 def profileWeight {m : ℕ} (ε : ℝ) (P : FramePair m)
-    (u v : FourAgentRankModel.Circle) (A : Allocation 4 m) : ℝ := by
+    (u v : FairDivision.Finite.ProjectionRanking.Model.Circle) (A : Allocation 4 m) : ℝ := by
   classical
   exact ∑ L : Binary m, ∑ R : Binary m, if combinedAllocation L R = A then
     rankWeight ε P.1 (direction u) L * rankWeight ε P.2 (direction v) R else 0
@@ -31,7 +31,7 @@ theorem RankCylinder.trans {m : ℕ} {ε : ℝ} {P Q R : FramePair m}
     (h : RankCylinder ε P Q) (g : RankCylinder ε Q R) : RankCylinder ε P R := by
   obtain ⟨F,hF,startF,endF⟩ := h
   obtain ⟨G,hG,startG,endG⟩ := g
-  have agree (u v : FourAgentRankModel.Circle) : F (u,v,endTime) = G (u,v,startTime) := by
+  have agree (u v : FairDivision.Finite.ProjectionRanking.Model.Circle) : F (u,v,endTime) = G (u,v,startTime) := by
     apply Subtype.ext
     apply Subtype.ext
     funext A
@@ -78,7 +78,7 @@ theorem window_balancedParents {m i : ℕ} (hi : i ≤ m / 2) :
   all_goals omega
 
 theorem profileWeight_from_distributions {m : ℕ} (ε : ℝ) (P : FramePair m)
-    (u v : FourAgentRankModel.Circle) (L R : Weights (Binary m))
+    (u v : FairDivision.Finite.ProjectionRanking.Model.Circle) (L R : Weights (Binary m))
     (first : ∀ p, L.val p = rankWeight ε P.1 (direction u) p)
     (second : ∀ p, R.val p = rankWeight ε P.2 (direction v) p)
     (A : Allocation 4 m) :

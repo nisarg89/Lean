@@ -1,4 +1,4 @@
-import BalancedFairDivision.Addendum.HeterogeneousTwoExistence
+import FairDivision.Cake.NecklaceItemOverlaps
 import BalancedFairDivision.Addendum.HeterogeneousTwoSupport
 import BalancedFairDivision.Addendum.HeterogeneousTwoRounding
 import BalancedFairDivision.Addendum.AdmissibleRoundingFlow
@@ -11,8 +11,8 @@ namespace FairDivision.BF.Addendum.HeterogeneousTwoAssembly
 
 open scoped BigOperators
 open FairDivision
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
-open FairDivision.BF.Addendum.HeterogeneousTwoExistence
+open FairDivision.Topology.ConstrainedNecklace.Configuration
+open FairDivision.Cake.NecklaceItemOverlaps
 open FairDivision.BF.Addendum.HeterogeneousTwoSupport
 
 /-- Every admissible allocation has threshold-admissible bundles in its overlap rows. -/

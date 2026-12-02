@@ -13,7 +13,7 @@ namespace FairDivision.BF.Addendum.CakeLowerCombinedLimit
 open CakeQueryModel CakeAdversaryAssembly CakeRigidMeasureLedger
 open CakeLowerReplyBridge (Stage rigidHistory profile16)
 open CakeLowerResponseAssembly CakeLowerFixedCopiesLimit
-open CakeTranscriptLimits (SlopeBounds)
+open FairDivision.Cake.CumulativeLimits (SlopeBounds)
 
 private theorem Stage.slopeBounds {stage : Stage} {lower upper : ℝ}
     (strict : stage.strict lower upper) (row : Row) : SlopeBounds lower upper (stage.cdf row) := by

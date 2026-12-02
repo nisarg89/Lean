@@ -327,7 +327,7 @@ theorem own_value_le_bandMass {row owner : Fin 4 ↪ Fin 16} {cut : Fin 5 → �
     branch.first_miss branch.middle_miss branch.last_miss
 
 open CakeLowerPrefixSupport CakeLowerReplyBridge CakeRigidMeasureLedger
-open CakeTranscriptLimits (Normalized SlopeBounds)
+open FairDivision.Cake.CumulativeLimits (Normalized SlopeBounds)
 open private HBlock.orientedSlice HBlock.slice
   from BalancedFairDivision.Addendum.CakeRigidMeasureLedger
 

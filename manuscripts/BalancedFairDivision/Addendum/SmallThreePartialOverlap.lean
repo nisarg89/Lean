@@ -8,8 +8,8 @@ open scoped BigOperators
 
 namespace FairDivision.BF.Addendum.SmallThreeRoundingEncoding
 
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
-open HeterogeneousTwoAssembly HeterogeneousTwoExistence SmallThreeGridModel
+open FairDivision.Topology.ConstrainedNecklace.Configuration
+open HeterogeneousTwoAssembly FairDivision.Cake.NecklaceItemOverlaps SmallThreeGridModel
 open SmallThreeRoundingWeights SmallThreeRoundingMasks
 
 noncomputable def partialAllowed {m : ℕ} (hm : 0 < m) (F : GridFace m) (s : Fin 3) :

@@ -1,4 +1,4 @@
-import BalancedFairDivision.Addendum.IdenticalHeadlineAdjacentJ
+import FairDivision.Finite.AdjacentDeletionIntervals
 import BalancedFairDivision.Addendum.RestrictedQueryUpperAssembly
 import BalancedFairDivision.Recording.ActualDummyRemoval
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
@@ -8,7 +8,7 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum
 
 open Recording
-open BalancedFairDivision.Addendum.IdenticalHeadlineAdjacentJ (faithfulJ)
+open FairDivision.Finite.AdjacentDeletionIntervals (faithfulJ)
 
 /-- A deletion is admissible when its real part, in the original order, has at most two intervals. -/
 noncomputable def identicalDeletionAdmissible {m d : ℕ} (C : Set (Fin (m + d))) : Prop :=

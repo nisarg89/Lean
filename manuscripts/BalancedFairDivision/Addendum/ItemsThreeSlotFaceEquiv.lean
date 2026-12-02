@@ -6,8 +6,8 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.ItemsThreeSlotFaceEquiv
 
-open ItemsThreeModel ItemsThreeSlotTarget ItemsThreeSourceFaces ItemsThreeSlotColumns
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
+open ItemsThreeModel ItemsThreeSlotTarget FairDivision.Topology.ConstrainedNecklace.FullLabelFaces ItemsThreeSlotColumns
+open FairDivision.Topology.ConstrainedNecklace.Configuration
 open scoped BigOperators
 
 abbrev FaceRounding {n : ℕ} (m : ℕ) (F : AllowedFace n) :=

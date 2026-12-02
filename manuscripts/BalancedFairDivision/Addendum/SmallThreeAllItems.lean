@@ -12,7 +12,7 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.SmallThreeAllItems
 
 open FairDivision FairDivision.Topology.NerveConnectivity
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
+open FairDivision.Topology.ConstrainedNecklace.Configuration
 open SmallAgentFlag SmallThreeCarrierMap SmallThreeCarrierTopology SmallThreeExceptionalGeometry
 open SmallThreeGridModel SmallThreeMatching SmallThreeRoundingAction SmallThreeRoundingBase
 

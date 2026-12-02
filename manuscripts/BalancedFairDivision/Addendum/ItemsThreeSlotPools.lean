@@ -1,5 +1,5 @@
 import BalancedFairDivision.Addendum.ItemsThreeSlotAction
-import BalancedFairDivision.Addendum.ItemsThreeOrderHomotopy
+import FairDivision.Topology.FiniteOrderComplex.Homotopy
 import BalancedFairDivision.Addendum.ItemsThreeModel
 import FairDivision.Topology.NerveConnectivity.RealizationEquiv
 
@@ -10,8 +10,8 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.ItemsThreeSlotPools
 
 open ItemsThreeSlotTarget ItemsThreeSlotAction ItemsThreeModel
-open ItemsThreePoolRealization ItemsThreeOrderHomotopy
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
+open FairDivision.Topology.FiniteOrderComplex FairDivision.Topology.FiniteOrderComplex
+open FairDivision.Topology.ConstrainedNecklace.Configuration
 open FairDivision.Topology FairDivision.Topology.NerveConnectivity
 open scoped BigOperators
 
@@ -123,11 +123,11 @@ theorem poolAt_relabel {n m : ℕ} (perm : Equiv.Perm (Fin n))
   · simp only [poolAt_credit, relabelSlotTarget_val, relabelAmbient_credit]
 
 noncomputable def poolRow {n m : ℕ} (position : Fin n) :
-    C(PoolPoint (SlotTarget n m), PoolPoint (Pool m (upperSize n m - 1))) :=
+    C(OrderPoint (SlotTarget n m), OrderPoint (Pool m (upperSize n m - 1))) :=
   realizeOrderMap (poolAt position)
 
 theorem poolRow_relabel {n m : ℕ} (perm : Equiv.Perm (Fin n))
-    (position : Fin n) (x : PoolPoint (SlotTarget n m)) :
+    (position : Fin n) (x : OrderPoint (SlotTarget n m)) :
     poolRow (perm position) (relabelSlotPoint perm x) = poolRow position x := by
   apply Subtype.ext
   simp only [poolRow, realizeOrderMap_val, relabelSlotPoint_val, stdSimplex.map_comp_apply]
@@ -135,20 +135,20 @@ theorem poolRow_relabel {n m : ℕ} (perm : Equiv.Perm (Fin n))
   funext vertex
   exact poolAt_relabel perm position vertex
 
-theorem poolRows_have_carriers {n m : ℕ} (x : PoolPoint (SlotTarget n m)) :
-    ∃ (face : Fin n → PoolFace (Pool m (upperSize n m - 1)))
+theorem poolRows_have_carriers {n m : ℕ} (x : OrderPoint (SlotTarget n m)) :
+    ∃ (face : Fin n → OrderFace (Pool m (upperSize n m - 1)))
       (top : Fin n → Pool m (upperSize n m - 1)),
-      (∀ s, poolRow s x ∈ poolCarrier (face s) ∧ top s ∈ (face s).val ∧
+      (∀ s, poolRow s x ∈ orderCarrier (face s) ∧ top s ∈ (face s).val ∧
         ∀ p ∈ (face s).val, p ≤ top s) ∧
       (∀ s t, s ≠ t → Disjoint (top s).val.1 (top t).val.1) ∧
       (∑ s, ((top s).val.2 : ℕ)) ≤ n * upperSize n m - m := by
   classical
   let S := finiteSimplexSupport x.val
-  have chain : S ∈ poolOrderComplex (SlotTarget n m) := x.property
+  have chain : S ∈ orderComplex (SlotTarget n m) := x.property
   obtain ⟨maximum, isMax⟩ := Finset.exists_maximal chain.1
   have dominates (v : SlotTarget n m) (hv : v ∈ S) : v ≤ maximum :=
     (chain.2 v hv maximum isMax.1).elim id (isMax.2 hv)
-  let face (s : Fin n) : PoolFace (Pool m (upperSize n m - 1)) :=
+  let face (s : Fin n) : OrderFace (Pool m (upperSize n m - 1)) :=
     ⟨S.image (poolAt s), by
       refine ⟨chain.1.image _, ?_⟩
       intro a ha b hb

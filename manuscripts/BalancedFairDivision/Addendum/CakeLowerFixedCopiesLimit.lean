@@ -12,7 +12,7 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.CakeLowerFixedCopiesLimit
 
 open CakeQueryModel CakeAdversaryAssembly CakeRigidMeasureLedger Filter
-open CakeTranscriptLimits (Normalized SlopeBounds)
+open FairDivision.Cake.CumulativeLimits (Normalized SlopeBounds)
 
 /-- A canonical fixed-copy limit for tracked histories. The histories may
 already have been reindexed from another agent labelling. -/

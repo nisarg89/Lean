@@ -1,4 +1,4 @@
-import BalancedFairDivision.Addendum.CakeFavoriteSource
+import FairDivision.Topology.ConstrainedNecklace.Configuration
 import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
 
 /-! The finite integer-third grid for the three-agent equal-length slice. -/
@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.SmallThreeGridModel
 
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
+open FairDivision.Topology.ConstrainedNecklace.Configuration
 open scoped BigOperators Classical
 
 def gridSupport {m : ℕ} (k : Vertex 3 → Fin (m + 1)) : Finset (Vertex 3) :=

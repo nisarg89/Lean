@@ -1,6 +1,6 @@
-import BalancedFairDivision.Addendum.SmallThreeIncidenceTable
+import FairDivision.Cake.OrderedCutIncidence
 import BalancedFairDivision.Addendum.SmallThreeRoundingMasks
-import BalancedFairDivision.Addendum.ItemsThreeSourceFaces
+import FairDivision.Topology.ConstrainedNecklace.FullLabelFaces
 import BalancedFairDivision.Addendum.ItemsThreeSlotColumns
 import Batteries.Tactic.OpenPrivate
 
@@ -14,11 +14,11 @@ noncomputable section
 namespace FairDivision.BF.Addendum.SmallThreeCutRepresentation
 
 open FairDivision.Topology
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
-open HeterogeneousTwoExistence SmallThreeGridModel SmallThreeRoundingWeights
-open SmallThreeRoundingMasks ItemsThreeSourceFaces ItemsThreeSlotColumns SmallThreeIncidenceTable
+open FairDivision.Topology.ConstrainedNecklace.Configuration
+open FairDivision.Cake.NecklaceItemOverlaps SmallThreeGridModel SmallThreeRoundingWeights
+open SmallThreeRoundingMasks FairDivision.Topology.ConstrainedNecklace.FullLabelFaces ItemsThreeSlotColumns FairDivision.Cake.OrderedCutIncidence
 
-open private clip_mono from BalancedFairDivision.Addendum.HeterogeneousTwoExistence
+open private clip_mono from FairDivision.Cake.NecklaceItemOverlaps
 
 private def cumulative {k : ℕ} (len : Fin k → ℝ) (j : ℕ) : ℝ :=
   ∑ i, if i.val < j then len i else 0

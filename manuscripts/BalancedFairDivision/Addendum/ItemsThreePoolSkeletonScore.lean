@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.ItemsThreePoolSkeletonScore
 
-open ItemsThreeModel ItemsThreePoolBases ItemsThreePoolRealization ItemsThreePoolSupport
+open ItemsThreeModel ItemsThreePoolBases FairDivision.Topology.FiniteOrderComplex ItemsThreePoolSupport
 open ItemsThreePoolScoreExtension FairDivision.Topology FairDivision.Topology.NerveConnectivity
 
 theorem oneSkeleton_of_pool_edges {n m q : ℕ} (v : Fin n → Finset (Fin m) → ℝ)
@@ -60,7 +60,7 @@ theorem oneSkeleton_of_pool_edges {n m q : ℕ} (v : Fin n → Finset (Fin m) �
     change ends.second ∈ F.val
     rw [ends.face_eq]
     simp
-  have comparable := ((mem_poolOrderComplex_iff _).mp face).2 _ first _ second
+  have comparable := ((mem_orderComplex_iff _).mp face).2 _ first _ second
   change PoolChoice v owner (score (includeSmall x)) top
   rw [onFace F (includeSmall x) inFace]
   exact edgeValid ends.first ends.second top (above _ first) (above _ second) comparable _ owner

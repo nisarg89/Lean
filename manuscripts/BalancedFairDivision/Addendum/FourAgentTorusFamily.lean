@@ -8,8 +8,10 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.FourAgentTorusFamily
 
+open FairDivision.Topology.ThreeTorusObstruction
+
 open FairDivision FourAgentTorusAssembly FourAgentObstructionModel
-open FourAgentRankedParent FourAgentTorusFamilyModel FourAgentObstruction
+open FourAgentRankedParent FourAgentTorusFamilyModel FourAgentFairFromTorus
 
 theorem exists_four_allocation_family (m : ℕ) :
     ∃ F : C(ThreeTorus, AllocationFlagRealization m), AllocationEquivariant F := by

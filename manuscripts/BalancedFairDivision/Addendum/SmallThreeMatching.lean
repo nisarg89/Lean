@@ -1,4 +1,4 @@
-import BalancedFairDivision.Addendum.CakeFavoriteMatching
+import FairDivision.Topology.ConstrainedNecklace.FavoriteMatching
 import BalancedFairDivision.Addendum.SmallAgentHallMap
 
 /-! Favorite matching applied to the Hall scores of an equivariant allocation map. -/
@@ -7,8 +7,8 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.SmallThreeMatching
 
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteMatching
+open FairDivision.Topology.ConstrainedNecklace.Configuration
+open FairDivision.Topology.ConstrainedNecklace.FavoriteMatching
 open SmallAgentFlag SmallAgentHallMap
 open scoped BigOperators
 

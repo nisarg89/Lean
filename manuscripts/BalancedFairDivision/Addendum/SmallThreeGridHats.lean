@@ -11,9 +11,9 @@ set_option linter.deprecated false
 namespace FairDivision.BF.Addendum.SmallThreeGridHats
 
 open FairDivision.Topology FairDivision.Topology.NerveConnectivity
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
+open FairDivision.Topology.ConstrainedNecklace.Configuration
 open SmallThreeGridModel SmallThreeHatGeometry SmallThreeGridRows SmallThreeGridChoices
-open SmallThreeGridCorners SmallThreeGridArithmetic SmallThreePlanarHats SmallThreePlanarGrid
+open SmallThreeGridCorners FairDivision.Topology.TriangularHats.GridArithmetic FairDivision.Topology.TriangularHats SmallThreePlanarGrid
 open scoped BigOperators Classical
 
 private theorem otherRows : ∀ single : Fin 3,

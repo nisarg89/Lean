@@ -1,6 +1,6 @@
 import BalancedFairDivision.Addendum.CakeAdversaryAssembly
 import BalancedFairDivision.Addendum.CakePerturbation
-import BalancedFairDivision.Addendum.CakeTranscriptLimits
+import FairDivision.Cake.CumulativeLimits
 import Mathlib.MeasureTheory.Measure.Stieltjes
 
 /-! Cumulative realizations and transcript tracking for the rigid cake adversary. -/
@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.CakeRigidMeasureLedger
 
-open CakeQueryModel CakeTranscriptLimits MeasureTheory Set Filter
+open CakeQueryModel FairDivision.Cake.CumulativeLimits MeasureTheory Set Filter
 open scoped Topology
 
 private noncomputable def clamp (point : ℝ) : CakeQueryModel.Point :=

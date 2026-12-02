@@ -12,7 +12,7 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.CakeLowerPrefixSupport
 
 open CakeQueryModel CakeRigidMeasureLedger MeasureTheory Set Filter
-open CakeTranscriptLimits hiding Point
+open FairDivision.Cake.CumulativeLimits hiding Point
 open scoped Topology NNReal ENNReal
 
 open private clamp clamp_below clamp_above clamp_coe stieltjes stieltjes_interval

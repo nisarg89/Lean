@@ -2,7 +2,7 @@
 
 Lean 4 formalization of
 
-- *Balanced Fair Division* by Benjamin Cookson, Jakob de Raaij, Max Dupré la Tour, and Nisarg Shah. [Manuscript](https://www.cs.toronto.edu/~nisarg/papers/balanced-ef1.pdf) · [Lean certificate](../BalancedFairDivision/Certificate.lean)
+- *Balanced Fair Division* by Benjamin Cookson, Jakob de Raaij, Max Dupré la Tour, and Nisarg Shah. [Lean certificate](../BalancedFairDivision/Certificate.lean)
 - Its AI-generated addendum, with human supervision by the same four authors. [Lean certificate](../BalancedFairDivision/Addendum/Certificate.lean)
 
 For $n\ge1$ agents and $m$ items, write $q=\lceil m/n\rceil$. A **balanced** allocation gives each agent either $\lfloor m/n\rfloor$ or $q$ items. **EF[$k$,$k$]** means that in each pairwise envy comparison one may remove up to $k$ items from each bundle. The agent making the comparison evaluates both remaining bundles. Item valuations may be arbitrary real-valued set functions. [Definitions](../../Library/FairDivision/Definitions.lean)
@@ -40,6 +40,8 @@ For ordered items, an interval consists of consecutive items. For cake, balance 
 
 Both randomized lower bounds allow adaptive queries and require success probability at least $2/3$ on every instance. The lower bounds already hold on normalized monotone item valuations. The two-agent running-time bound counts operations on item indices and exact value comparisons.
 
+The allocation models, query protocols, and prime-power favorite-matching theorem can be imported independently. [Shared fair-division library](../../Library/FairDivision/README.md)
+
 ## Build and audit
 
 With Git, Python 3, and [Elan](https://github.com/leanprover/elan) installed, run these commands from the repository root. The project pins [Lean 4.35.0](../../lean/lean-toolchain) and its [dependencies](../../lean/lake-manifest.json).
@@ -53,13 +55,22 @@ The manuscript and addendum have independent certificate entry points. The manus
 
 ## Restore the compiled proofs
 
-For Linux x86-64 with Lean 4.35.0, check out the source revision attached to the [manuscript and addendum release](https://github.com/nisarg89/Lean/releases/tag/balanced-fair-division-addendum-20261202). Download its three Lake cache archives and `SHA256SUMS` into one directory. The restore requires compiled artifacts for the nine Git packages in the dependency lock, including Mathlib, and for the vendored topology package. The [earlier manuscript release](https://github.com/nisarg89/Lean/releases/tag/balanced-fair-division-932c28c) provides the cache for that earlier source revision.
+For Linux x86-64 with Lean 4.35.0, check out the source revision attached to the [manuscript and addendum release](https://github.com/nisarg89/Lean/releases/tag/balanced-fair-division-addendum-20261202). Download its three Lake cache archives and `SHA256SUMS` into one directory. The restore requires compiled artifacts for the nine Git packages in the dependency lock, including Mathlib, and for the vendored topology package. From a fresh checkout, run the following from `lean/` to fetch the pinned Mathlib cache and build the vendored topology library.
+
+```sh
+lake exe cache get
+lake build @dkgm_topology_source/RequestProject
+```
+
+The [earlier manuscript release](https://github.com/nisarg89/Lean/releases/tag/balanced-fair-division-932c28c) provides the cache for that earlier source revision.
 
 From the repository root, set `asset_dir` to the download directory. Verify the checksums before importing the compiled proofs.
 
 ```sh
+(
+set -eu
 asset_dir=/absolute/path/to/downloads
-(cd "$asset_dir" && sha256sum -c SHA256SUMS) || exit 1
+(cd "$asset_dir" && sha256sum -c SHA256SUMS)
 cd lean
 bf_cache_tmp=$(mktemp -d)
 export LAKE_ARTIFACT_CACHE=true
@@ -72,6 +83,7 @@ done
 lake --no-cache --rehash --no-build build +FairDivision.BF.Certificate +BalancedFairDivision.Addendum.Certificate
 python3 scripts/verify-paper.py BF --skip-cache
 python3 scripts/verify-paper.py BFAddendum --skip-cache
+)
 ```
 
 The `--no-build` check confirms Lake can use the restored certificates without recompiling them. For an independent source build, use the build-and-audit commands in a fresh checkout.

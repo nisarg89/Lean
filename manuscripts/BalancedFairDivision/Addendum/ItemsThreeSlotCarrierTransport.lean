@@ -1,4 +1,4 @@
-import BalancedFairDivision.Addendum.ItemsThreePackingBase
+import FairDivision.Topology.OrderedIntervalPacking.FixedMinimum
 import BalancedFairDivision.Addendum.ItemsThreeSlotAction
 
 /-! Identify each face's order-complex realization with its ambient carrier. -/
@@ -7,13 +7,13 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.ItemsThreeSlotCarrierTransport
 
-open ItemsThreeSlotTarget ItemsThreeSourceFaces ItemsThreePoolRealization ItemsThreeSlotAction
-open ItemsThreePackingBase ItemsThreePackingSpec
+open ItemsThreeSlotTarget FairDivision.Topology.ConstrainedNecklace.FullLabelFaces FairDivision.Topology.FiniteOrderComplex ItemsThreeSlotAction
+open FairDivision.Topology.OrderedIntervalPacking.FixedMinimum FairDivision.Topology.OrderedIntervalPacking.Spec
 open FairDivision.Topology.NerveConnectivity
 
 noncomputable def slotCarrierHomeomorph {n m : ℕ} (F : AllowedFace n)
     [Nonempty (SlotFaceTarget m F)] :
-    PoolPoint (SlotFaceTarget m F) ≃ₜ ↥(slotCarrier (m := m) F) := by
+    OrderPoint (SlotFaceTarget m F) ≃ₜ ↥(slotCarrier (m := m) F) := by
   let good (v : SlotTarget n m) := facePacking F.val v.val
   let repackage : simplicialRealization (constrainedComplex good) ≃ₜ ↥(slotCarrier (m := m) F) :=
     { toFun := fun x => ⟨⟨x.val, x.property.1⟩, x.property.2⟩
@@ -26,7 +26,7 @@ noncomputable def slotCarrierHomeomorph {n m : ℕ} (F : AllowedFace n)
 
 theorem slotCarrier_connected_of_orderIso {W : Type*} [Fintype W] [Preorder W]
     {n m k : ℕ} (F : AllowedFace n) (e : SlotFaceTarget m F ≃o W)
-    (h : NullConnectedSpace k (PoolPoint W)) :
+    (h : NullConnectedSpace k (OrderPoint W)) :
     NullConnectedSpace k ↥(slotCarrier (m := m) F) := by
   have hasVertex : Nonempty (SlotFaceTarget m F) := by
     obtain ⟨point⟩ := h.1

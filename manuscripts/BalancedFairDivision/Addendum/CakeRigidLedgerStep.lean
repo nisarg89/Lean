@@ -10,7 +10,7 @@ namespace FairDivision.BF.Addendum.CakeRigidLedgerStep
 
 open CakeQueryModel CakeAdversaryAssembly
 open CakeRigidMeasureLedger CakePerturbation
-open CakeTranscriptLimits (Normalized)
+open FairDivision.Cake.CumulativeLimits (Normalized)
 
 abbrev FiniteLedger {Agent : Type*}
     (recorded : Agent → Point → ℝ → Prop) (history : History Agent) : Prop :=
@@ -132,7 +132,7 @@ end FairDivision.BF.Addendum.CakeRigidLedgerStep
 namespace FairDivision.BF.Addendum.CakeRigidMeasureLedger.FixedCopies
 
 open CakeQueryModel CakeRigidMeasureLedger CakePerturbation
-open CakeTranscriptLimits (Normalized)
+open FairDivision.Cake.CumulativeLimits (Normalized)
 open FairDivision.BF.Addendum.CakeRigidLedgerStep
 
 /-- Add the local values at exactly the moving-agent endpoints emitted by a reply.
@@ -252,7 +252,7 @@ namespace FairDivision.BF.Addendum.CakeRigidLedgerStep
 
 open CakeQueryModel CakeAdversaryAssembly
 open CakeRigidMeasureLedger CakePerturbation
-open CakeTranscriptLimits (Normalized)
+open FairDivision.Cake.CumulativeLimits (Normalized)
 
 /-- A valid ordinary reply extends the fixed-copy ledger, preserves prior-history
 legality, transfers the reply to any profile agreeing at the new knots, and keeps

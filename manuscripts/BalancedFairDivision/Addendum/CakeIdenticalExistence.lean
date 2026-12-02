@@ -2,10 +2,10 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Logic.Equiv.Fin.Basic
 import BalancedFairDivision.Addendum.CakeFeasibilityClosed
 import BalancedFairDivision.Addendum.CakePhysicalFibers
-import BalancedFairDivision.Addendum.CakePrimeFactorRecursion
-import BalancedFairDivision.Addendum.CakeRecordingSeparation
-import BalancedFairDivision.Addendum.CakePathSeparation
-import BalancedFairDivision.Addendum.CakeTemplateJoinPartition
+import FairDivision.Topology.PrimeFactorRecursion
+import FairDivision.Topology.SignedDistanceRecording
+import FairDivision.Topology.AAK.CyclicPathZero
+import FairDivision.Cake.IntervalTemplates.JoinPartition
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Topology.Order.ProjIcc
 
@@ -13,11 +13,11 @@ namespace BalancedFairDivision.Addendum.CakeIdenticalExistence
 
 open scoped BigOperators
 open Set MeasureTheory CakePhysicalPieces CakeFeasibilityClosed
-open FairDivision.BF.Addendum.CakePrimeFactorRecursion
-open FairDivision.BF.Addendum.CakePathSeparation
+open FairDivision.Topology.PrimeFactorRecursion
+open FairDivision.Topology.AAK.CyclicPathZero
 open FairDivision.Topology.AAK.ZeroFreeBipyramid (total)
-open CakeTemplateTransport (volumeReal_endpointSet)
-open CakeTemplateJoinMap CakeTemplateJoinPartition
+open FairDivision.Cake.IntervalTemplates.Transport (volumeReal_endpointSet)
+open FairDivision.Cake.IntervalTemplates.JoinMap FairDivision.Cake.IntervalTemplates.JoinPartition
 
 theorem pasteIndexedPartitions {Slot Child Leaf Value : Type*}
     [Fintype Slot] [Fintype Child] [Fintype Leaf] [AddCommMonoid Value]
@@ -101,7 +101,7 @@ private theorem pieceLength_mk (cake : CakeSet) :
   change (volume (symmDiff cake.val (⊥ : Set ℝ))).toReal = (volume cake.val).toReal
   rw [symmDiff_bot]
 
-private theorem pieceLength_piece (ends : CakeTemplateTransport.PhysicalEndpoints) :
+private theorem pieceLength_piece (ends : FairDivision.Cake.IntervalTemplates.Transport.PhysicalEndpoints) :
     pieceLength (piece ends) = endpointLength ends.val :=
   (pieceLength_mk (cakeSet ends)).trans (volumeReal_endpointSet ends)
 
@@ -114,7 +114,7 @@ private theorem indicator_ae (cake : CakeSet) :
   exact indicatorConstLp_coeFn (p := 1) (hs := cake.property.1) (hμs := hfinite) (c := (1 : ℝ))
 
 private theorem sum_physical_indicators {p : ℕ} [Fact p.Prime]
-    (source : CyclicSource p) (ends : CakeTemplateTransport.PhysicalEndpoints) :
+    (source : CyclicSource p) (ends : FairDivision.Cake.IntervalTemplates.Transport.PhysicalEndpoints) :
     (∑ label : ZMod p, indicator (physicalPiece source ends (Multiplicative.ofAdd label))) =
       indicator (piece ends) := by
   classical
@@ -158,10 +158,10 @@ section Prime
 variable {n a p : ℕ} [Fact p.Prime]
 
 private def slotArgs (z : Parent n (a * p) × CyclicSource p) :
-    CyclicSource p × CakeTemplateTransport.PhysicalEndpoints := (z.2, z.1.val)
+    CyclicSource p × FairDivision.Cake.IntervalTemplates.Transport.PhysicalEndpoints := (z.2, z.1.val)
 
 private noncomputable def pieceAtLabel (label : ZMod p)
-    (point : CyclicSource p × CakeTemplateTransport.PhysicalEndpoints) : Piece :=
+    (point : CyclicSource p × FairDivision.Cake.IntervalTemplates.Transport.PhysicalEndpoints) : Piece :=
   physicalPiece point.1 point.2 (Multiplicative.ofAdd label)
 
 private noncomputable def slotPiece (z : Parent n (a * p) × CyclicSource p) (label : ZMod p) :
@@ -392,7 +392,7 @@ theorem exists_prime_recorder {n a p : ℕ} {lower upper : ℝ} (ha : 0 < a) (hp
       (congrArg (fun point => point.2.val) path.source)
       (congrArg (fun point => point.2.val) path.target)
   obtain ⟨record, hrecord, _, hzero, hlo, hhi⟩ :=
-    FairDivision.BF.Addendum.CakeRecordingSeparation.exists_signed_distance_recording
+    FairDivision.Topology.SignedDistanceRecording.exists_signed_distance_recording
       (project_quotient n (a * p)) (project_pathConnected_fiber fractionPos)
       hjoined (isClosed_feasibleCake hvalue) hneg hpos hbarrier
   let lift := fun point : Q n (a * p) × ℝ => (point.1, projIcc lower upper ordered point.2)

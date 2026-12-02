@@ -9,7 +9,7 @@ open scoped Topology BigOperators
 
 namespace FairDivision.BF.Addendum.FourAgentTorusFamilyModel
 
-open FairDivision FourAgentRankModel FourAgentRankWeightModel FourAgentStockTransport
+open FairDivision FairDivision.Finite.ProjectionRanking.Model FairDivision.Finite.ProjectionRanking.WeightModel FourAgentStockTransport
 open FourAgentTorusAssembly FourAgentObstructionModel
 
 private abbrev PairIndex (m : ℕ) := Binary m × Binary m
@@ -128,8 +128,8 @@ theorem combinedWeight_exchanged {m : ℕ} {S T : Finset (Fin m)} (h : BalancedP
   exact combinedAllocation_parent h (L.2.1 a ha) (R.2.1 b hb)
 
 theorem fixed_stock_product {m : ℕ} {S T : Finset (Fin m)} (h : BalancedParents S T)
-    (L : C(FourAgentRankModel.Circle × unitInterval, StockPoint S))
-    (R : C(FourAgentRankModel.Circle × unitInterval, StockPoint T))
+    (L : C(FairDivision.Finite.ProjectionRanking.Model.Circle × unitInterval, StockPoint S))
+    (R : C(FairDivision.Finite.ProjectionRanking.Model.Circle × unitInterval, StockPoint T))
     (hL : ∀ u t, (L (halfTurn u, t)).1 = relabelWeights (binaryPerm m) (L (u, t)).1)
     (hR : ∀ v t, (R (halfTurn v, t)).1 = relabelWeights (binaryPerm m) (R (v, t)).1) :
     ∃ H : C(ParentCylinder, AllocationFlagRealization m), ChildEquivariant H ∧

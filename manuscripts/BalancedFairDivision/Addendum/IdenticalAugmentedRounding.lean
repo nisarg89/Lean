@@ -1,6 +1,6 @@
-import BalancedFairDivision.Addendum.IdenticalDummyBasisLift
-import BalancedFairDivision.Addendum.IdenticalItemsRankCertificate
-import BalancedFairDivision.Addendum.IdenticalHeadlineAssembly
+import FairDivision.Matroid.BasisPolytopeComap
+import FairDivision.Matroid.FractionalRankBounds
+import FairDivision.Matroid.EqualRankPartition
 import BalancedFairDivision.Addendum.IdenticalRestrictedWitnessBridge
 
 /-! Positive-dummy rounding of approximate basis-polytope rows. -/
@@ -9,9 +9,9 @@ open scoped BigOperators ENat
 
 namespace FairDivision.BF.Addendum.IdenticalAugmentedRounding
 
-open BalancedFairDivision.Addendum.IdenticalDummyBasisLift
-open BalancedFairDivision.Addendum.IdenticalItemsSmallRank
-open IdenticalItemsMatroidUnion IdenticalHeadlineAssembly
+open FairDivision.Matroid.BasisPolytopeComap
+open FairDivision.Matroid.SmallRankThresholds
+open FairDivision.Matroid.Partition FairDivision.Matroid.EqualRankPartition
 
 variable {n m d q : ℕ}
 
@@ -68,7 +68,7 @@ private theorem rank_cover_of_polytope_rows {Item : Type} [Fintype Item] [Decida
       (M i).IsBase (B i z : Set Item) ∧ basisIndicator (B i z : Set Item) = z := by
     have h : z ∈ basisIndicators (M i) := ((vertices i).mem_toFinset).mp hz
     simpa [B, h, Set.Finite.coe_toFinset] using h.choose_spec
-  apply IdenticalItemsRankCertificate.card_le_sum_subsetRank M
+  apply FairDivision.Matroid.FractionalRankBounds.card_le_sum_subsetRank M
     (fun i => (vertices i).toFinset) B w row approx
     (fun i z hz => (hB i z hz).1)
     (fun i z hz => hw i z ((vertices i).mem_toFinset.mp hz)) htotal ?_ hcol ?_ test
@@ -128,7 +128,7 @@ theorem exists_projected_basis_partition (hn : 0 < n) (hd : 0 < d)
   exact ⟨hsize i, hi, hb', hJ i _ hb'⟩
 
 open Recording
-open BalancedFairDivision.Addendum.IdenticalHeadlineAdjacentJ (faithfulJ)
+open FairDivision.Finite.AdjacentDeletionIntervals (faithfulJ)
 
 /-- Forget the identities of dummy labels in a bundle in the witness bridge's numbering. -/
 def projectLabel : Fin (m + d) → Option (Fin m) :=

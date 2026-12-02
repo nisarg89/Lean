@@ -1,4 +1,4 @@
-import BalancedFairDivision.Addendum.FourAgentObstruction
+import FairDivision.Topology.ThreeTorusObstruction
 import BalancedFairDivision.Addendum.FourAgentHallBridge
 import BalancedFairDivision.Addendum.SmallAgentHallMap
 
@@ -8,7 +8,9 @@ set_option autoImplicit false
 
 open scoped Topology
 
-namespace FairDivision.BF.Addendum.FourAgentObstruction
+namespace FairDivision.BF.Addendum.FourAgentFairFromTorus
+
+open FairDivision.Topology.ThreeTorusObstruction
 
 open FairDivision FourAgentTorusAssembly FourAgentObstructionModel
 open SmallAgentHallMap SmallAgentFlag
@@ -46,4 +48,4 @@ theorem four_agents_of_equivariant_flag {m : ℕ} (v : Fin 4 → Finset (Fin m) 
   apply exists_fair_of_hallScore_zero (by decide : 0 < 4) v (flags x)
   exact differenceCoordinates_eq_zero (hallScore_sum_zero (by decide) v (flags x)) hx
 
-end FairDivision.BF.Addendum.FourAgentObstruction
+end FairDivision.BF.Addendum.FourAgentFairFromTorus

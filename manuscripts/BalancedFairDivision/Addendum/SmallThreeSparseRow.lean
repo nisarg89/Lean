@@ -7,7 +7,7 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.SmallThreeSparseRow
 
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
+open FairDivision.Topology.ConstrainedNecklace.Configuration
 open SmallThreeGridModel
 open scoped BigOperators
 

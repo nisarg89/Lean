@@ -1,4 +1,4 @@
-import BalancedFairDivision.Addendum.CakeFavoriteMatching
+import FairDivision.Topology.ConstrainedNecklace.FavoriteMatching
 import BalancedFairDivision.Addendum.ItemsThreeFiniteCompletion
 import BalancedFairDivision.Addendum.ItemsThreePoolScores
 import BalancedFairDivision.PaddingArithmetic
@@ -9,22 +9,22 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.ItemsThreeRestrictedWitnesses
 
-open ItemsThreeModel ItemsThreePoolRealization ItemsThreePoolScores ItemsThreeFiniteCompletion
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteMatching
+open ItemsThreeModel FairDivision.Topology.FiniteOrderComplex ItemsThreePoolScores ItemsThreeFiniteCompletion
+open FairDivision.Topology.ConstrainedNecklace.Configuration
+open FairDivision.Topology.ConstrainedNecklace.FavoriteMatching
 open scoped BigOperators
 
 theorem three_interval_restricted_witnesses_of_carriers {n m : ℕ}
     (hn : IsPrimePowerAgentCount n) (hm : n < m)
     (v : Fin n → Finset (Fin m) → ℝ)
-    (carriers : ∃ row : Fin n → C(slice n, PoolPoint (Pool m (upperSize n m - 1))),
+    (carriers : ∃ row : Fin n → C(slice n, OrderPoint (Pool m (upperSize n m - 1))),
       (∀ (perm : Equiv.Perm (Fin n)) (point : slice n) position,
         row (perm position) ⟨relabel perm point.val, relabel_mem_slice perm point.property⟩ =
           row position point) ∧
       ∀ point : slice n,
-        ∃ (face : Fin n → PoolFace (Pool m (upperSize n m - 1)))
+        ∃ (face : Fin n → OrderFace (Pool m (upperSize n m - 1)))
           (top : Fin n → Pool m (upperSize n m - 1)),
-          (∀ s, row s point ∈ poolCarrier (face s) ∧ top s ∈ (face s).val ∧
+          (∀ s, row s point ∈ orderCarrier (face s) ∧ top s ∈ (face s).val ∧
             ∀ p ∈ (face s).val, p ≤ top s) ∧
           (∀ s t, s ≠ t → Disjoint (top s).val.1 (top t).val.1) ∧
           (∑ s, ((top s).val.2 : ℕ)) ≤ n * upperSize n m - m) :

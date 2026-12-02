@@ -1,6 +1,6 @@
 import BalancedFairDivision.Addendum.IdenticalCakeOverlapColumns
-import BalancedFairDivision.Addendum.IdenticalHeadlineSelector
-import BalancedFairDivision.Addendum.IdenticalOverlapFiber
+import FairDivision.Topology.ApproximateGraphSelection
+import FairDivision.Cake.TwoIntervalOverlap.ThresholdFibers
 
 /-! Approximate overlap rows selected along an actual equal-score cake division. -/
 
@@ -10,12 +10,12 @@ namespace FairDivision.BF.Addendum.IdenticalApproximateRows
 
 open scoped BigOperators
 open Set
-open IdenticalHeadlineSelector IdenticalOverlapFiber
+open FairDivision.Topology.ApproximateGraphSelection FairDivision.Cake.TwoIntervalOverlap.ThresholdFibers
 open BalancedFairDivision.Addendum
 open CakeFeasibilityClosed CakeIdenticalExistence IdenticalCakeScoreBridge IdenticalCakeOverlapColumns
-open IdenticalHeadlineOverlapDomain IdenticalHeadlineOverlapThresholdCompact
-open IdenticalItemsSmallRank
-open IdenticalHeadlineThresholdGraphDischarged (Admissible)
+open FairDivision.Cake.TwoIntervalOverlap.Domain FairDivision.Cake.TwoIntervalOverlap.ThresholdCompactness
+open FairDivision.Matroid.SmallRankThresholds
+open FairDivision.Matroid.ThresholdGraph.Admissibility (Admissible)
 
 /-- For each agent, an admissible matroid witnesses an overlap row in its basis polytope.
 The row is within the requested ℓ¹ tolerance of the cake overlap row, and the local threshold

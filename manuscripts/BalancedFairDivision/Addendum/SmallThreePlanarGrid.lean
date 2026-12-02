@@ -1,5 +1,5 @@
 import BalancedFairDivision.Addendum.SmallThreeGridChoices
-import BalancedFairDivision.Addendum.SmallThreePlanarHats
+import FairDivision.Topology.TriangularHats
 import BalancedFairDivision.Addendum.SmallThreeSparseDistance
 
 /-! A supported global grid hat is the corresponding planar hat. -/
@@ -9,9 +9,9 @@ set_option autoImplicit false
 namespace FairDivision.BF.Addendum.SmallThreePlanarGrid
 
 open FairDivision.Topology
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
+open FairDivision.Topology.ConstrainedNecklace.Configuration
 open SmallThreeGridModel SmallThreeGridRows SmallThreeGridChoices
-open SmallThreeHatGeometry SmallThreePlanarHats SmallThreeSparseDistance
+open SmallThreeHatGeometry FairDivision.Topology.TriangularHats SmallThreeSparseDistance
 open scoped BigOperators
 
 theorem hat_eq_planar {m : ℕ} {x : slice 3} (R : RowCoordinates x) {u v : Fin 3}

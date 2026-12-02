@@ -1,4 +1,4 @@
-import BalancedFairDivision.Addendum.HeterogeneousTwoScoreCells
+import FairDivision.Cake.NecklaceItemOverlaps.AffineCells
 import BalancedFairDivision.Addendum.SmallThreeRoundingWeights
 
 /-! Endpoints of a grid face stay in common closed real item bins. -/
@@ -7,8 +7,8 @@ set_option autoImplicit false
 
 namespace FairDivision.BF.Addendum.SmallThreeGridCuts
 
-open FairDivision.BalancedFairDivision.Addendum.CakeFavoriteSource
-open HeterogeneousTwoExistence HeterogeneousTwoScoreCells SmallThreeGridModel
+open FairDivision.Topology.ConstrainedNecklace.Configuration
+open FairDivision.Cake.NecklaceItemOverlaps FairDivision.Cake.NecklaceItemOverlaps.AffineCells SmallThreeGridModel
 open SmallThreeRoundingWeights
 open scoped BigOperators Classical
 

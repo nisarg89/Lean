@@ -1,5 +1,5 @@
 import BalancedFairDivision.Addendum.IdenticalAugmentedRounding
-import BalancedFairDivision.Addendum.IdenticalHeadlineBoundaryDelete
+import FairDivision.Matroid.BasisPolytopeDeletion
 import BalancedFairDivision.Addendum.IdenticalOverlapWitnessBridge
 
 /-! The zero-dummy face and a common rounding interface for both dummy counts. -/
@@ -9,9 +9,9 @@ open Matroid
 
 namespace FairDivision.BF.Addendum.IdenticalRounding
 
-open BalancedFairDivision.Addendum.IdenticalItemsSmallRank
+open FairDivision.Matroid.SmallRankThresholds
 open IdenticalAugmentedRounding (projectLabel projectedRestrictedJ)
-open IdenticalItemsMatroidUnion IdenticalHeadlineAssembly Recording
+open FairDivision.Matroid.Partition FairDivision.Matroid.EqualRankPartition Recording
 
 variable {n m d q : ℕ}
 
@@ -41,7 +41,7 @@ private theorem zero_face {M : Matroid (Option (Fin m))} {x : Option (Fin m) →
           intro h
           rw [Set.mem_singleton_iff.mp h] at he
           exact hnot he⟩⟩
-    exact ⟨IdenticalHeadlineBoundaryDelete.basisPolytope_delete_singleton_of_zero hco x hx hzero,
+    exact ⟨FairDivision.Matroid.BasisPolytopeDeletion.basisPolytope_delete_singleton_of_zero hco x hx hzero,
       fun _ hb => (hco.delete_isBase_iff.mp hb).1⟩
   · rw [Matroid.deleteElem_eq_self hground]
     exact ⟨hx, fun _ hb => hb⟩
@@ -63,7 +63,7 @@ private theorem realMatroid_isBase_iff (M : Matroid (Option (Fin m))) (B : Set (
 
 private theorem noDummy_projectLabel (g : Fin m) :
     projectLabel (m := m) (d := 0) g = some g := by
-  change BalancedFairDivision.Addendum.IdenticalDummyBasisLift.dummyProjection
+  change FairDivision.Matroid.BasisPolytopeComap.dummyProjection
     (finSumFinEquiv.symm (Fin.castAdd 0 g)) = some g
   rw [finSumFinEquiv_symm_apply_castAdd]
   rfl
@@ -115,7 +115,7 @@ private theorem exists_real_rounding (hn : 0 < n) (hcount : m = n * q)
     rw [Fintype.sum_option] at h
     exact (le_add_of_nonneg_left (abs_nonneg (row i none - approx i none))).trans_lt h
   have hcover (test : Finset (Fin m)) : test.card ≤ ∑ i, subsetRank (N i) test := by
-    apply IdenticalItemsRankCertificate.card_le_sum_subsetRank N
+    apply FairDivision.Matroid.FractionalRankBounds.card_le_sum_subsetRank N
       (fun i => (vertices i).toFinset) B w
       (fun i g => row i (some g)) (fun i g => approx i (some g))
       (fun i z hz => (hB i z hz).1) (fun i z hz => hw i z ((vertices i).mem_toFinset.mp hz))
