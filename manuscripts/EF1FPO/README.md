@@ -28,11 +28,11 @@ With Git, Python 3, and elan installed, run this from the repository root. Lake 
 python3 lean/scripts/verify-paper.py EF1FPO
 ```
 
-This builds the combined certificate, checks the transitive axioms of all eight named results, and compares the seven manuscript statement types against frozen statements in independent Lean environments. The eighth result certifies the concrete program used for Theorem 4. The allowed axioms are `propext`, `Classical.choice`, and `Quot.sound`. To build just the certificate, run `lake build +EF1FPO.Certificate` from `lean/`. [Audit declarations](CertificateAudit.lean) · [Expected results](../../lean/verification/ef1-fpo-endpoints.json) · [Statement comparison](../../lean/ComparatorChallenges/EF1FPORegression.json)
+This builds the combined certificate and checks the transitive axioms of all eight named results. It compares seven manuscript statement types and the bodies of 27 definitions against frozen declarations in independent Lean environments. The eighth result certifies the concrete program used for Theorem 4. The allowed axioms are `propext`, `Classical.choice`, and `Quot.sound`. To build just the certificate, run `lake build +EF1FPO.Certificate` from `lean/`. [Audit declarations](CertificateAudit.lean) · [Expected results](../../lean/verification/ef1-fpo-endpoints.json) · [Statement comparison](../../lean/ComparatorChallenges/EF1FPORegression.json)
 
 ### Restore the compiled certificate
 
-Use the source revision that accompanies `ef1-fpo-joint-cache-lean-4.35.0-linux-x86_64.tar` and its `SHA256SUMS`. The archive is for Linux x86-64 and Lean 4.35.0. It requires the package revisions in `lean/lake-manifest.json` and their compiled prerequisites, including Mathlib. Set `asset_dir` to the directory containing both files and run the following from the repository root. [Repository releases](https://github.com/nisarg89/Lean/releases) · [Dependency pins](../../lean/lake-manifest.json)
+Check out the source tagged `EF1FPO` and download `ef1-fpo-joint-cache-lean-4.35.0-linux-x86_64.tar` and `SHA256SUMS` from the same release. The archive is for Linux x86-64 and Lean 4.35.0. It uses the pinned Lake packages and their compiled prerequisites, including Mathlib. From `lean/`, run `lake exe cache get` to obtain the dependency cache if needed. Then set `asset_dir` to the directory containing both release files and run the following from the repository root. [EF1FPO release](https://github.com/nisarg89/Lean/releases/tag/EF1FPO) · [Dependency pins](../../lean/lake-manifest.json)
 
 ```sh
 asset_dir=/absolute/path/to/assets
