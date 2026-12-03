@@ -1,6 +1,6 @@
 # Third-party sources and dependencies
 
-This release contains the Lean certificates accompanying *Balanced Fair Division* and its addendum, *Improving Randomized Metric Distortion to 2.1361*, *Computing Fair and Efficient Allocations of Indivisible Goods*, and *Proportional Cake Cutting in Linear Expected Queries*.
+This release contains the Lean certificates accompanying *Balanced Fair Division* and its addendum, *Improving Randomized Metric Distortion to 2.1361*, *Computing Fair and Efficient Allocations of Indivisible Goods*, *Proportional Cake Cutting in Linear Expected Queries*, and *Proportional Cake and Burnt Cake Cutting With Linear Cuts and Near-Linear Evaluations*.
 Original project code is distributed under Apache-2.0; see the repository
 `LICENSE` and `lean/LICENSE`. Borrowed sources and external dependencies retain
 their own licenses and notices. No claim of authorship of upstream work is made.

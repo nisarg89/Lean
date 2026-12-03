@@ -146,3 +146,8 @@ globs = ["Lax808846.+"]
 name = "RandomizedProportionalCake"
 srcDir = "../manuscripts"
 globs = ["RandomizedProportionalCake.+"]
+
+[[lean_lib]]
+name = "CutEvalTradeoff"
+srcDir = "../manuscripts"
+globs = ["CutEvalTradeoff.+"]

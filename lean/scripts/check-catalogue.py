@@ -53,7 +53,7 @@ def main():
                 assert paper['semantic_baseline'] is None, name + ': local comparison cannot replace a sealed baseline'
                 assert paper['comparator'] == config, name + ': wrong frozen comparator path'
                 assert regression['solution_module'] == paper['target'], name + ': wrong frozen solution target'
-                assert statements and solution_only, name + ': empty frozen statement inventory'
+                assert statements, name + ': empty frozen statement inventory'
                 statements = statements + solution_only
             assert statements == endpoints, name + ': incomplete regression endpoint list'
             assert not regression['definition_names'], name + ': definition holes are not permitted'

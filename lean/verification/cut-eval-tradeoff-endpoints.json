@@ -1,0 +1,7 @@
+[
+  "CutEvalTradeoff.exact_tradeoff",
+  "CutEvalTradeoff.approximate_tradeoff",
+  "CutEvalTradeoff.similar_tradeoff",
+  "CutEvalTradeoff.near_uniform_lower",
+  "CutEvalTradeoff.randomized_budget"
+]

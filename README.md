@@ -8,6 +8,7 @@ Machine-checked formalizations of mathematical results.
 - [Improving Randomized Metric Distortion to 2.1361](manuscripts/RandomSizeMetricDistortion/README.md)
 - [Computing Fair and Efficient Allocations of Indivisible Goods](manuscripts/EF1FPO/README.md)
 - [Proportional Cake Cutting in Linear Expected Queries](manuscripts/RandomizedProportionalCake/README.md)
+- [Proportional Cake and Burnt Cake Cutting With Linear Cuts and Near-Linear Evaluations](manuscripts/CutEvalTradeoff/README.md)
 
 The [shared cake-cutting library](Library/FairDivision/Cake/README.md) provides the Robertson–Webb model and protocols for ordinary and burnt cake.
 

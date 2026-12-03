@@ -437,18 +437,23 @@ private theorem advance_probe {P : Parameters} (A : Partial P) (p : Path)
       fun h => (hnone h).elim, hk⟩,
       fun T hT => (node_congr hk ask _ T (complete_agrees A) hT).mp hc⟩
 
-private theorem follow_probe {P : Parameters} (A : Partial P) (p : Path) (k : ℕ)
-    (hl : p.length + k = P.depth) (hknown : Known A p) (ask : Probe)
-    (hAt : ∀ T : Selector, A.Agrees T → AtNode P T ask p) :
+private theorem follow_descent {P : Parameters}
+    (atNode : Selector → Path → Prop)
+    (advance : ∀ (A : Partial P) (p : Path), p.length < P.depth → Known A p →
+      (∀ T : Selector, A.Agrees T → atNode T p) →
+      ∃ B c, Advance A B p c ∧ ∀ T : Selector, B.Agrees T → atNode T (p ++ [c]))
+    (A : Partial P) (p : Path) (k : ℕ)
+    (hl : p.length + k = P.depth) (hknown : Known A p)
+    (hAt : ∀ T : Selector, A.Agrees T → atNode T p) :
     ∃ B leaf, (∃ s, p ++ s = leaf) ∧ OnePathExtension A B leaf ∧
-      ∀ T : Selector, B.Agrees T → AtNode P T ask leaf := by
+      ∀ T : Selector, B.Agrees T → atNode T leaf := by
   induction k generalizing A p with
   | zero =>
     exact ⟨A, p, ⟨[], List.append_nil _⟩, ⟨Partial.Refines.refl A,
       ⟨by simpa using hl, hknown⟩, fun _ h₁ h₂ => (h₂ h₁).elim, fun j hj h => (hknown j hj h).elim⟩,
       hAt⟩
   | succ k ih =>
-    obtain ⟨B, c, step, hchild⟩ := advance_probe A p (by omega) hknown ask hAt
+    obtain ⟨B, c, step, hchild⟩ := advance A p (by omega) hknown hAt
     have hlen : (p ++ [c]).length + k = P.depth := by simp; omega
     obtain ⟨C, leaf, hpref, hstep, hfinish⟩ := ih B (p ++ [c]) hlen step.known hchild
     have hpref' : ∃ s, p ++ s = leaf := by
@@ -483,6 +488,86 @@ private theorem follow_probe {P : Parameters} (A : Partial P) (p : Path) (k : �
           intro heC
           have he' := Option.some.inj ((hstep.1 p h hBp).symm.trans heC)
           exact step.light hA (hBp.trans (congrArg some he'))
+
+private theorem follow_probe {P : Parameters} (A : Partial P) (p : Path) (k : ℕ)
+    (hl : p.length + k = P.depth) (hknown : Known A p) (ask : Probe)
+    (hAt : ∀ T : Selector, A.Agrees T → AtNode P T ask p) :
+    ∃ B leaf, (∃ s, p ++ s = leaf) ∧ OnePathExtension A B leaf ∧
+      ∀ T : Selector, B.Agrees T → AtNode P T ask leaf :=
+  follow_descent (fun T q => AtNode P T ask q)
+    (fun B q hq hqKnown hqAt => advance_probe B q hq hqKnown ask hqAt) A p k hl hknown hAt
+
+/-- Updating a node's own choice keeps that node's density and rank. -/
+theorem chart_update_self (P : Parameters) (T : Selector) (p : Path) (h : Child) :
+    density P (Function.update T p h) p = density P T p ∧
+      massLeft P (Function.update T p h) p = massLeft P T p := by
+  apply charts_congr
+  intro j hj
+  have hne : p.take j ≠ p := by
+    intro hEq
+    have hLen := congrArg List.length hEq
+    rw [List.length_take_of_le hj.le] at hLen
+    omega
+  exact Function.update_of_ne hne h T
+
+/-- An alternative rank chart can reuse the ternary path-exposure invariant.
+The caller supplies the child containing the target and, at an unchosen node,
+can put the target outside the chosen special child. -/
+theorem exposeRootToLeaf {P : Parameters} (A : Partial P)
+    (atNode : Selector → Path → Prop)
+    (congrAt : ∀ (T T' : Selector) (p : Path),
+      density P T p = density P T' p → massLeft P T p = massLeft P T' p →
+        (atNode T p ↔ atNode T' p))
+    (anyChild : ∀ T p, atNode T p → ∃ c : Child, atNode T (p ++ [c]))
+    (freshChild : ∀ T p, atNode T p →
+      ∃ h c : Child, h ≠ c ∧ atNode (Function.update T p h) (p ++ [c]))
+    (hroot : ∀ T : Selector, A.Agrees T → atNode T []) :
+    ∃ B p, OnePathExtension A B p ∧ ∀ T : Selector, B.Agrees T → atNode T p := by
+  have hcongr {B : Partial P} {p : Path} (hp : Known B p)
+      (T T' : Selector) (hT : B.Agrees T) (hT' : B.Agrees T') :
+      atNode T p ↔ atNode T' p := by
+    obtain ⟨hd, hm⟩ := knownChart hp T T' hT hT'
+    exact congrAt T T' p hd hm
+  have advance (B : Partial P) (p : Path) (hp : p.length < P.depth) (hk : Known B p)
+      (hAt : ∀ T : Selector, B.Agrees T → atNode T p) :
+      ∃ C c, Advance B C p c ∧
+        ∀ T : Selector, C.Agrees T → atNode T (p ++ [c]) := by
+    by_cases hnone : B.choice p = none
+    · obtain ⟨h, c, hne, hChild⟩ :=
+        freshChild (complete B) p (hAt (complete B) (complete_agrees B))
+      let C := reveal B p h hp hk
+      have href := reveal_refines B p h hp hk hnone
+      have hCp : C.choice p = some h := by simp [C, reveal]
+      have hknown : Known C (p ++ [c]) := by
+        apply known_snoc _ (by simp [hCp])
+        intro j hj
+        have hj₁ := hk j hj
+        cases he : B.choice (p.take j) with
+        | none => exact (hj₁ he).elim
+        | some b =>
+          have hchoice : C.choice (p.take j) = some b := href _ _ he
+          simp [hchoice]
+      have hselector : complete C = Function.update (complete B) p h := by
+        funext q
+        by_cases hq : q = p
+        · simp [hq, complete, hCp]
+        · simp [complete, C, reveal, hq]
+      refine ⟨C, c, ⟨href, ?_, ?_, hknown⟩, fun T hT => ?_⟩
+      · intro q hq hnew
+        by_contra he
+        exact hnew (by simp [C, reveal, he, hq])
+      · intro _ hq
+        exact hne (Option.some.inj (hCp.symm.trans hq))
+      · apply (hcongr hknown (complete C) T (complete_agrees C) hT).mp
+        rwa [hselector]
+    · obtain ⟨c, hc⟩ := anyChild (complete B) p (hAt (complete B) (complete_agrees B))
+      have hknown := known_snoc hk hnone c
+      exact ⟨B, c, ⟨Partial.Refines.refl B, fun _ h₁ h₂ => (h₂ h₁).elim,
+        fun h => (hnone h).elim, hknown⟩,
+        fun T hT => (hcongr hknown (complete B) T (complete_agrees B) hT).mp hc⟩
+  obtain ⟨B, p, _, hpath, hAt⟩ :=
+    follow_descent atNode advance A [] P.depth (by simp) (by simp [Known]) hroot
+  exact ⟨B, p, hpath, hAt⟩
 
 /-- Expose one leaf and return its uniquely determined forward or inverse CDF value. -/
 theorem answerProbe {P : Parameters} (A : Partial P) (ask : Probe) :

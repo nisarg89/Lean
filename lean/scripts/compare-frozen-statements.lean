@@ -16,7 +16,7 @@ def main (args : List String) : IO Unit := do
   let [path] := args | throw (IO.userError "Expected a frozen comparator configuration path")
   let spec : FrozenComparison ← IO.ofExcept (fromJson? (← IO.ofExcept (Json.parse (← IO.FS.readFile path))))
   let names := spec.theorem_names ++ spec.solution_only ++ spec.frozen_definitions
-  unless !spec.theorem_names.isEmpty && !spec.solution_only.isEmpty &&
+  unless !spec.theorem_names.isEmpty &&
       names.length == names.eraseDups.length && spec.challenge_module != spec.solution_module do
     throw (IO.userError "Invalid or overlapping frozen comparison declarations")
   initSearchPath (← findSysroot)
@@ -41,4 +41,5 @@ def main (args : List String) : IO Unit := do
     unless actual.isTheorem && !challenge.contains name.toName do
       throw (IO.userError s!"Incorrect solution-only membership for {name}")
   IO.println s!"Matched {spec.theorem_names.length} frozen theorem types and {spec.frozen_definitions.length} interpreting definitions."
-  IO.println s!"Confirmed {spec.solution_only.length} solution-only theorem; see the separate axiom audit."
+  unless spec.solution_only.isEmpty do
+    IO.println s!"Confirmed {spec.solution_only.length} solution-only theorem; see the separate axiom audit."

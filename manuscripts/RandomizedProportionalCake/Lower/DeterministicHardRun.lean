@@ -432,6 +432,36 @@ private theorem measure_leaf_restrictions (μ : Measure Point) [IsFiniteMeasure 
   exact (measureReal_congr (leaf_restrictions_ae μ a b S hsub)).trans
     (measureReal_biUnion_finset hdis (fun g _ => hS.inter (leafInterior_measurable g)))
 
+/-- Sum two-sided density estimates on the leaves meeting a physical interval. -/
+theorem span_density_bounds_of_leaves (μ : Measure Point) [IsFiniteMeasure μ]
+    [NullSingletonClass μ] (d : ℕ) (hd : d = hardTreeDepth n)
+    (lower upper : ℝ) (a b : Point) (S : Set Point) (hS : MeasurableSet S)
+    (hsub : S ⊆ Icc a b)
+    (hLocal : ∀ g ∈ touchedLeaves n a b, ∃ p : Path, p.length = d ∧
+      hardLeafMidpoint n g ∈ physicalCell p ∧ ∀ U : Set Point, MeasurableSet U →
+        U ⊆ physicalCell p →
+        lower * (volume : Measure Point).real U ≤ μ.real U ∧
+          μ.real U ≤ upper * (volume : Measure Point).real U) :
+    lower * (volume : Measure Point).real S ≤ μ.real S ∧
+      μ.real S ≤ upper * (volume : Measure Point).real S := by
+  rw [measure_leaf_restrictions μ a b S hS hsub,
+    measure_leaf_restrictions (volume : Measure Point) a b S hS hsub,
+    Finset.mul_sum, Finset.mul_sum]
+  have hBounds (g : HardLeaf n) (hg : g ∈ touchedLeaves n a b) :=
+    show lower * (volume : Measure Point).real (S ∩ leafInterior g) ≤
+        μ.real (S ∩ leafInterior g) ∧
+      μ.real (S ∩ leafInterior g) ≤ upper * (volume : Measure Point).real (S ∩ leafInterior g) from by
+      obtain ⟨p, hp, hmid, hDensity⟩ := hLocal g hg
+      have dp : p.length = hardTreeDepth n := hp.trans hd
+      have he := midpoint_index p dp g hmid
+      obtain ⟨hl, hr⟩ := indexOfLeaf_endpoints p dp
+      rw [he] at hl hr
+      have hIntersection : S ∩ leafInterior g ⊆ physicalCell p :=
+        fun _ hx => ⟨hl.symm.trans_le hx.2.1.le, hx.2.2.le.trans_eq hr⟩
+      exact hDensity _ (hS.inter (leafInterior_measurable g)) hIntersection
+  exact ⟨Finset.sum_le_sum fun g hg => (hBounds g hg).1,
+    Finset.sum_le_sum fun g hg => (hBounds g hg).2⟩
+
 private theorem span_density_bound {P : Parameters} {T : Selector} {F : Point ≃o Point}
     (hF : FitsCDF P T F) {goods burnt : CakeMeasure} (hμ : UsesCDF F goods burnt)
     (hd : P.depth = hardTreeDepth n) (ρ : ℝ) (a b : Point) (S : Set Point)
@@ -507,7 +537,7 @@ private theorem CoveredEntry.refines {P : Parameters} {kind : Kind} {A B : Ledge
     intro C h' g hg
     exact (h (C.weaken hAB) h' g hg).refines hAB
 
-private theorem entry_span_width (D : Division n) (j : Fin D.1) :
+theorem entry_span_width (D : Division n) (j : Fin D.1) :
     (D.2 j).2.2.1.val - (D.2 j).2.1.val ≤ pieceWidth D (D.2 j).1 := by
   by_cases h : (D.2 j).2.1 ≤ (D.2 j).2.2.1
   · have hs := measureReal_mono (μ := (volume : Measure Point)) (interval_subset_piece D j)
