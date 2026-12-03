@@ -1,3 +1,10 @@
 [
-  "EF1FPO.ef1_fpo_polynomial"
+  "EF1FPO.ef1_fpo_polynomial",
+  "EF1FPO.ef1_po_strongly_polynomial",
+  "EF1FPO.ef1_fpo_strongly_polynomial",
+  "EF1FPO.ef1_fpo_fixed_agents",
+  "EF1FPO.Chores.two_kkm_points",
+  "EF1FPO.Chores.two_kkm_points_perturbation",
+  "EF1FPO.Chores.two_kkm_points_shrunken",
+  "EF1FPO.FixedAgents.fixedAgentsCode_certified"
 ]

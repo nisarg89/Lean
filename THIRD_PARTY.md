@@ -1,6 +1,6 @@
 # Third-party sources and dependencies
 
-This release contains the Lean certificates accompanying *Balanced Fair Division* and its addendum, *Improving Randomized Metric Distortion to 2.1361*, *A Polynomial-Time Algorithm for Fair and Efficient Allocation of Indivisible Goods*, and *Proportional Cake Cutting in Linear Expected Queries*.
+This release contains the Lean certificates accompanying *Balanced Fair Division* and its addendum, *Improving Randomized Metric Distortion to 2.1361*, *Computing Fair and Efficient Allocations of Indivisible Goods*, and *Proportional Cake Cutting in Linear Expected Queries*.
 Original project code is distributed under Apache-2.0; see the repository
 `LICENSE` and `lean/LICENSE`. Borrowed sources and external dependencies retain
 their own licenses and notices. No claim of authorship of upstream work is made.
@@ -51,11 +51,19 @@ copyright or author banner. The PFR license text was compared with the pinned
 upstream license and is byte-identical. The full PFR project is not included
 or required.
 
-## OpenAI sign-recovery program and binary computation library
+## OpenAI sign recovery and computation libraries
 
-The EF1 and fPO certificate uses OpenAI's Lean sign-recovery program, its correctness and cost proofs, and finite-stack procedures for arithmetic, list operations, and control. These Lean sources are attributed to OpenAI and the contributors to its math repository. They retain their original module names and source text. The integration builds them with this repository's pinned Lean and Mathlib. The upstream Lean project uses Lean 4.34.1. [OpenAI source tree at the imported revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean)
+The EF1 and fPO certificates use OpenAI's Lean correctness and cost proofs for sign recovery, finite-stack procedures, and rational RAM programs. The 472 vendored Lean modules retain their original module names and source text. OpenAI and the contributors to its math repository receive credit for these sources. The upstream Lean project uses Lean 4.34.1. The integration builds them with this repository's pinned Lean and Mathlib. [OpenAI source tree at the imported revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean)
 
 The source snapshot and its Apache License, Version 2.0, are included under the proof project's third-party directory. [Vendored sources](lean/third_party/openai-math/) · [License](lean/third_party/openai-math/LICENSE)
+
+## Lax ellipsoid and word RAM proofs
+
+The strongly polynomial EF1 and fPO certificate reuses 25 modules from the Lax formalizations of rational linear programming and the word RAM. They retain their module paths and include the Apache 2.0 license from each of the three upstream sources. Two ellipsoid proofs carry change notices for a Mathlib compatibility update. [Sources, revisions, authors and licenses](lean/third_party/lax-sign-search/SOURCE-PROVENANCE.md)
+
+## CSLib merge sort attribution
+
+The fixed-agent threshold search follows CSLib's monadic merge and comparison-count proof at revision `94ea80f41a5678fce997a004f0d8d12dbe47cc4b`. The local implementation and proofs use the certificate's arithmetic interpreters, Lean and Mathlib. [Attribution, source links and license](lean/third_party/cslib-merge-sort/SOURCE-PROVENANCE.md)
 
 ## Lean and Mathlib
 

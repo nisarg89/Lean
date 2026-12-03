@@ -1,61 +1,48 @@
-# A Polynomial-Time Algorithm for Fair and Efficient Allocation of Indivisible Goods
+# Computing Fair and Efficient Allocations of Indivisible Goods
 
-The theorem `EF1FPO.ef1_fpo_polynomial` states that one deterministic program computes a complete EF1 and fractionally Pareto optimal allocation in time polynomial in the binary input length. It allows any positive number of agents, any finite number of goods, and nonnegative rational additive values, including zeros. [Headline theorem](./Certificate.lean)
+Import `EF1FPO.Certificate` for all four headline theorems and the chores lemma in Appendix C. The goods results apply to any positive number of agents with nonnegative rational additive valuations. Every original good receives an owner, including goods that all agents value at zero. [Combined certificate](Certificate.lean) · [Allocation and fairness definitions](Core/Model.lean)
 
-The input explicitly lists the agents, goods, and valuation table. Natural-number fields and the reduced numerator and denominator of each rational have self-delimiting binary encodings. The output gives the original agent and good counts, followed by one owner per good in input order. The program runs on a finite collection of binary stacks. Its polynomial clock covers the complete computation, including evaluations of the logarithmic map used to find supporting weights. [Encodings and time model](./Computation.lean)
-
-EF1 requires that for each ordered pair of agents with a nonempty second bundle, some good can be removed from the second bundle so that the first agent values her own bundle at least as highly as the remainder. Fractional Pareto optimality rules out a weak improvement for everyone and a strict improvement for someone, even when goods can be divided into arbitrary nonnegative real shares. Both guarantees use the original input valuations. [Allocation and fairness definitions](./Model.lean)
-
-## Reading the proof
-
-| Question | Lean source |
+| Manuscript result | Lean guarantee |
 | --- | --- |
-| Why do the price inequalities imply EF1 and fPO, and how can two supported allocations be combined? | [Prices](./Prices.lean) |
-| Why does a single allocation cover every agent at the greatest feasible weights? | [Weights](./Weights.lean) |
-| How does an approximate fixed point determine the exact highest bidders? | [Geometry](./Geometry.lean) |
-| How are the original guarantees preserved when the instance is perturbed and private goods are added? | [Preparation](./Preparation.lean) |
-| How is a fixed point of an order-preserving contraction approximated in polynomial bit time? | [Contraction driver](./ContractionDriver.lean) |
-| Where are the polynomial-time programs for preparation, exact weight recovery, forest rounding and original-owner recovery? | [Allocation stages](./Algorithm.lean) |
-| Which programs evaluate logarithms, compute dyadic approximations of the map, and identify the highest-bidder graph? | [Logarithms](./LogDeployment.lean) · [Map evaluation](./EvaluationDeployment.lean) · [Fixed-point approximation and graph identification](./GraphDeployment.lean) |
-| How do the stages form a single program on the original binary input? | [Program composition](./Pipeline.lean) |
+| Theorem 1 | A deterministic algorithm computes an EF1 and fractionally Pareto optimal (fPO) allocation in time polynomial in the binary input length. [Binary certificate](Binary/Certificate.lean) |
+| Theorem 2 | A deterministic strongly polynomial algorithm computes an EF1 and Pareto optimal (PO) allocation. It uses the program for Theorem 3 and restricts Pareto comparisons to integral allocations. [PO corollary](StronglyPolynomial/Pareto.lean) |
+| Theorem 3 | A deterministic strongly polynomial algorithm computes an EF1 and fPO allocation. Its instruction count is polynomial in the numbers of agents and goods, and the bit lengths of all intermediate scalars are polynomial in the input size. [Strongly polynomial certificate](StronglyPolynomial/Certificate.lean) |
+| Theorem 4 | For each fixed number $n$ of agents, an explicit deterministic program computes an EF1 and fPO allocation in $O_n(m\log^{n-1}(m+1))$ rational arithmetic operations and comparisons on $m$ goods. The bound covers preparation, weight computation, rounding, and restoration of the original goods. [Fixed-agent program and certificate](FixedAgents/Certificate.lean) |
+| Appendix C | A two-agent, three-chore instance has distinct KKM points $(1/3,2/3)$ and $(2/3,1/3)$, each supporting a unique allocation. The market graph is a forest at every positive weight vector. The conclusions persist under small simultaneous changes to all six costs, including under the stated shrunken-simplex convention. [Chores lemma and perturbations](Chores/NonuniqueKKM.lean) |
 
-The contraction driver uses the finite sign-recovery program and correctness proofs from OpenAI's *Strongly polynomial linear programming*. Monotonicity lets the driver compare one fixed-point coordinate with a threshold using the sign program. Repeated comparisons recover the requested dyadic approximation. The closed allocation program supplies its own evaluator. [OpenAI source at the pinned revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Optimization/LinearProgramming/PriceGame)
+EF1 allows each agent to remove one good from another agent's nonempty bundle before comparing it with her own. PO considers improvements by reassigning whole goods. fPO also rules out improvements using real fractional shares. A Pareto improvement must weakly benefit every agent and strictly benefit at least one.
 
-## Reproducing the certificate
+## Reusable models and external results formalized
 
-With Python 3, Git, and elan installed, run the following from the root of this repository. Lake uses the Lean version and dependency revisions pinned under `lean/`.
+**Finite chore markets.** `FairDivision.ChoreMarkets` defines supported allocations, prices, spending, KKM points, and the market graph for additive costs. Support is equivalent to minimizing total weighted cost. [Chore markets](../../Library/FairDivision/ChoreMarkets.lean)
+
+**Arithmetic programs.** `ArithmeticPrograms.Arithmetic` gives exact rational arithmetic and comparison instructions, an evaluator that counts the instructions executed, and proofs for composing these costs. [Arithmetic programs](../../Library/ArithmeticPrograms/Arithmetic.lean)
+
+The polynomial-time certificates also use OpenAI's formalized sign-search program. The strongly polynomial proof uses formalized small integer witnesses and ellipsoid bounds. [Sources, revisions, and licenses](../../THIRD_PARTY.md)
+
+## Build and audit
+
+With Git, Python 3, and elan installed, run this from the repository root. Lake uses the pinned Lean 4.35.0 toolchain and Mathlib revision.
 
 ```sh
 python3 lean/scripts/verify-paper.py EF1FPO
 ```
 
-The endpoint audit checks the transitive axioms of `EF1FPO.ef1_fpo_polynomial`. The allowed list is `propext`, `Classical.choice`, and `Quot.sound`. For the source build alone, run the following from the repository root.
+This builds the combined certificate, checks the transitive axioms of all eight named results, and compares the seven manuscript statement types against frozen statements in independent Lean environments. The eighth result certifies the concrete program used for Theorem 4. The allowed axioms are `propext`, `Classical.choice`, and `Quot.sound`. To build just the certificate, run `lake build +EF1FPO.Certificate` from `lean/`. [Audit declarations](CertificateAudit.lean) · [Expected results](../../lean/verification/ef1-fpo-endpoints.json) · [Statement comparison](../../lean/ComparatorChallenges/EF1FPORegression.json)
+
+### Restore the compiled certificate
+
+Use the source revision that accompanies `ef1-fpo-joint-cache-lean-4.35.0-linux-x86_64.tar` and its `SHA256SUMS`. The archive is for Linux x86-64 and Lean 4.35.0. It requires the package revisions in `lean/lake-manifest.json` and their compiled prerequisites, including Mathlib. Set `asset_dir` to the directory containing both files and run the following from the repository root. [Repository releases](https://github.com/nisarg89/Lean/releases) · [Dependency pins](../../lean/lake-manifest.json)
 
 ```sh
-cd lean
-lake build +EF1FPO.Certificate
-```
-
-### Restoring the compiled proof
-
-The optional cache contains the 458 compiled modules used by `EF1FPO.Certificate` in this repository. To use it, check out the source revision accompanying the cache and download `ef1-fpo-cache-lean-4.35.0-linux-x86_64.tar` and `SHA256SUMS` together. Release downloads are listed on the [GitHub Releases page](https://github.com/nisarg89/Lean/releases).
-
-The restore procedure is for Linux x86-64 with Lean 4.35.0. It requires the nine packages pinned in `lean/lake-manifest.json`, including Mathlib, with their compiled artifacts available under `lean/.lake/packages/`. The archive's SHA-256 digest is `981937f7415a61d9ef268f11525b9df14cedf57ed7dbca5f35dcabef4761dbf9`.
-
-From the repository root, set `asset_dir` to the absolute path of the directory containing both downloads, then run the following.
-
-```sh
-asset_dir=/absolute/path/to/downloads
+asset_dir=/absolute/path/to/assets
 (cd "$asset_dir" && sha256sum -c SHA256SUMS)
 cd lean
-ef1_cache_tmp=$(mktemp -d)
+cache_tmp=$(mktemp -d)
 export LAKE_ARTIFACT_CACHE=true
-export LAKE_CACHE_DIR="$ef1_cache_tmp/cache"
-mkdir "$ef1_cache_tmp/stage"
-tar -xf "$asset_dir/ef1-fpo-cache-lean-4.35.0-linux-x86_64.tar" -C "$ef1_cache_tmp/stage"
-lake cache unstage "$ef1_cache_tmp/stage"
-lake --no-cache --rehash --no-build build +EF1FPO.Certificate
-python3 scripts/verify-paper.py EF1FPO --skip-cache
+export LAKE_CACHE_DIR="$cache_tmp/cache"
+mkdir "$cache_tmp/stage"
+tar -xf "$asset_dir/ef1-fpo-joint-cache-lean-4.35.0-linux-x86_64.tar" -C "$cache_tmp/stage"
+lake cache unstage "$cache_tmp/stage"
+python3 scripts/verify-paper.py EF1FPO --no-build
 ```
-
-The `--no-build` command checks that Lake can use the restored certificate without compiling it. The final command reads the audit from source and checks the headline theorem's transitive axioms against the allowed list. To check the proof from source independently, use the source-build instructions above in a fresh checkout.

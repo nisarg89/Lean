@@ -1,10 +1,48 @@
 {
-  "challenge_module": "ComparatorChallenges.EF1FPO",
+  "challenge_module": "ComparatorChallenges.EF1FPOJoint",
   "solution_module": "EF1FPO.Certificate",
   "theorem_names": [
-    "EF1FPO.ef1_fpo_polynomial"
+    "EF1FPO.ef1_fpo_polynomial",
+    "EF1FPO.ef1_po_strongly_polynomial",
+    "EF1FPO.ef1_fpo_strongly_polynomial",
+    "EF1FPO.ef1_fpo_fixed_agents",
+    "EF1FPO.Chores.two_kkm_points",
+    "EF1FPO.Chores.two_kkm_points_perturbation",
+    "EF1FPO.Chores.two_kkm_points_shrunken"
+  ],
+  "solution_only": [
+    "EF1FPO.FixedAgents.fixedAgentsCode_certified"
   ],
   "definition_names": [],
+  "frozen_definitions": [
+    "EF1FPO.Instance.Agent",
+    "EF1FPO.Instance.Good",
+    "EF1FPO.Instance.Allocation",
+    "EF1FPO.Instance.Shares",
+    "EF1FPO.Instance.value",
+    "EF1FPO.Instance.utility",
+    "EF1FPO.Instance.fractionalUtility",
+    "EF1FPO.Instance.IsFractional",
+    "EF1FPO.Instance.IsEF1",
+    "EF1FPO.Instance.IsFPO",
+    "EF1FPO.encodeInstance",
+    "EF1FPO.encodeAllocation",
+    "EF1FPO.ClosedComputesWithin",
+    "EF1FPO.BitPolynomial",
+    "EF1FPO.Instance.IsIntegral",
+    "EF1FPO.Instance.IsPO",
+    "EF1FPO.V5Preparation.Table",
+    "EF1FPO.V5Preparation.input",
+    "EF1FPO.FixedAgents.logAllowance",
+    "EF1FPO.FixedAgents.inputMemory",
+    "EF1FPO.Chores.exampleCosts",
+    "EF1FPO.Chores.leftAllocation",
+    "EF1FPO.Chores.rightAllocation",
+    "EF1FPO.Chores.balancingWeight",
+    "EF1FPO.Chores.HasTwoKKMPoints",
+    "EF1FPO.Chores.IsForestForPositiveWeights",
+    "EF1FPO.Chores.shrink"
+  ],
   "permitted_axioms": [
     "propext",
     "Classical.choice",

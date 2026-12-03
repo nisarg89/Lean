@@ -118,6 +118,31 @@ srcDir = "../manuscripts"
 globs = ["EF1FPO.+"]
 
 [[lean_lib]]
+name = "ArithmeticPrograms"
+srcDir = "../Library"
+globs = ["ArithmeticPrograms.+"]
+
+[[lean_lib]]
+name = "Lax109476"
+srcDir = "third_party/lax-sign-search"
+globs = ["Lax109476.+"]
+
+[[lean_lib]]
+name = "Lax109476Proofs"
+srcDir = "third_party/lax-sign-search"
+globs = ["Lax109476Proofs.+"]
+
+[[lean_lib]]
+name = "Lax759944"
+srcDir = "third_party/lax-sign-search"
+globs = ["Lax759944.+"]
+
+[[lean_lib]]
+name = "Lax808846"
+srcDir = "third_party/lax-sign-search"
+globs = ["Lax808846.+"]
+
+[[lean_lib]]
 name = "RandomizedProportionalCake"
 srcDir = "../manuscripts"
 globs = ["RandomizedProportionalCake.+"]

@@ -45,8 +45,17 @@ def main():
             assert (ROOT / paper['audit_checker']).is_file()
             endpoints = read_json(paper['endpoints'])
             assert endpoints and len(set(endpoints)) == len(endpoints)
-            regression = read_json('lean/ComparatorChallenges/' + name + 'Regression.json')
-            assert regression['theorem_names'] == endpoints, name + ': incomplete regression endpoint list'
+            config = 'lean/ComparatorChallenges/' + name + 'Regression.json'
+            regression = read_json(config)
+            statements = regression['theorem_names']
+            if paper.get('frozen_comparison', False):
+                solution_only = regression['solution_only']
+                assert paper['semantic_baseline'] is None, name + ': local comparison cannot replace a sealed baseline'
+                assert paper['comparator'] == config, name + ': wrong frozen comparator path'
+                assert regression['solution_module'] == paper['target'], name + ': wrong frozen solution target'
+                assert statements and solution_only, name + ': empty frozen statement inventory'
+                statements = statements + solution_only
+            assert statements == endpoints, name + ': incomplete regression endpoint list'
             assert not regression['definition_names'], name + ': definition holes are not permitted'
             assert set(regression['permitted_axioms']) == {'propext', 'Classical.choice', 'Quot.sound'}
             targets.append(name)

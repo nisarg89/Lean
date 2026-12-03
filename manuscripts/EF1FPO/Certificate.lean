@@ -1,24 +1,24 @@
-import EF1FPO.Algorithm
-import EF1FPO.ContractionDriver
-import EF1FPO.LogDeployment
-import EF1FPO.EvaluationDeployment
-import EF1FPO.GraphDeployment
-import EF1FPO.Pipeline
-import EF1FPO.StructuredClosure
+import EF1FPO.Binary.Certificate
+import EF1FPO.StronglyPolynomial.Pareto
+import EF1FPO.FixedAgents.Certificate
+import EF1FPO.Chores.NonuniqueKKM
 
-/-! Contract for the manuscript's deterministic binary-polynomial main theorem. -/
+/-! Verification entry point for fair and efficient allocation of indivisible goods.
 
-namespace EF1FPO
+* Theorem 1 (`EF1FPO.ef1_fpo_polynomial`) computes a complete EF1 and fPO allocation
+  in polynomial binary time.
+* Theorem 2 (`EF1FPO.ef1_po_strongly_polynomial`) computes a complete EF1 and PO
+  allocation in strongly polynomial time.
+* Theorem 3 (`EF1FPO.ef1_fpo_strongly_polynomial`) computes a complete EF1 and fPO
+  allocation in strongly polynomial time.
+* Theorem 4 (`EF1FPO.ef1_fpo_fixed_agents`) computes a complete EF1 and fPO allocation
+  in \(O(m\log^{n-1}(m+1))\) arithmetic operations for fixed \(n\).
+  `EF1FPO.FixedAgents.fixedAgentsCode_certified` certifies the concrete program.
+* Appendix C exhibits two distinct KKM points for chores, each supporting a unique
+  allocation even though every positive weight vector gives an acyclic MBB graph.
+  `EF1FPO.Chores.two_kkm_points` certifies the example,
+  `EF1FPO.Chores.two_kkm_points_perturbation` certifies its stability under small
+  perturbations, and `EF1FPO.Chores.two_kkm_points_shrunken` covers the shrunken simplex.
 
-/-- One fixed deterministic finite-alphabet program returns a complete EF1 and fPO
-allocation at the original rational valuations, with one polynomial in the full binary input. -/
-theorem ef1_fpo_polynomial : BitPolynomial encodeInstance (fun I bits =>
-    ∃ A : I.Allocation, I.IsEF1 A ∧ I.IsFPO A ∧ bits = encodeAllocation A) := by
-  let certified := Pipeline.composed
-  obtain ⟨M, C, degree, hRun⟩ := bitPolynomial_of_procedure certified.procedure
-  refine ⟨M, C, degree, fun I => ?_⟩
-  obtain ⟨A, hEF1, hFPO, hWord⟩ := certified.correct I
-  obtain ⟨time, config, run, clock, stopped, history, output⟩ := hRun I
-  exact ⟨time, config, run, clock, stopped, history, A, hEF1, hFPO, output.trans hWord⟩
-
-end EF1FPO
+See the accompanying README for the source locations, build, and audit.
+-/

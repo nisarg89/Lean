@@ -1,4 +1,4 @@
-Balanced Fair Division — Lean certificate
+Lean certificate source attribution
 
 Original project code is distributed under the Apache License, Version 2.0.
 The repository LICENSE and lean/LICENSE contain those terms. This notice
@@ -29,12 +29,28 @@ This release includes the following upstream work:
    The extraction retains the grouped-independence proof, adapts the
    module/import exposure header, and adds local measure-level wrappers.
 
-3. OpenAI sign-recovery certificate and binary computation procedures
+3. OpenAI sign-recovery certificate and computation procedures
    The EF1 and fPO certificate includes Lean proof sources from OpenAI and
    the contributors to https://github.com/openai/math at revision
    3344da59991ed94f9ba711217b29c1d760badfa6. The sources retain their
    original module paths and contents. The upstream Apache License,
    Version 2.0 is included at lean/third_party/openai-math/LICENSE.
+
+4. Lax rational ellipsoid and word RAM sources
+   The strongly polynomial certificate uses the Apache-2.0 sources of
+   EdouardBonnet/lax-109476 at 0a042604c7ae1ef4cd9a4c7d82eb902f313d4864,
+   szymtor/RAM-TM at 134e398cef46599371df99f10c9007bc34ba3868, and
+   lax-archive/lax-submissions at 9394e531cc51cb67a0214bca3f9264dfe97ba5c7.
+   The source inventory, submission credits and licenses are in
+   lean/third_party/lax-sign-search. Two proofs carry compatibility notices.
+
+5. CSLib monadic merge and comparison-count analysis
+   Repository: https://github.com/leanprover/cslib
+   Revision: 94ea80f41a5678fce997a004f0d8d12dbe47cc4b
+   Copyright (c) 2024 Lean FRO, LLC (Kim Morrison and Eric Wieser).
+   Copyright (c) 2025 Sorrachai Yingchareonthawornhcai.
+   Apache-2.0 license and source references are retained in
+   lean/third_party/cslib-merge-sort.
 
 The build uses Lean and Mathlib and their pinned companion packages.
 They are fetched separately and retain their own licenses and notices.

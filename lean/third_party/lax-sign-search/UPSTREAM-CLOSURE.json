@@ -1,0 +1,63 @@
+{
+  "upstreams": {
+    "Lax109476 and Lax109476Proofs": {
+      "repository": "https://github.com/EdouardBonnet/lax-109476",
+      "commit": "0a042604c7ae1ef4cd9a4c7d82eb902f313d4864",
+      "source_roots": [
+        "concepts/Lax109476",
+        "proofs/Lax109476Proofs"
+      ],
+      "license": "licenses/Lax109476/LICENSE"
+    },
+    "Lax759944": {
+      "repository": "https://github.com/szymtor/RAM-TM",
+      "commit": "134e398cef46599371df99f10c9007bc34ba3868",
+      "source_roots": [
+        "concepts/Lax759944"
+      ],
+      "license": "licenses/Lax759944/LICENSE"
+    },
+    "Lax808846": {
+      "repository": "https://github.com/lax-archive/lax-submissions",
+      "commit": "9394e531cc51cb67a0214bca3f9264dfe97ba5c7",
+      "source_roots": [
+        "word-ram/concepts"
+      ],
+      "license": "licenses/Lax808846/LICENSE"
+    }
+  },
+  "adapted_sources": [
+    "Lax109476Proofs/DeterminantBounds.lean",
+    "Lax109476Proofs/EllipsoidDeterminant.lean"
+  ],
+  "paths_sha256": {
+    "Lax109476/FarkasCertificate.lean": "c5da1ddb79e5ac2e32c6177d50bc6ddf7feea274b2f5c5ccbde642d272cac9dc",
+    "Lax109476/LinearProgram.lean": "77977fb22f326fae8bf5ceef5f5a59ef10144af1a1fbc0ff322949b5512baa7c",
+    "Lax109476/RationalCertificates.lean": "e9127a5f18e4d1b9199ace4767c02c53649d1f9e4e66f4daac6bcd5fb74a69ec",
+    "Lax109476/RationalEncoding.lean": "b248a711c8b99348d91ddb3d2cdce5c3b12bab17876d2689c324d839f8dd65cb",
+    "Lax109476/RecessionDirection.lean": "1dd0bdefb12dea9c9125d972510a13f38413da617bfb459ac77fd4f2f4c01b7b",
+    "Lax109476Proofs/DeterminantBounds.lean": "12a8d8f39c8a06ff33d4fffa6b0f31d59cb4ae706ab32b0ce672dbe5ebe4e69d",
+    "Lax109476Proofs/EllipsoidBall.lean": "50810a55b3709345fbedd93b7c97bf1472bcf13712bd14a927dac07b94a96c68",
+    "Lax109476Proofs/EllipsoidBounds.lean": "ae2e867d9bc2e42093618ac9331516b2a6a79b6ef475a4adb926506cd59371eb",
+    "Lax109476Proofs/EllipsoidCenter.lean": "36364c48528c16061b988c38beb70019472f397ff3786651ed15e6f2c4c9c1d1",
+    "Lax109476Proofs/EllipsoidDeterminant.lean": "c31ec6d35d0998ec8e7161fa42c74acde6edc3a9706eaf2c0056d198696ddb4b",
+    "Lax109476Proofs/EllipsoidIteration.lean": "b11da479343e7c6e713236412450f700e8b4cd0ab2a72751dc3615fbb31a3c26",
+    "Lax109476Proofs/EllipsoidPrecision.lean": "79a502771205994f9dbc24a0508f8458bd9ce689b792efca60b06344f101723b",
+    "Lax109476Proofs/EllipsoidRounding.lean": "8fe9818401698fac8d8e1ffb5446dabf1d2cc1632970d6e1b2e21aef2244feb3",
+    "Lax109476Proofs/EllipsoidSequence.lean": "541326d51d8d384a9f7da57a903c8fb6ea8f45ca36932465fb886f7810923c49",
+    "Lax109476Proofs/EllipsoidStateSize.lean": "89588396ceed67a726c40672bbfe1248c9606ce89350310c0e95a85f4e98a578",
+    "Lax109476Proofs/EllipsoidStep.lean": "f5835f5af7d8000bb5cec8446756d0d3062be02b152601cc65232000b8f934e4",
+    "Lax109476Proofs/EllipsoidTermination.lean": "b1970c794ade21acb66c1beab094c4d83bfa46f7345d52cce2afdb47f199fbaa",
+    "Lax109476Proofs/EncodingSize.lean": "8c857657c25fbd641237d6badd687e52db69992ed700d964abef074b6c130033",
+    "Lax109476Proofs/RationalRounding.lean": "95ac4e1b35d08f808d72f79edbc40f4f026109e38361afedd8bc76c72d79f964",
+    "Lax109476Proofs/RationalSizeBounds.lean": "0548ab383ae64c017566711619c8bcb9a4bd9e2bdb3deb2a5e60d89a6a5f4556",
+    "Lax109476Proofs/SmallFeasiblePoint.lean": "b52596f1b8a52d0481dcba80c935b598ba23c3cc9d4dbca659deb003fd68a22a",
+    "Lax109476Proofs/StandardForm.lean": "42483803fd3d0abfc85b5f8ef34a03ef35be61c23698779291f89e126b6634e6",
+    "Lax759944/BinaryWordEncoding.lean": "0fb18cde5e04cd9bccad0b026973e0b0980a72c09557b9655ca03db269892a63",
+    "Lax759944/RamPolytime.lean": "bf226ed22f566d66d20dcee4ea218c0fa19945a68a849360f42d9529beb42978",
+    "Lax808846/Ram.lean": "462c3fcead85e618d06894213044da64fdbdef871cec69ac2c4fe2f88f6bdc61",
+    "licenses/Lax109476/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "licenses/Lax759944/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "licenses/Lax808846/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  }
+}

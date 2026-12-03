@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one catalogue target, audit its endpoints, compare a sealed baseline."""
+"""Build or restore a catalogue target, audit its endpoints, and check its statements."""
 import argparse
 import hashlib
 import json
@@ -26,12 +26,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('paper')
     parser.add_argument('--skip-cache', action='store_true')
+    parser.add_argument('--no-build', action='store_true',
+                        help='Verify existing build artifacts and skip cache downloads')
     parser.add_argument('--skip-comparator', action='store_true', help='Local build/audit only; not a release gate')
     args = parser.parse_args()
     catalogue = json.loads((ROOT / 'certificates.json').read_text())
     paper = catalogue['papers'][args.paper]
     if not paper['regression_required'] or not paper['target']:
         parser.error('This paper is not an executable certificate target')
+    frozen = paper.get('frozen_comparison', False)
+    baseline_ref = paper['semantic_baseline']
+    if frozen and baseline_ref is not None:
+        raise ValueError('Configure either a local frozen comparison or a sealed baseline')
+    if args.no_build and baseline_ref is not None and not args.skip_comparator:
+        parser.error('The sealed comparator requires its own build')
     if args.paper == 'RandomSizeMetricDistortion':
         required = ['-j1', '-DElab.async=false', '-Dlinter.all=false',
                     '-Ddebug.byAsSorry=false', '-Ddebug.proofAsSorry=false',
@@ -44,38 +52,58 @@ def main():
     logs = WORKSPACE / 'artifacts/verification' / args.paper
     logs.mkdir(parents=True, exist_ok=True)
     # No previous success-looking reports survive a failed new invocation.
-    for name in ['build.log', 'axioms.log', 'comparator.log', 'cache.log']:
+    for name in ['build.log', 'axioms.log', 'comparator-build.log', 'comparator.log', 'cache.log']:
         (logs / name).unlink(missing_ok=True)
     for path in logs.glob('axioms-extra-*.log'):
         path.unlink()
     lock = WORKSPACE / 'lake-manifest.json'
     before = lock.read_bytes()
     try:
-        if not args.skip_cache:
+        lake = ['lake']
+        if args.no_build:
+            lake.extend(['--no-cache', '--rehash', '--no-build'])
+        elif not args.skip_cache:
             run(['lake', 'exe', 'cache', 'get'], logs / 'cache.log')
-        run(['lake', 'build', '+' + paper['target']], logs / 'build.log')
+        target = '+' + paper['target'] + (':olean' if frozen else '')
+        run([*lake, 'build', target], logs / 'build.log')
         audit_args = paper.get('audit_lean_args', [])
-        if paper.get('dependency_aware_audits', False):
-            primary = ['lake', 'lean', paper['audit_file']]
+        if paper.get('dependency_aware_audits', False) and not args.no_build:
+            primary = [*lake, 'lean', paper['audit_file']]
             if audit_args: primary.extend(['--', *audit_args])
         else:
-            primary = ['lake', 'env', 'lean', *audit_args, paper['audit_file']]
+            primary = [*lake, 'env', 'lean', *audit_args, paper['audit_file']]
         run(primary, logs / 'axioms.log')
         checker = [sys.executable, str(ROOT / paper['audit_checker']), str(logs / 'axioms.log'),
                    '--expected', str(ROOT / paper['endpoints'])]
         for i, audit in enumerate(paper.get('additional_audits', []), 1):
             extra = logs / ('axioms-extra-' + str(i) + '.log')
             # `lake lean` builds needed imports, including newly added shared facades.
-            command = ['lake', 'lean', audit]
-            if audit_args: command.extend(['--', *audit_args])
+            if args.no_build:
+                command = [*lake, 'env', 'lean', *audit_args, audit]
+            else:
+                command = [*lake, 'lean', audit]
+                if audit_args: command.extend(['--', *audit_args])
             run(command, extra)
             checker.extend(['--additional-log', str(extra)])
         run(checker)
-        baseline_ref = paper['semantic_baseline']
         if baseline_ref is None:
             if paper['status'] == 'certified':
                 raise ValueError('Certified entry has no sealed semantic baseline')
-            print('Certificate build and axiom audit passed; no cross-commit semantic baseline configured.')
+            if not frozen:
+                print('Certificate build and axiom audit passed; no cross-commit semantic baseline configured.')
+            elif args.skip_comparator:
+                print('LOCAL CHECK ONLY: frozen statement comparison explicitly skipped.')
+            else:
+                config = ROOT / paper['comparator']
+                spec = json.loads(config.read_text())
+                endpoints = json.loads((ROOT / paper['endpoints']).read_text())
+                if (spec['solution_module'] != paper['target']
+                        or spec['theorem_names'] + spec['solution_only'] != endpoints):
+                    raise ValueError('Frozen statement comparison differs from the catalogue target or endpoints')
+                run([*lake, 'build', '+' + spec['challenge_module'] + ':olean'],
+                    logs / 'comparator-build.log')
+                run([*lake, 'env', 'lean', '--run', 'scripts/compare-frozen-statements.lean', str(config)],
+                    logs / 'comparator.log')
         elif args.skip_comparator:
             print('LOCAL CHECK ONLY: sealed semantic comparison explicitly skipped.')
         else:
