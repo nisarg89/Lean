@@ -1,5 +1,7 @@
 # Computing Fair and Efficient Allocations of Indivisible Goods
 
+This is the lean certification of the manuscript posted at [this link](https://www.cs.toronto.edu/~nisarg/papers/ef1-fpo-poly.pdf) by Max Dupré la Tour, Ayumi Igarashi, Ryoga Mahara, Frédéric Meunier, Nisarg Shah, and Vignesh Viswanathan.
+
 Import `EF1FPO.Certificate` for all four headline theorems and the chores lemma in Appendix C. The goods results apply to any positive number of agents with nonnegative rational additive valuations. Every original good receives an owner, including goods that all agents value at zero. [Combined certificate](Certificate.lean) · [Allocation and fairness definitions](Core/Model.lean)
 
 | Manuscript result | Lean guarantee |
