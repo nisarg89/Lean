@@ -16,7 +16,7 @@ Measures are $K$-similar if each agent measures every measurable piece at most $
 
 ## Reusable models and external results formalized
 
-**Robertson–Webb queries.** The model counts cuts and evaluations separately on each execution and defines their expected counts for randomized protocols. Agents may resolve tied cuts by a measurable rule that depends on earlier queries and replies. [Query counts](../../Library/FairDivision/Cake/Protocol/QueryCounts.lean) · [Cake-cutting model](../../Library/FairDivision/Cake/README.md)
+**Robertson–Webb queries.** The model counts cuts and evaluations separately on each execution and defines the expected number of evaluations for randomized protocols. Agents may resolve tied cuts by a measurable rule that depends on earlier queries and replies. [Query counts](../../Library/FairDivision/Cake/Protocol/QueryCounts.lean) · [Cake-cutting model](../../Library/FairDivision/Cake/README.md)
 
 **Late–Early completion.** The Late–Early algorithm of Arndt, Im, Moseley, and Pruhs supplies a connected proportional completion using linearly many cuts and quadratically many evaluations. The certificate uses it as a deterministic fallback in the randomized protocol. [Lean formalization](../../Library/FairDivision/Cake/Algorithms/LateEarly.lean) · [Original paper](https://arxiv.org/abs/2606.07238v3)
 
