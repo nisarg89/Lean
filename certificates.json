@@ -125,7 +125,7 @@
       ]
     },
     "AdditamentCore": {
-      "title": "Core with Additaments for Additive Elections",
+      "title": "Existence of Additament Core for Participatory Budgeting",
       "reader": "manuscripts/AdditamentCore/README.md",
       "status": "build-and-axiom-audit-passed",
       "regression_required": true,

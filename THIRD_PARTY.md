@@ -1,6 +1,6 @@
 # Third-party sources and dependencies
 
-This repository contains the Lean certificates accompanying *Balanced Fair Division* and its addendum, *Improving Randomized Metric Distortion to 2.1361*, *Computing Fair and Efficient Allocations of Indivisible Goods*, *Proportional Cake Cutting in Linear Expected Queries*, *Proportional Cake and Burnt Cake Cutting With Linear Cuts and Near-Linear Evaluations*, and *Core with Additaments for Additive Elections*.
+This repository contains the Lean certificates accompanying *Balanced Fair Division* and its addendum, *Improving Randomized Metric Distortion to 2.1361*, *Computing Fair and Efficient Allocations of Indivisible Goods*, *Proportional Cake Cutting in Linear Expected Queries*, *Proportional Cake and Burnt Cake Cutting With Linear Cuts and Near-Linear Evaluations*, and *Existence of Additament Core for Participatory Budgeting*.
 Original project code is distributed under Apache-2.0; see the repository
 `LICENSE` and `lean/LICENSE`. Borrowed sources and external dependencies retain
 their own licenses and notices. No claim of authorship of upstream work is made.
@@ -65,7 +65,7 @@ The strongly polynomial EF1 and fPO certificate reuses 25 modules from the Lax f
 
 The fixed-agent threshold search follows CSLib's monadic merge and comparison-count proof at revision `94ea80f41a5678fce997a004f0d8d12dbe47cc4b`. The local implementation and proofs use the certificate's arithmetic interpreters, Lean and Mathlib. [Attribution, source links and license](lean/third_party/cslib-merge-sort/SOURCE-PROVENANCE.md)
 
-## Core with Additaments for Additive Elections
+## Existence of Additament Core for Participatory Budgeting
 
 **Harmonic entropy and sorted prefixes.** The shared voting and analysis modules adapt the sorted-prefix arguments and reciprocal telescoping proof from Dominik Peters's ABCVotingLean, revision `1cdea847e12f50c9905b045649ada808263fc8ea`. The resulting bounds apply to additive utilities and positive candidate costs. [Upstream formalization](https://github.com/DominikPeters/ABCVotingLean/tree/1cdea847e12f50c9905b045649ada808263fc8ea) · [MIT license](lean/third_party/abc-voting-lean/LICENSE)
 

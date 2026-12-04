@@ -52,7 +52,7 @@ This release includes the following upstream work:
    Apache-2.0 license and source references are retained in
    lean/third_party/cslib-merge-sort.
 
-6. Core with Additaments for Additive Elections
+6. Existence of Additament Core for Participatory Budgeting
    The voting and analysis modules adapt proofs from ABCVotingLean
    (Copyright (c) 2025 Dominik Peters, MIT) and QICLean (Copyright (c)
    2026 QICLean contributors, Apache-2.0). The projection argument uses
