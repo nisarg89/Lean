@@ -1,6 +1,6 @@
 # Existence of Additament Core for Participatory Budgeting
 
-Link to the manuscript: https://www.cs.toronto.edu/~nisarg/papers/pb-additament-core.pdf
+Link to the manuscript: https://www.cs.toronto.edu/~nisarg/papers/additament-core-pb.pdf
 
 The manuscript reports results developed by OpenAI models under the guidance of Benjamin Cookson, Jakob de Raaij, Nisarg Shah, and Piotr Skowron. 
 
