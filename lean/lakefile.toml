@@ -16,6 +16,11 @@ maxSynthPendingDepth = 3
 name = "dkgm_topology_source"
 path = "third_party/dkgm-topology-source"
 
+# Source prerequisite for the compact-convex pricing argument.
+[[require]]
+name = "fixed-point-theorems"
+path = "third_party/fixed-point-theorems"
+
 [[require]]
 name = "plausible"
 git = "https://github.com/leanprover-community/plausible"
@@ -151,3 +156,73 @@ globs = ["RandomizedProportionalCake.+"]
 name = "CutEvalTradeoff"
 srcDir = "../manuscripts"
 globs = ["CutEvalTradeoff.+"]
+
+# Additament Core PB and its reusable library modules.
+[[lean_lib]]
+name = "Algorithms"
+srcDir = "../Library"
+globs = ["Algorithms.+"]
+leanOptions = { relaxedAutoImplicit = true, maxSynthPendingDepth = 1 }
+weakLeanArgs = ["-j1", "-DElab.async=false", "-Dlinter.all=false"]
+
+[[lean_lib]]
+name = "Analysis"
+srcDir = "../Library"
+globs = ["Analysis.+"]
+leanOptions = { relaxedAutoImplicit = true, maxSynthPendingDepth = 1 }
+allowNonModules = true
+weakLeanArgs = ["-j1", "-DElab.async=false", "-Dlinter.all=false"]
+
+[[lean_lib]]
+name = "AdditamentCore"
+srcDir = "../manuscripts"
+globs = ["AdditamentCore.+"]
+leanOptions = { relaxedAutoImplicit = true, maxSynthPendingDepth = 1 }
+moreLeanArgs = ["-Ddebug.byAsSorry=false", "-Ddebug.proofAsSorry=false", "-Ddebug.skipKernelTC=false"]
+weakLeanArgs = ["-j1", "-DElab.async=false", "-Dlinter.all=false"]
+
+[[lean_lib]]
+name = "Cslib"
+srcDir = "third_party/cslib-additament"
+globs = ["Cslib.+"]
+leanOptions = { relaxedAutoImplicit = true, maxSynthPendingDepth = 1 }
+
+[[lean_lib]]
+name = "Lean4CStheory"
+srcDir = "third_party/lean4cstheory"
+globs = ["Lean4CStheory.+"]
+leanOptions = { relaxedAutoImplicit = true, maxSynthPendingDepth = 1 }
+allowNonModules = true
+weakLeanArgs = ["-j1", "-DElab.async=false", "-Dlinter.all=false"]
+
+# Checker embeds this file; recompile it and its importers when the bytes change.
+[[input_file]]
+name = "condorcetPairMenus"
+path = "third_party/hexagon-condorcet-dimension-4/pair-menus.json"
+
+[[lean_lib]]
+name = "CondorcetChecker"
+srcDir = "third_party/hexagon-condorcet-dimension-4"
+roots = ["Checker"]
+needs = ["condorcetPairMenus"]
+leanOptions = { relaxedAutoImplicit = true, maxSynthPendingDepth = 1 }
+moreLeanArgs = ["-s", "65536"]
+weakLeanArgs = ["-j1", "-DElab.async=false", "-Dlinter.all=false"]
+
+[[lean_lib]]
+name = "CondorcetWitness"
+srcDir = "third_party/hexagon-condorcet-dimension-4"
+globs = [
+  "Condorcet.+", "Elections", "Rectangle", "RowMenus", "CertifiedRows", "CertifiedResponse",
+  "WeightedRows", "LiteralWords", "LiteralPhysicalChunks", "PhysicalBoards", "FastPhysicalScore",
+  "FastPhysicalChunks", "PhysicalBound", "ClosedPhysical", "VerifiedPhysicalMixed",
+  "PhysicalFastChecks0", "PhysicalFastChecks1", "PhysicalFastChecks2", "PhysicalFastChecks3",
+  "PhysicalFastChecks4", "PhysicalFastChecks5", "PhysicalFastChecks6", "PhysicalFastChecks7",
+  "PhysicalFastChecks8", "PhysicalFastChecks9", "PhysicalFastChecks10", "PhysicalFastChecks11",
+  "PhysicalFastChecks12", "PhysicalFastChecks13", "PhysicalFastChecks14", "PhysicalFastChecks15",
+  "PhysicalFastChecks16", "PhysicalFastChecks17", "PhysicalFastChecks18", "PhysicalFastChecks19",
+  "PhysicalFastChecks20",
+]
+leanOptions = { relaxedAutoImplicit = true, maxSynthPendingDepth = 1 }
+moreLeanArgs = ["-s", "65536"]
+weakLeanArgs = ["-j1", "-DElab.async=false", "-Dlinter.all=false"]

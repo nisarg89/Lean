@@ -1,6 +1,6 @@
 # Third-party sources and dependencies
 
-This release contains the Lean certificates accompanying *Balanced Fair Division* and its addendum, *Improving Randomized Metric Distortion to 2.1361*, *Computing Fair and Efficient Allocations of Indivisible Goods*, *Proportional Cake Cutting in Linear Expected Queries*, and *Proportional Cake and Burnt Cake Cutting With Linear Cuts and Near-Linear Evaluations*.
+This repository contains the Lean certificates accompanying *Balanced Fair Division* and its addendum, *Improving Randomized Metric Distortion to 2.1361*, *Computing Fair and Efficient Allocations of Indivisible Goods*, *Proportional Cake Cutting in Linear Expected Queries*, *Proportional Cake and Burnt Cake Cutting With Linear Cuts and Near-Linear Evaluations*, and *Core with Additaments for Additive Elections*.
 Original project code is distributed under Apache-2.0; see the repository
 `LICENSE` and `lean/LICENSE`. Borrowed sources and external dependencies retain
 their own licenses and notices. No claim of authorship of upstream work is made.
@@ -64,6 +64,18 @@ The strongly polynomial EF1 and fPO certificate reuses 25 modules from the Lax f
 ## CSLib merge sort attribution
 
 The fixed-agent threshold search follows CSLib's monadic merge and comparison-count proof at revision `94ea80f41a5678fce997a004f0d8d12dbe47cc4b`. The local implementation and proofs use the certificate's arithmetic interpreters, Lean and Mathlib. [Attribution, source links and license](lean/third_party/cslib-merge-sort/SOURCE-PROVENANCE.md)
+
+## Core with Additaments for Additive Elections
+
+**Harmonic entropy and sorted prefixes.** The shared voting and analysis modules adapt the sorted-prefix arguments and reciprocal telescoping proof from Dominik Peters's ABCVotingLean, revision `1cdea847e12f50c9905b045649ada808263fc8ea`. The resulting bounds apply to additive utilities and positive candidate costs. [Upstream formalization](https://github.com/DominikPeters/ABCVotingLean/tree/1cdea847e12f50c9905b045649ada808263fc8ea) · [MIT license](lean/third_party/abc-voting-lean/LICENSE)
+
+**Compact-convex projection.** The finite-dimensional variational inequality uses the metric projection and its optimality and continuity proofs from QICLean, revision `34fe86c915d7be481f2370dde2e670d509a91a8a`, together with Harfe's Brouwer fixed-point theorem, revision `93a3eed3364281a9dbf9652bb52356a8db65057c`. [QICLean source](https://github.com/LionSR/QICLean/blob/34fe86c915d7be481f2370dde2e670d509a91a8a/QICLean/Topology/CompactConvexFixedPoint.lean) · [QICLean Apache-2.0 license](lean/third_party/qiclean/LICENSE) · [Harfe's MIT-licensed proof](https://github.com/harfe/fixed-point-theorems-lean4/tree/93a3eed3364281a9dbf9652bb52356a8db65057c)
+
+**Ordinal obstruction.** The budget-34 example uses the formalization and menu data accompanying *Elections with Condorcet Dimension 4*, revision `9062a014de059c0431708fb7efba3e02a4b85df4`. The port supplies kernel proofs for the 231 pair comparisons and the response witnesses. The upstream revision supplies no identified repository-wide software license. [Upstream proofs and data](https://github.com/pras1712/condorcet-dimension-4/tree/9062a014de059c0431708fb7efba3e02a4b85df4) · [Budget-34 theorem](Library/Voting/Ordinal/Budget34Witness.lean)
+
+**Budget threshold and computational bounds.** The certificate uses the subset-sum correctness and operation-count proofs from Lean4CStheory, revision `7f0a215d60c83906e15cbc753f7dc7e7a5d3f935`, and CSLib's sorting and cost libraries at the revision recorded above. Its verified implementation also uses OpenAI's rational RAM, the rational-height bounds used by the EF1FPO certificate, and the Lax rational-size proofs. [Upstream subset-sum proof](https://github.com/Lean4CStheory/Lean4CStheory-Library/blob/7f0a215d60c83906e15cbc753f7dc7e7a5d3f935/Lean4CStheory/Algorithms/DynamicProgramming/SubsetSum.lean) · [CSLib](https://github.com/leanprover/cslib/tree/94ea80f41a5678fce997a004f0d8d12dbe47cc4b)
+
+The vendored source directories record the upstream paths and changes for the release toolchain. [Fixed-point proofs](lean/third_party/fixed-point-theorems/SOURCE-PROVENANCE.md) · [Condorcet proofs and data](lean/third_party/hexagon-condorcet-dimension-4/SOURCE-PROVENANCE.md) · [Lean4CStheory](lean/third_party/lean4cstheory/SOURCE-PROVENANCE.md) · [CSLib](lean/third_party/cslib-additament/SOURCE-PROVENANCE.md)
 
 ## Lean and Mathlib
 

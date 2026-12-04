@@ -5,6 +5,16 @@
     {
       "type": "path",
       "scope": "",
+      "name": "«fixed-point-theorems»",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "third_party/fixed-point-theorems",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
       "name": "dkgm_topology_source",
       "manifestFile": "lake-manifest.json",
       "inherited": false,

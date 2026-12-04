@@ -9,11 +9,12 @@ Machine-checked formalizations of mathematical results.
 - [Computing Fair and Efficient Allocations of Indivisible Goods](manuscripts/EF1FPO/README.md)
 - [Proportional Cake Cutting in Linear Expected Queries](manuscripts/RandomizedProportionalCake/README.md)
 - [Proportional Cake and Burnt Cake Cutting With Linear Cuts and Near-Linear Evaluations](manuscripts/CutEvalTradeoff/README.md)
+- [Core with Additaments for Additive Elections](manuscripts/AdditamentCore/README.md)
 
 The [shared cake-cutting library](Library/FairDivision/Cake/README.md) provides the Robertson–Webb model and protocols for ordinary and burnt cake.
 
 The [shared fair-division library](Library/FairDivision/README.md) provides allocation and chore-market models, query protocols, and equivariant matching theorems.
 
-The [shared voting library](Library/Voting/README.md) provides reusable preference, lottery, stability and distortion results.
+The [shared voting library](Library/Voting/README.md) provides reusable preference, lottery, stability, distortion, and participatory budgeting results.
 
 The shared arithmetic-program library counts exact rational operations and comparisons. [Arithmetic programs](Library/ArithmeticPrograms/Arithmetic.lean)

@@ -123,6 +123,28 @@
         "-Ddebug.proofAsSorry=false",
         "-Ddebug.skipKernelTC=false"
       ]
+    },
+    "AdditamentCore": {
+      "title": "Core with Additaments for Additive Elections",
+      "reader": "manuscripts/AdditamentCore/README.md",
+      "status": "build-and-axiom-audit-passed",
+      "regression_required": true,
+      "target": "AdditamentCore.Certificate",
+      "audit_file": "../manuscripts/AdditamentCore/Audit.lean",
+      "endpoints": "lean/verification/additament-core-endpoints.json",
+      "audit_checker": "lean/scripts/check-additament-core-audit.py",
+      "comparator": "lean/ComparatorChallenges/AdditamentCoreRegression.json",
+      "semantic_baseline": null,
+      "frozen_comparison": true,
+      "dependency_aware_audits": true,
+      "audit_lean_args": [
+        "-j1",
+        "-DElab.async=false",
+        "-Dlinter.all=false",
+        "-Ddebug.byAsSorry=false",
+        "-Ddebug.proofAsSorry=false",
+        "-Ddebug.skipKernelTC=false"
+      ]
     }
   }
 }

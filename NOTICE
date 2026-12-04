@@ -52,6 +52,18 @@ This release includes the following upstream work:
    Apache-2.0 license and source references are retained in
    lean/third_party/cslib-merge-sort.
 
+6. Core with Additaments for Additive Elections
+   The voting and analysis modules adapt proofs from ABCVotingLean
+   (Copyright (c) 2025 Dominik Peters, MIT) and QICLean (Copyright (c)
+   2026 QICLean contributors, Apache-2.0). The projection argument uses
+   the fixed-point library of harfe (Copyright (c) 2026 harfe, MIT).
+   The budget threshold uses the Lean4CStheory subset-sum library
+   (Copyright (c) 2025 Lean4CStheory, MIT) and the CSLib cost model.
+   The finite election uses the proofs and data accompanying Elections
+   with Condorcet Dimension 4. The upstream revision contains no
+   identified repository-wide software license. THIRD_PARTY.md gives
+   the exact sources, revisions, retained notices and adaptations.
+
 The build uses Lean and Mathlib and their pinned companion packages.
 They are fetched separately and retain their own licenses and notices.
 Those packages use Apache-2.0 except lean4-cli (Cli), which uses MIT and
