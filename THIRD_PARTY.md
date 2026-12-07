@@ -1,6 +1,6 @@
 # Third-party sources and dependencies
 
-This repository contains the Lean certificates accompanying *Balanced Fair Division* and its addendum, *Improving Randomized Metric Distortion to 2.1361*, *Computing Fair and Efficient Allocations of Indivisible Goods*, *Proportional Cake Cutting in Linear Expected Queries*, *Proportional Cake and Burnt Cake Cutting With Linear Cuts and Near-Linear Evaluations*, and *Existence of Additament Core for Participatory Budgeting*.
+This repository contains the Lean certificates accompanying *Balanced Fair Division* and its addendum, *Improving Randomized Metric Distortion to 2.1361*, *Computing Fair and Efficient Allocations of Indivisible Goods*, *Proportional Cake Cutting in Linear Expected Queries*, *Proportional Cake and Burnt Cake Cutting With Linear Cuts and Near-Linear Evaluations*, *Existence of Additament Core for Participatory Budgeting*, and *Balanced EF1 and fPO* and its mixed-manna addendum.
 Original project code is distributed under Apache-2.0; see the repository
 `LICENSE` and `lean/LICENSE`. Borrowed sources and external dependencies retain
 their own licenses and notices. No claim of authorship of upstream work is made.
@@ -60,6 +60,55 @@ The source snapshot and its Apache License, Version 2.0, are included under the 
 ## Lax ellipsoid and word RAM proofs
 
 The strongly polynomial EF1 and fPO certificate reuses 25 modules from the Lax formalizations of rational linear programming and the word RAM. They retain their module paths and include the Apache 2.0 license from each of the three upstream sources. Two ellipsoid proofs carry change notices for a Mathlib compatibility update. [Sources, revisions, authors and licenses](lean/third_party/lax-sign-search/SOURCE-PROVENANCE.md)
+
+## Balanced EF1 and fPO
+
+**End-of-Line and complexity.** The certificate uses the standard PPAD and
+End-of-Line interfaces from GameTheory and its opt-in complexity extension.
+Lake fetches the unmodified base dependency at revision
+`c7cd6bed7498b9a16edb22262e9522ceff90648c`. The vendored, source-matched
+Lean 4.35 port of the complexity extension starts from revision
+`656cabb49b0c7df09d90063d49404df569fa6870` and records its local changes.
+One Complexitylib package combines the stable circuit and complexity sources
+with the finite-alphabet TM2-to-FP bridge. A single CSLib package supplies
+the relevant Turing-machine definitions and the earlier merge-sort proof.
+[GameTheory license and notices](https://github.com/elazarg/GameTheory/tree/c7cd6bed7498b9a16edb22262e9522ceff90648c)
+· [Complexity extension provenance and license](lean/third_party/game-theory-complexity/SOURCE-PROVENANCE.md)
+· [Complexitylib provenance and license](lean/third_party/complexitylib-tm2-fp-source/SOURCE-PROVENANCE.md)
+· [CSLib provenance and license](lean/third_party/cslib-additament/SOURCE-PROVENANCE.md)
+
+**Rational optimization and machine composition.** The manuscript and
+addendum reuse the existing OpenAI sources and eight EF1FPO proof modules.
+The eight implementations now live in the shared allocation and arithmetic
+libraries. Their original EF1FPO module paths forward to those implementations.
+The selected Lax proofs cover polynomial-time rational linear programming,
+word RAM execution, the forward simulation into finite Turing machines,
+and costed composition of their subroutines. Lake fetches CompPoly at
+revision `06686e4c70939af82203af21516f8ab8a21a8051` for verified executable
+multivariate polynomial operations.
+[OpenAI license](lean/third_party/openai-math/LICENSE)
+· [Lax provenance and licenses](lean/third_party/lax-sign-search/SOURCE-PROVENANCE.md)
+· [CompPoly license](https://github.com/Verified-zkEVM/CompPoly/blob/06686e4c70939af82203af21516f8ab8a21a8051/LICENSE)
+
+**Sorting networks, fixed points, and linear optimization.** The certificate
+uses the bitonic network correctness proof from Geoffrey Irving's AKS
+formalization, the closed-set fixed-point and linear programming proofs
+from EconCSLib, and the maximum theorem and continuous selection from
+Econlib. It also reuses the existing MIT-licensed finite-dimensional
+fixed-point prerequisites.
+[AKS provenance and license](lean/third_party/aks-bitonic/SOURCE-PROVENANCE.md)
+· [EconCSLib provenance and license](lean/third_party/econ-cs-lib/SOURCE-PROVENANCE.md)
+· [Econlib provenance and license](lean/third_party/econlib/SOURCE-PROVENANCE.md)
+· [Fixed-point package provenance and license](lean/third_party/fixed-point-theorems/SOURCE-PROVENANCE.md)
+
+**Sperner and Kuhn-grid geometry.** The generic geometric library includes
+the abstract Sperner parity proof from `sneed-and-feed/lean-theorems-1`
+under CC0-1.0 and selected Kuhn-grid geometry from Mike Arpaia's
+`marpaia/crnt-lean` under MIT. The source headers record the upstream
+paths and the Lean 4.35 adaptations.
+[Abstract Sperner source and license](https://github.com/sneed-and-feed/lean-theorems-1/tree/774fb492a47b8c7962bed282564d6bd612ba8ac4)
+· [CRNT source](https://github.com/marpaia/crnt-lean/tree/99137993e729c8add247388718a22a0e0f393dab)
+· [CRNT license](lean/third_party/crnt/LICENSE)
 
 ## CSLib merge sort attribution
 

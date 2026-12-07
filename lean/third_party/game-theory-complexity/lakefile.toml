@@ -1,0 +1,29 @@
+name = "GameTheoryComplexity"
+version = "0.1.0"
+defaultTargets = ["GameTheoryComplexity"]
+fixedToolchain = true
+requiresModuleSystem = true
+
+[[require]]
+name = "GameTheory"
+git = "https://github.com/elazarg/GameTheory.git"
+rev = "c7cd6bed7498b9a16edb22262e9522ceff90648c"
+
+[[require]]
+name = "complexitylib"
+path = "../complexitylib-tm2-fp-source"
+
+[[require]]
+name = "cslib"
+path = "../cslib-additament"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "GameTheoryComplexity"
+globs = ["GameTheoryComplexity.+"]
+leanOptions = { relaxedAutoImplicit = false }
+moreLeanArgs = ["-Dbackward.privateInPublic=true", "-Dbackward.privateInPublic.warn=false", "-Dlinter.checkUnivs=false"]

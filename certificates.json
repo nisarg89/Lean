@@ -145,6 +145,28 @@
         "-Ddebug.proofAsSorry=false",
         "-Ddebug.skipKernelTC=false"
       ]
+    },
+    "BalancedEF1fPO": {
+      "title": "Fair and Efficient Balanced Allocations for Additive Valuations",
+      "reader": "manuscripts/BalancedEF1fPO/README.md",
+      "status": "build-and-axiom-audit-passed",
+      "regression_required": true,
+      "target": "BalancedEF1fPO.Certificate",
+      "audit_file": "../manuscripts/BalancedEF1fPO/CertificateAudit.lean",
+      "endpoints": "lean/verification/balanced-ef1-fpo-endpoints.json",
+      "audit_checker": "lean/scripts/check-balanced-ef1-fpo-audit.py",
+      "comparator": "lean/ComparatorChallenges/BalancedEF1fPORegression.json",
+      "semantic_baseline": null,
+      "frozen_comparison": true,
+      "dependency_aware_audits": true,
+      "audit_lean_args": [
+        "-j1",
+        "-DElab.async=false",
+        "-Dlinter.all=false",
+        "-Ddebug.byAsSorry=false",
+        "-Ddebug.proofAsSorry=false",
+        "-Ddebug.skipKernelTC=false"
+      ]
     }
   }
 }

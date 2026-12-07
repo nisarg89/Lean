@@ -14,6 +14,26 @@ WORKSPACE = ROOT / 'lean'
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
+def verify_frozen_fingerprints(snapshot, spec):
+    if spec.get('fingerprint_format') != 'lean-expr-v1':
+        raise ValueError('Unknown frozen fingerprint format')
+    expected = spec['frozen_fingerprints']
+    names = spec['theorem_names'] + spec['frozen_definitions'] + spec.get('frozen_inductives', [])
+    if len(names) != len(set(names)) or set(names) != expected.keys():
+        raise ValueError('Frozen fingerprints differ from the declaration inventory')
+    actual = {}
+    for line in snapshot.read_text(encoding='utf-8').splitlines():
+        name, _ = json.loads(line)
+        if name in actual:
+            raise ValueError('Duplicate statement snapshot for ' + name)
+        actual[name] = hashlib.sha256(line.encode('utf-8')).hexdigest()
+    differences = sorted(name for name in actual.keys() | expected.keys()
+                         if actual.get(name) != expected.get(name))
+    if differences:
+        raise ValueError('Frozen declarations differ: ' + ', '.join(differences))
+    theorem_count = len(spec['theorem_names'])
+    print(f'Matched {theorem_count} frozen theorem types and {len(names) - theorem_count} interpreting declarations.')
+
 def run(command, log=None):
     print('+ ' + ' '.join(map(str, command)), flush=True)
     if log is None:
@@ -100,10 +120,18 @@ def main():
                 if (spec['solution_module'] != paper['target']
                         or spec['theorem_names'] + spec['solution_only'] != endpoints):
                     raise ValueError('Frozen statement comparison differs from the catalogue target or endpoints')
-                run([*lake, 'build', '+' + spec['challenge_module'] + ':olean'],
-                    logs / 'comparator-build.log')
-                run([*lake, 'env', 'lean', '--run', 'scripts/compare-frozen-statements.lean', str(config)],
-                    logs / 'comparator.log')
+                if 'frozen_fingerprints' in spec:
+                    if spec['solution_only'] or 'challenge_module' in spec:
+                        raise ValueError('Fingerprint comparison requires a frozen type for every endpoint')
+                    snapshot = logs / 'comparator.log'
+                    run([*lake, 'env', 'lean', '--run', 'scripts/snapshot-statements.lean', str(config),
+                         spec['solution_module']], snapshot)
+                    verify_frozen_fingerprints(snapshot, spec)
+                else:
+                    run([*lake, 'build', '+' + spec['challenge_module'] + ':olean'],
+                        logs / 'comparator-build.log')
+                    run([*lake, 'env', 'lean', '--run', 'scripts/compare-frozen-statements.lean', str(config)],
+                        logs / 'comparator.log')
         elif args.skip_comparator:
             print('LOCAL CHECK ONLY: sealed semantic comparison explicitly skipped.')
         else:

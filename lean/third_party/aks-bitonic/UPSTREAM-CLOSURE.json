@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/girving/aks",
+  "revision": "c7fb62ed80a4a610f87f34db0082cadbd7c00c9f",
+  "paths_sha256": {
+    "AKS/Bitonic/Bitonic01.lean": "7e9beff4464919433a1f2769eb400e069f13e1231be26e9bd3920f015ac812f7",
+    "AKS/Bitonic/CompareLayer.lean": "0184da2abfd300bac96b75d5b18ec9498c32ebffa8b54356fb451cdaff64624f",
+    "AKS/Bitonic/Correctness.lean": "a8c5ee47505c6eb398c0fcd33258b1dec3bc66460be72f52e13fc4946d6d10ea",
+    "AKS/Bitonic/Defs.lean": "a5c7f1ffc2f505d5c3391373503de7a06229a917c11f7abcf4521c168214f421",
+    "AKS/Bitonic/Depth.lean": "f20bb1ab121398fd4913b88111948afbee2f71b8ec9bfdc04ca4489f1359db52",
+    "AKS/Bitonic/LayerExec.lean": "f47fc7917d4155c6debca4a4931b300dcfeaecf0fb8cf8880d7bbdd3d61b2555",
+    "AKS/Bitonic/Shrink.lean": "f974b4852045a27e5c5f12a1b6607ea68ee008e9132980a489ecd9b5473f002c",
+    "AKS/Misc/Fin.lean": "3ccc207097f081be8b097a1708fbd0ae97590a37cdd8e3b4d3c6df3a503d6ba3",
+    "AKS/Sort/Defs.lean": "03013a48e1e2cea4226885459d1cf48b0acbb00d34014b032859534254900685",
+    "AKS/Sort/Depth.lean": "e1c526678ff8a7c2b59604c81c2502adb670009865c8d1eb4c1e84f9e21f99a4",
+    "AKS/Sort/Monotone.lean": "deb182013103a205493679abad2451f27ea5a84906165bd2d831a146926a028c",
+    "AKS/Sort/Shrink.lean": "5d838bb695285f02ec0859be8f7a379453997316a084dc6e485280db2f09d42d",
+    "AKS/Sort/ZeroOne.lean": "356ac165a77665df8f0e54f052142717c1b1e009c8509f669f1be2753f8bbc06"
+  }
+}

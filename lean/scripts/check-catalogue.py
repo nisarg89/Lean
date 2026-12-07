@@ -54,6 +54,14 @@ def main():
                 assert paper['comparator'] == config, name + ': wrong frozen comparator path'
                 assert regression['solution_module'] == paper['target'], name + ': wrong frozen solution target'
                 assert statements, name + ': empty frozen statement inventory'
+                if 'frozen_fingerprints' in regression:
+                    fingerprints = regression['frozen_fingerprints']
+                    declarations = statements + regression['frozen_definitions'] + regression.get('frozen_inductives', [])
+                    assert regression['fingerprint_format'] == 'lean-expr-v1'
+                    assert not solution_only and 'challenge_module' not in regression
+                    assert len(set(declarations)) == len(declarations)
+                    assert set(fingerprints) == set(declarations)
+                    assert all(re.fullmatch(r'[0-9a-f]{64}', h) for h in fingerprints.values())
                 statements = statements + solution_only
             assert statements == endpoints, name + ': incomplete regression endpoint list'
             assert not regression['definition_names'], name + ': definition holes are not permitted'

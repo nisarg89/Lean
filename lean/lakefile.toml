@@ -10,7 +10,7 @@ weak.linter.mathlibStandardSet = true
 weak.linter.style.whitespace = false
 maxSynthPendingDepth = 3
 
-# Exact BF-only requirements; all revisions match the accepted server lockfile.
+# Shared source prerequisites and the pinned Mathlib dependency graph.
 
 [[require]]
 name = "dkgm_topology_source"
@@ -20,6 +20,30 @@ path = "third_party/dkgm-topology-source"
 [[require]]
 name = "fixed-point-theorems"
 path = "third_party/fixed-point-theorems"
+
+# BalancedEF1fPO source and computation dependencies. The path packages
+# retain the source-matched compatibility ports and one owner per namespace.
+[[require]]
+name = "CompPoly"
+git = "https://github.com/Verified-zkEVM/CompPoly"
+rev = "06686e4c70939af82203af21516f8ab8a21a8051"
+
+[[require]]
+name = "GameTheory"
+git = "https://github.com/elazarg/GameTheory.git"
+rev = "c7cd6bed7498b9a16edb22262e9522ceff90648c"
+
+[[require]]
+name = "cslib"
+path = "third_party/cslib-additament"
+
+[[require]]
+name = "complexitylib"
+path = "third_party/complexitylib-tm2-fp-source"
+
+[[require]]
+name = "GameTheoryComplexity"
+path = "third_party/game-theory-complexity"
 
 [[require]]
 name = "plausible"
@@ -72,10 +96,64 @@ srcDir = "."
 roots = ["FairDivision"]
 globs = ["FairDivision"]
 
+# The historical unqualified default retains its original modules. The
+# opt-in computation library owns the new, disjoint module roots below.
 [[lean_lib]]
 name = "FairDivision"
 srcDir = "../Library"
-globs = ["FairDivision.+"]
+globs = [
+  "FairDivision.Basic", "FairDivision.Cake",
+  "FairDivision.Cake.+", "FairDivision.ChoreMarkets",
+  "FairDivision.Definitions", "FairDivision.Finite.AdjacentDeletionIntervals",
+  "FairDivision.Finite.AdmissibleRounding", "FairDivision.Finite.AdmissibleRoundingFlow",
+  "FairDivision.Finite.AdmissibleScoreIntervals", "FairDivision.Finite.AllocationCast",
+  "FairDivision.Finite.AllocationFlag", "FairDivision.Finite.AllocationFlagAction",
+  "FairDivision.Finite.AllocationFlagHallMap", "FairDivision.Finite.AllocationFlagHallRows",
+  "FairDivision.Finite.BalancedExistence", "FairDivision.Finite.BalancedTransfers",
+  "FairDivision.Finite.BundleExchangeChain", "FairDivision.Finite.BundlePartitionAllocation",
+  "FairDivision.Finite.BundlesToAllocation", "FairDivision.Finite.CompletionCounts",
+  "FairDivision.Finite.CompletionStock", "FairDivision.Finite.CyclicStockTransport",
+  "FairDivision.Finite.DeletionFairness", "FairDivision.Finite.DeletionIntervalExchange",
+  "FairDivision.Finite.DeletionIntervalNonempty", "FairDivision.Finite.DisjointReserves",
+  "FairDivision.Finite.DummyFreeFullPosition", "FairDivision.Finite.DummyFreePosition",
+  "FairDivision.Finite.DummyRemovalArithmetic", "FairDivision.Finite.DummyRemovalBalance",
+  "FairDivision.Finite.DummyRemovalFinal", "FairDivision.Finite.DummyRemovalPartition",
+  "FairDivision.Finite.DummyRemovalReindex", "FairDivision.Finite.DummyRemovalThreshold",
+  "FairDivision.Finite.EquitableBundleChoice", "FairDivision.Finite.ExchangeBracket",
+  "FairDivision.Finite.ExchangeThreshold", "FairDivision.Finite.ExpectedValue",
+  "FairDivision.Finite.FirstThresholdCrossing", "FairDivision.Finite.Fractional",
+  "FairDivision.Finite.FractionalRankBounds", "FairDivision.Finite.GraphCertificateMaps",
+  "FairDivision.Finite.GraphCertificates", "FairDivision.Finite.ItemGrid",
+  "FairDivision.Finite.OrderedBundleNatBridge", "FairDivision.Finite.OrderedBundles",
+  "FairDivision.Finite.OrderedPacking", "FairDivision.Finite.OrderedPrefix",
+  "FairDivision.Finite.OrderedRounding", "FairDivision.Finite.PositiveBirkhoffMatching",
+  "FairDivision.Finite.ProjectedAllocation", "FairDivision.Finite.ProjectedBalance",
+  "FairDivision.Finite.ProjectionRanking.+", "FairDivision.Finite.RankCuts",
+  "FairDivision.Finite.RectangularBirkhoff", "FairDivision.Finite.Replacement",
+  "FairDivision.Finite.SafePositionMatching", "FairDivision.Finite.ShortBundleFill",
+  "FairDivision.Finite.ShortCount", "FairDivision.Finite.ShortExtension",
+  "FairDivision.Finite.SizeCompletion", "FairDivision.Finite.SlotExpansion",
+  "FairDivision.Finite.SlotMatrix", "FairDivision.Finite.SlotStochastic",
+  "FairDivision.Finite.SmallInstances", "FairDivision.Finite.SmallOrderedAllocation",
+  "FairDivision.Finite.SupportedPermutations", "FairDivision.Finite.TwoIntervalExchange",
+  "FairDivision.Finite.TwoIntervalExchangeCardinality", "FairDivision.Finite.TwoOrderBlocks",
+  "FairDivision.LinearAlgebra.+", "FairDivision.Matroid.+",
+  "FairDivision.Probability.+", "FairDivision.Query.+",
+  "FairDivision.Statements.+", "FairDivision.Topology.+",
+]
+
+[[lean_lib]]
+name = "FairDivisionComputation"
+srcDir = "../Library"
+roots = ["FairDivision.Computation", "FairDivision.Finite.ExactFairness", "FairDivision.Markets"]
+globs = ["FairDivision.Computation.+", "FairDivision.Finite.ExactFairness.+", "FairDivision.Markets.+"]
+moreLeanArgs = ["-Ddebug.byAsSorry=false", "-Ddebug.proofAsSorry=false", "-Ddebug.skipKernelTC=false"]
+
+[[lean_lib]]
+name = "BalancedEF1fPO"
+srcDir = "../manuscripts"
+globs = ["BalancedEF1fPO.+"]
+moreLeanArgs = ["-Ddebug.byAsSorry=false", "-Ddebug.proofAsSorry=false", "-Ddebug.skipKernelTC=false"]
 # Statement challenges are separate from the default proof target.
 [[lean_lib]]
 name = "ComparatorChallenges"
@@ -148,6 +226,45 @@ srcDir = "third_party/lax-sign-search"
 globs = ["Lax808846.+"]
 
 [[lean_lib]]
+name = "Lax759944Proofs"
+srcDir = "third_party/lax-sign-search"
+globs = ["Lax759944Proofs.+"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Lax808846Proofs"
+srcDir = "third_party/lax-sign-search"
+globs = ["Lax808846Proofs.+"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Lax218471"
+srcDir = "third_party/lax-sign-search"
+globs = ["Lax218471.+"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Lax218471Proofs"
+srcDir = "third_party/lax-sign-search"
+globs = ["Lax218471Proofs.+"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "AKS"
+srcDir = "third_party/aks-bitonic"
+globs = ["AKS.+"]
+
+[[lean_lib]]
+name = "EconCSLib"
+srcDir = "third_party/econ-cs-lib"
+globs = ["EconCSLib.+"]
+
+[[lean_lib]]
+name = "Econlib"
+srcDir = "third_party/econlib"
+globs = ["Econlib.+"]
+
+[[lean_lib]]
 name = "RandomizedProportionalCake"
 srcDir = "../manuscripts"
 globs = ["RandomizedProportionalCake.+"]
@@ -161,9 +278,16 @@ globs = ["CutEvalTradeoff.+"]
 [[lean_lib]]
 name = "Algorithms"
 srcDir = "../Library"
-globs = ["Algorithms.+"]
+globs = ["Algorithms.BudgetThreshold", "Algorithms.RAMFrame"]
 leanOptions = { relaxedAutoImplicit = true, maxSynthPendingDepth = 1 }
 weakLeanArgs = ["-j1", "-DElab.async=false", "-Dlinter.all=false"]
+
+[[lean_lib]]
+name = "AlgorithmsComplexity"
+srcDir = "../Library"
+roots = ["Algorithms.Complexity"]
+globs = ["Algorithms.Complexity.+"]
+moreLeanArgs = ["-Ddebug.byAsSorry=false", "-Ddebug.proofAsSorry=false", "-Ddebug.skipKernelTC=false"]
 
 [[lean_lib]]
 name = "Analysis"
@@ -180,12 +304,6 @@ globs = ["AdditamentCore.+"]
 leanOptions = { relaxedAutoImplicit = true, maxSynthPendingDepth = 1 }
 moreLeanArgs = ["-Ddebug.byAsSorry=false", "-Ddebug.proofAsSorry=false", "-Ddebug.skipKernelTC=false"]
 weakLeanArgs = ["-j1", "-DElab.async=false", "-Dlinter.all=false"]
-
-[[lean_lib]]
-name = "Cslib"
-srcDir = "third_party/cslib-additament"
-globs = ["Cslib.+"]
-leanOptions = { relaxedAutoImplicit = true, maxSynthPendingDepth = 1 }
 
 [[lean_lib]]
 name = "Lean4CStheory"

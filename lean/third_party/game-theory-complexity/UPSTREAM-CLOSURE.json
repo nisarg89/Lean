@@ -1,0 +1,192 @@
+{
+  "repository": "https://github.com/elazarg/GameTheory",
+  "revision": "656cabb49b0c7df09d90063d49404df569fa6870",
+  "files": {
+    "GameTheoryComplexity/Backend/CircuitCodeRestriction.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/CircuitCodeRestriction.lean",
+      "base_sha256": "e160a5760fc109affd5fbbebd5fa329a2323e264637f782e17a95f81c25ba53f",
+      "change": "unchanged",
+      "sha256": "e160a5760fc109affd5fbbebd5fa329a2323e264637f782e17a95f81c25ba53f"
+    },
+    "GameTheoryComplexity/Backend/CircuitCodeShift.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/CircuitCodeShift.lean",
+      "base_sha256": "24b04fbfd46efbe445c277c44279f17a6a335ca7847e4d3507901e97af5969d3",
+      "change": "adapted",
+      "sha256": "d2d0bf5e3da1a4e922aa0282d78d86cd911842a3111b297596c780ab5c3d620f"
+    },
+    "GameTheoryComplexity/Backend/CircuitCodeShiftCorrectness.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/CircuitCodeShiftCorrectness.lean",
+      "base_sha256": "b1524688519396786a0333955fc97f5be011ea8357befa23d94bdb683fe533f1",
+      "change": "adapted",
+      "sha256": "a739cdaff6ea13bb56900d8bd2576ff3de9e716270a3a6a5c9b2cbc86f6e7994"
+    },
+    "GameTheoryComplexity/Backend/CircuitCodeValidation.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/CircuitCodeValidation.lean",
+      "base_sha256": "77365494f6c239f2d9b3fe673d6f1aaa091d6b70b3095097fd83ae748ea76fe3",
+      "change": "adapted",
+      "sha256": "3a5092b2408414858a1a0ba23733e14da39212e2212de3139ae37b1fcd33ddc4"
+    },
+    "GameTheoryComplexity/Backend/CircuitPrefixCompiler.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/CircuitPrefixCompiler.lean",
+      "base_sha256": "fcf5fb342c6f61ff74664cd24a0e0068f6bf80812398685371938ce9f1449b85",
+      "change": "unchanged",
+      "sha256": "fcf5fb342c6f61ff74664cd24a0e0068f6bf80812398685371938ce9f1449b85"
+    },
+    "GameTheoryComplexity/Backend/CircuitPrefixEmitter.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/CircuitPrefixEmitter.lean",
+      "base_sha256": "88e9498ed029cf90f1d09744710f1db36fd26c53093830a76db0a5ce26ce867d",
+      "change": "unchanged",
+      "sha256": "88e9498ed029cf90f1d09744710f1db36fd26c53093830a76db0a5ce26ce867d"
+    },
+    "GameTheoryComplexity/Backend/CircuitPrefixRestriction.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/CircuitPrefixRestriction.lean",
+      "base_sha256": "4d340c0f8caf1b263a15d956adf3a5f9a4b082c462339248fd3e0aad1561771e",
+      "change": "unchanged",
+      "sha256": "4d340c0f8caf1b263a15d956adf3a5f9a4b082c462339248fd3e0aad1561771e"
+    },
+    "GameTheoryComplexity/Backend/CircuitVectorEmission.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/CircuitVectorEmission.lean",
+      "base_sha256": "419d94b520755c465aa66eb381040ac40e8c9a58186d17022ef9aa7be6cbb7f1",
+      "change": "unchanged",
+      "sha256": "419d94b520755c465aa66eb381040ac40e8c9a58186d17022ef9aa7be6cbb7f1"
+    },
+    "GameTheoryComplexity/Backend/CircuitVectorMachine.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/CircuitVectorMachine.lean",
+      "base_sha256": "cc5f3a4a14c8a6d047bfcf837e75bfebf1ed50fc4f216727e5711f5523d3ea98",
+      "change": "adapted",
+      "sha256": "a1c224a21c80c570116c6dfff44b5496f874a2c831bca9f581e7b2767449707d"
+    },
+    "GameTheoryComplexity/Backend/CircuitVectorSemantics.lean": {
+      "upstream_path": null,
+      "base_sha256": null,
+      "change": "port addition",
+      "sha256": "a9ad8215d61529410f014e16567c4986765f41ce443b66882ecb19ff0387f459"
+    },
+    "GameTheoryComplexity/Backend/EndOfLineCircuitGeneration.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/EndOfLineCircuitGeneration.lean",
+      "base_sha256": "a6a2be345691e16142d079a13ec9ff23a1e79ea8156c510cb7d55cfc17bda3d0",
+      "change": "unchanged",
+      "sha256": "a6a2be345691e16142d079a13ec9ff23a1e79ea8156c510cb7d55cfc17bda3d0"
+    },
+    "GameTheoryComplexity/Backend/EndOfLineMachineOps.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/EndOfLineMachineOps.lean",
+      "base_sha256": "6e999bc19f42a8a0333750fd3437a74ef4c3b3a931966235413841620e357233",
+      "change": "adapted",
+      "sha256": "d164f77d451e4da0e6e3cee78fef9b388c1c05038ca15ce80514d706d45a04b0"
+    },
+    "GameTheoryComplexity/Backend/EndOfLinePointerNormalization.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/EndOfLinePointerNormalization.lean",
+      "base_sha256": "ab7e6b94fb61908af667e6b058de614860b3ebf7c6bfbc80ccf4806e3f732968",
+      "change": "unchanged",
+      "sha256": "ab7e6b94fb61908af667e6b058de614860b3ebf7c6bfbc80ccf4806e3f732968"
+    },
+    "GameTheoryComplexity/Backend/EndOfLineProblem.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/EndOfLineProblem.lean",
+      "base_sha256": "d08e376f19827524651f162f09e520e9427edb4322f6d072ee918d0a806b98ea",
+      "change": "adapted",
+      "sha256": "1c3278691377bed6ec8854dfaab4fb8ef9614099851c6b439668fcee246923f9"
+    },
+    "GameTheoryComplexity/Backend/EndOfLineScalarQueries.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/EndOfLineScalarQueries.lean",
+      "base_sha256": "ca67060631ed088071a1d370d4cfced1cf80142f7f816bb2440094c976192aaf",
+      "change": "unchanged",
+      "sha256": "ca67060631ed088071a1d370d4cfced1cf80142f7f816bb2440094c976192aaf"
+    },
+    "GameTheoryComplexity/Backend/EndOfLineSemantics.lean": {
+      "upstream_path": null,
+      "base_sha256": null,
+      "change": "port addition",
+      "sha256": "bf1e829712df5cb3b2327efbd741b478397340cb4ef5646ee7ddd5a45cb8ed5e"
+    },
+    "GameTheoryComplexity/Backend/EndOfLineSourceFlags.lean": {
+      "upstream_path": null,
+      "base_sha256": null,
+      "change": "port addition",
+      "sha256": "eb6658f18922e560944cdcb05583db37aa073d9ad9de0bf56eb7d878e5422e7f"
+    },
+    "GameTheoryComplexity/Backend/EndOfLineTotality.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/EndOfLineTotality.lean",
+      "base_sha256": "eea30a203cc9a4d0794e42818f375a1662106548841ea789e6ed1f51eaf88df7",
+      "change": "unchanged",
+      "sha256": "eea30a203cc9a4d0794e42818f375a1662106548841ea789e6ed1f51eaf88df7"
+    },
+    "GameTheoryComplexity/Backend/EndOfLineVerifier.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/EndOfLineVerifier.lean",
+      "base_sha256": "3631db49cbdd23dec1b1c9d476898203c8bc582ec5a0134bf0d19868cab1f2dd",
+      "change": "adapted",
+      "sha256": "ba8b4a98dc7c2dd7f8f73dbe649dc30e344fbd129b0860863da1f031d534a94d"
+    },
+    "GameTheoryComplexity/Backend/NormalizedEndOfLineReduction.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/NormalizedEndOfLineReduction.lean",
+      "base_sha256": "85d6a9b25a544c677a87f8faa84f4667d0b8b7c89a0912d6390e68ed50d93042",
+      "change": "unchanged",
+      "sha256": "85d6a9b25a544c677a87f8faa84f4667d0b8b7c89a0912d6390e68ed50d93042"
+    },
+    "GameTheoryComplexity/Backend/PointerCircuitGeneration.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/PointerCircuitGeneration.lean",
+      "base_sha256": "46adb6f979ae9d942889b48388e1bd0340d250128a8884b8071ca15c3b8e6d7d",
+      "change": "unchanged",
+      "sha256": "46adb6f979ae9d942889b48388e1bd0340d250128a8884b8071ca15c3b8e6d7d"
+    },
+    "GameTheoryComplexity/Backend/RawEndOfLine.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/RawEndOfLine.lean",
+      "base_sha256": "1bda43e374dbde6838cd00b879ac1f31801109deca612efde5554b8b6e72e6b9",
+      "change": "adapted",
+      "sha256": "c87866031b29739d29e5e7137d92c7be1988acbeba8814c5ef877643059b619e"
+    },
+    "GameTheoryComplexity/Backend/RawEndOfLineReduction.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/RawEndOfLineReduction.lean",
+      "base_sha256": "736c01bf476345d7186e3aa9e45ecf261128fbc3a9b1575ba159460b89c7d911",
+      "change": "adapted",
+      "sha256": "59df7813429861b9b476be86778005dcb81f2747608344152f078f09c8010939"
+    },
+    "GameTheoryComplexity/Backend/RawEndOfLineReductionDefs.lean": {
+      "upstream_path": null,
+      "base_sha256": null,
+      "change": "port addition",
+      "sha256": "372a2c01d50062709c551a03ee3b82af78819e7cd0fffbbc2ae5a9b95267fc03"
+    },
+    "GameTheoryComplexity/Backend/RawEndOfLineSemantics.lean": {
+      "upstream_path": null,
+      "base_sha256": null,
+      "change": "port addition",
+      "sha256": "7c566a98ac1789323e9305d91ff6a238aa4188e38cef0b737fac301037f93f8b"
+    },
+    "GameTheoryComplexity/Backend/SearchReduction.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/SearchReduction.lean",
+      "base_sha256": "e46eed134efbe77763ffba99e66317788d1435741e311beb4b5c3aa0a0383a6c",
+      "change": "adapted",
+      "sha256": "e0bc77d97def883f91bbfb129761df37d644105226588648b329d3b9e1d1e993"
+    },
+    "GameTheoryComplexity/Backend/SearchReduction/Defs.lean": {
+      "upstream_path": null,
+      "base_sha256": null,
+      "change": "port addition",
+      "sha256": "fd7558a97fa805a1e6db7b1ecb130cbace7dd6784da78e4d09f876a45d2336eb"
+    },
+    "GameTheoryComplexity/Backend/UniformCircuitSpecialization.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/Backend/UniformCircuitSpecialization.lean",
+      "base_sha256": "0d429de372001f341669438a62c47f98d65ac53b8fddc5e2e6296b4386309d85",
+      "change": "unchanged",
+      "sha256": "0d429de372001f341669438a62c47f98d65ac53b8fddc5e2e6296b4386309d85"
+    },
+    "GameTheoryComplexity/PPAD.lean": {
+      "upstream_path": "extensions/complexity/GameTheoryComplexity/PPAD.lean",
+      "base_sha256": "269b2df91f1139193222d0c2b154cb963d9c9629319ef8e8ddae658bd8067858",
+      "change": "adapted",
+      "sha256": "516e366d16ee1014df9593e6d6163b3c00cdeb480cc4545c5dd413c130d31b2f"
+    },
+    "GameTheoryComplexity/PPAD/Defs.lean": {
+      "upstream_path": null,
+      "base_sha256": null,
+      "change": "port addition",
+      "sha256": "94f6d3457652a88b01dad22265294efcce381d9bc8ec2f483d23e0ad5dcd869e"
+    },
+    "GameTheoryComplexity/PPAD/OfReduction.lean": {
+      "upstream_path": null,
+      "base_sha256": null,
+      "change": "port addition",
+      "sha256": "4075a50805a5e19ddf6411ed9e5c7995c7da11a158770c76ec45684015bc538e"
+    }
+  }
+}

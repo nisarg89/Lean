@@ -5,7 +5,61 @@
     {
       "type": "path",
       "scope": "",
-      "name": "«fixed-point-theorems»",
+      "name": "GameTheoryComplexity",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "third_party/game-theory-complexity",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "complexitylib",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "third_party/complexitylib-tm2-fp-source",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "cslib",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "third_party/cslib-additament",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/elazarg/GameTheory.git",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "c7cd6bed7498b9a16edb22262e9522ceff90648c",
+      "name": "GameTheory",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "c7cd6bed7498b9a16edb22262e9522ceff90648c",
+      "inherited": false,
+      "configFile": "lakefile.lean"
+    },
+    {
+      "url": "https://github.com/Verified-zkEVM/CompPoly",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "06686e4c70939af82203af21516f8ab8a21a8051",
+      "name": "CompPoly",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "06686e4c70939af82203af21516f8ab8a21a8051",
+      "inherited": false,
+      "configFile": "lakefile.lean"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "\u00abfixed-point-theorems\u00bb",
       "manifestFile": "lake-manifest.json",
       "inherited": false,
       "dir": "third_party/fixed-point-theorems",

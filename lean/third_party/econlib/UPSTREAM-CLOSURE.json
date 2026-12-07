@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/danlyng/Econlib",
+  "revision": "d7bd9477476cade1c6695c8891746048ceddc52f",
+  "paths_sha256": {
+    "Econlib/Math/Topology/ContinuousSelection.lean": "a0832fd6ee13144f36bed8a40ea748cb63ee9dc6b8c2b948e292db34e86fab26",
+    "Econlib/Optimization/Basic.lean": "deaabba08fb80bad9a2668903b7cebec5cd5483a6a273410607b583d46652049",
+    "Econlib/Optimization/MaximumTheorem.lean": "8db4794d17a38e1244c0ee8175bce0cc79a6ea3db0783049ca58739e3760558f"
+  }
+}

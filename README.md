@@ -5,6 +5,7 @@ Machine-checked formalizations of mathematical results.
 ## Certificates
 
 - [Balanced Fair Division and its AI-generated addendum](manuscripts/BalancedFairDivision/README.md)
+- [Fair and Efficient Balanced Allocations for Additive Valuations and its AI-generated addendum](manuscripts/BalancedEF1fPO/README.md)
 - [Improving Randomized Metric Distortion to 2.1361](manuscripts/RandomSizeMetricDistortion/README.md)
 - [Computing Fair and Efficient Allocations of Indivisible Goods](manuscripts/EF1FPO/README.md)
 - [Proportional Cake Cutting in Linear Expected Queries](manuscripts/RandomizedProportionalCake/README.md)

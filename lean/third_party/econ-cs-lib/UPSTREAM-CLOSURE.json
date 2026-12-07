@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/gametheoryinlean/EconCSLib",
+  "revision": "55229910db21f09a441df6c31f48420680359a4c",
+  "paths_sha256": {
+    "EconCSLib/Math/FixedPoint/Brouwer.lean": "7bd91be1797a9d164649fcb4af39b657edc66ceb70f1ec8ec07a77a9c75462a4",
+    "EconCSLib/Math/FixedPoint/KKM.lean": "93faf3d8b87fdd6dc38fc1faf6d3d18e7fef0b760c57c8983ffded3e6ff0583c",
+    "EconCSLib/Math/FixedPoint/Scarf.lean": "7544d85caacbd976cb2a74a2d15273bc72a07f2ea6ea1ce96443794a9f3a96e3",
+    "EconCSLib/Math/LinearAlgebra/Farkas.lean": "dc666e4ba39cfb5ef157804a7d74411140427b82db371d37042df4546e10debe",
+    "EconCSLib/Math/LinearAlgebra/FourierMotzkin.lean": "9ef7f62247b5ca81471ac548d3205e727584411ec69ff7c2ba057ea82d55d09a",
+    "EconCSLib/Math/LinearProgramming/StrongDuality.lean": "fba7f15a1d01d3f1824855584f53426c37e9b7eb24484bbc6d4b3c08c9368f9c"
+  }
+}

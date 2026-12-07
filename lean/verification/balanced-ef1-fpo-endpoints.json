@@ -1,0 +1,17 @@
+[
+  "FairDivision.FE.MixedManna.Main.balanced_existence",
+  "FairDivision.FE.MixedManna.Main.balanced_membership",
+  "FairDivision.FE.MixedManna.Main.restricted_hardness",
+  "FairDivision.FE.MixedManna.Main.indivisible_algorithm",
+  "FairDivision.FE.MixedManna.Main.divisible_algorithm",
+  "FairDivision.FE.MixedManna.Main.pure_sign_existence",
+  "FairDivision.FE.MixedManna.Main.unconstrained_existence",
+  "FairDivision.FE.MixedManna.Interval.commonBounds_exists",
+  "FairDivision.FE.MixedManna.Interval.intervalSearch_mem_PPAD",
+  "FairDivision.FE.MixedManna.Interval.fixed_agents_exact",
+  "FairDivision.FE.MixedManna.Interval.bivalued_strongly_polynomial",
+  "FairDivision.FE.MixedManna.Hardness.balanced_divisible_ef_po_ppad_complete",
+  "FairDivision.FE.MixedManna.Hardness.divisible_three_value_hardness",
+  "FairDivision.FE.MixedManna.Hardness.integral_po_three_value_hardness",
+  "FairDivision.FE.MixedManna.Interval.divisible_supported_exists"
+]
