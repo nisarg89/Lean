@@ -1,60 +1,30 @@
-# Improving Randomized Metric Distortion to 2.1361 in Lean
+# Draw, Then Draw: The Metric Distortion of Random-Size Stable Lotteries
 
-This certificate formalizes results of *Improving Randomized Metric Distortion
-to 2.1361*, by Nisarg Shah. It covers random-size stable lotteries, the paper's
-metric-distortion bounds, and its approximation algorithm.
+Lean 4 formalization of
 
-## Formal statements
+- [Draw, Then Draw: The Metric Distortion of Random-Size Stable Lotteries](https://arxiv.org/abs/2608.29308v3) by Nisarg Shah, with AI assistance as described in the paper. [Lean certificate](Certificate.lean)
 
-The principal exports are in [Certificate.lean](./Certificate.lean):
+## Results formalized
 
-- `MetricDistortion.main_upper_bound`: a randomized voting rule with distortion at most `213609 / 100000` on every nonempty finite profile.
-- `MetricDistortion.integer_draw_lower_bound`: for every fixed positive-integer draw distribution, some finite profile makes every stable lottery's distortion strictly greater than `267 / 125`.
-- `MetricDistortion.approximation_program` and `MetricDistortion.polynomial_time_corollary`: the approximation program and its bound in the paper's real-arithmetic model.
+**Model.** Voters rank candidates strictly. Distances are pseudometrics on the finite voter and candidate set that respect those rankings. Random-size stable lotteries use a distribution over positive numbers of draws, with index `k` representing `k+1` draws. The approximation program counts arithmetic operations and exponential evaluations in the real-arithmetic model. [Definitions](Definitions.lean) · [Theorem statements](Statements.lean)
 
-The [paper certificate](./Certificate.lean) also exports
-`MetricDistortion.Certified.Results_ExactStarDistortion` for every stable
-lottery of the paper's draw law, `Appendix_MixingCounterexample` for the
-fixed-size mixing example, and `Examples_TwoCandidateGap` for the introductory
-example. The latter two names are also in the `MetricDistortion.Certified`
-namespace.
+| Result | Statement | Lean source |
+| --- | --- | --- |
+| Theorem 1 | A randomized voting rule has distortion at most $213609/100000$ on every nonempty finite profile. The bound holds for every stable lottery for the paper's specified draw law. | [Main theorem and bound for the specified draw law](Certificate.lean) · [Exact witness](StarCertificate.lean) |
+| Theorem 2 | For every fixed positive-integer draw distribution, some finite profile makes every stable lottery for that distribution have distortion strictly greater than $267/125$. | [Lower bound](Certificate.lean) |
+| Proposition 2 | For $n$ voters, $m\ge 2$ candidates, and $0<\varepsilon\le 1$, a fixed program finds a lottery with distortion at most $2.13609+\varepsilon$ in $O(nm^2+n^3m\log(m)/\varepsilon^2)$ operations in the real-arithmetic model. With $\varepsilon=10^-5$ it gives distortion at most $2.1361$ in polynomial time. | [Approximation program and polynomial-time corollary](Certificate.lean) |
+| Introduction example | With two voters who rank two candidates in opposite order, every deterministic rule has distortion $3$ on the profile and the uniform lottery has distortion $2$. | [Two-candidate example](Certificate.lean) |
+| Appendix B | Averaging stable lotteries for one and two draws can fail to produce a stable lottery for the corresponding mixture of draw counts. | [Mixing counterexample](Certificate.lean) |
 
-Shared results appear in the `MetricDistortion.Certified` namespace. The
-[stable-lottery certificate](../../Library/Voting/Stable/Certificate.lean) includes
-`Stability_Existence`, `Comparison_CandidateDraws`, `Geometry_RankStability`,
-`Geometry_Rearrangement`, `Analysis_GeneratingFunction`,
-`Comparison_ChallengerLinearity`, `Comparison_FixedDrawSpecialization`, and
-`Comparison_MaximalLottery`. The [distortion certificate](../../Library/Voting/Distortion/Certificate.lean)
-includes `Geometry_MetricRankCuts`, `Geometry_RankCutCriterion`,
-`Offsets_ReductionToOffsets`, and `Offsets_MetricRealization`. Their contracts
-state the full hypotheses and conclusions.
+## Reusable models and external results formalized
 
-The [paper contracts](./Statements.lean) and
-[definitions](./Definitions.lean) specify the paper's
-witness and computation model. Shared definitions and contracts are organized
-under [Voting](../../Library/Voting/), [Stable](../../Library/Voting/Stable/), and
-[Distortion](../../Library/Voting/Distortion/). Profiles have strict rankings; metrics
-are pseudometrics on the finite voter/candidate union. Draw-law index `k`
-represents `k+1` draws.
+**Random-size stable lotteries.** The existence theorem (Theorem 3) uses minimax. The certificate also covers comparisons with candidate draws, rearrangement, the generating-function identity, linearity in the challenger, and the fixed-draw and maximal-lottery specializations. [Stable-lottery certificate](../../Library/Voting/Stable/Certificate.lean)
 
-## Reusing the upper-bound method
+**Metric distortion.** Shared results cover rank cuts, the distortion criterion, reduction to offsets, and metric realization. Construct a `Voting.Distortion.UpperBoundCertificate` by supplying witness data and proving `Voting.Distortion.ValidCut`. Then `Voting.Distortion.distortion_le_of_certificate` bounds any stable lottery, and `Voting.Distortion.exists_stable_with_distortion_bound` gives such a lottery on every nonempty profile. [Distortion certificate](../../Library/Voting/Distortion/Certificate.lean) · [Shared voting library](../../Library/Voting/README.md)
 
-[StarCertificate.lean](./StarCertificate.lean) exposes
-`MetricDistortion.starLaw`, the paper's specified draw law, and
-`MetricDistortion.starCertificate`, its valid witness.
-`MetricDistortion.starCertificate_bound` states that the certificate's bound is
-exactly `213609 / 100000`; `starCertificate_approximation` gives the additional
-approximate-stability condition with constant `16`.
+**Exact witness.** The paper's witness has nine indexed components. `MetricDistortion.starCertificate_bound` gives the bound $213609/100000$, and `starCertificate_approximation` gives the approximate-stability condition with constant $16$. [Draw law and witness](StarCertificate.lean)
 
-For another draw law, construct a `Voting.Distortion.UpperBoundCertificate` by
-providing witness data and a proof of `Voting.Distortion.ValidCut`. Then
-`Voting.Distortion.distortion_le_of_certificate` bounds any stable lottery;
-`Voting.Distortion.exists_stable_with_distortion_bound` also supplies one on
-each nonempty profile. The criterion's current witness has nine indexed
-components. A new draw law can require additional proofs of witness validity;
-rational witness data alone do not establish the conditions.
-
-## Verification
+## Build and audit
 
 Install [Elan](https://github.com/leanprover/elan). The repository pins the
 Lean toolchain and dependency revisions under [`lean/`](../../lean/). To run
@@ -85,7 +55,7 @@ but does not independently recheck its proofs. For source verification, build
 the paper and shared modules in a fresh checkout without imported project build
 artifacts, and choose separately whether to rebuild the pinned dependencies.
 
-### Optional compiled cache
+## Restore the compiled proofs
 
 Download `shared-cache-lean-4.35.0.tar`, `metric-cache-lean-4.35.0.tar`, and
 `SHA256SUMS` from the [metric-distortion GitHub release](https://github.com/nisarg89/Lean/releases/tag/metric-distortion-932c28c).

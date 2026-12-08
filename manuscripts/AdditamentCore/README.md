@@ -1,21 +1,23 @@
 # Existence of Additament Core for Participatory Budgeting
 
-Link to the manuscript: https://www.cs.toronto.edu/~nisarg/papers/additament-core-pb.pdf
+Lean 4 formalization of
 
-The manuscript reports results developed by OpenAI models under the guidance of Benjamin Cookson, Jakob de Raaij, Nisarg Shah, and Piotr Skowron. 
+- [Existence of Additament Core for Participatory Budgeting](https://www.cs.toronto.edu/~nisarg/papers/additament-core-pb.pdf) with results developed by OpenAI models under the human supervision of Benjamin Cookson, Jakob de Raaij, Nisarg Shah, and Piotr Skowron. [Lean certificate](Certificate.lean)
 
-It concerns participatory budgeting, in which voters have additive utilities over costly projects, and a subset of projects must be selected under a budget constraint. It proposes a notion of additament core, building on similar prior notions, which implies the core in the approval setting. This notion guarantees that when any subset of voters propose a set of projects they can afford, a strict Pareto improvement can be ruled out by adding a single project to the chosen solution. Justified additament core can guarantee that the added project comes from the affordable set proposed by the deviating coalition of voters. Lindahl1 is a further strengthening of justified additament core, which makes the solution an approximate Lindahl equilibrium. Core+ variants protect against fractional deviations. The main result is that a solution in the additament core+ always exists. This strictly generalizes the core existence theorem of [Becker, Greger, and Peters (2026)](https://arxiv.org/abs/2609.11912v2) from approval-based committee selection to cardinal participatory budgeting.
+## Results formalized
 
-Import `AdditamentCore.Certificate` for all six results.  [Certificate](Certificate.lean) · [Theorem statements](Theorems.lean) · [Definitions](../../Library/Voting/ParticipatoryBudgeting/Core.lean)
+**Model.** In participatory budgeting, voters have additive utilities over costly projects, and a subset of projects must be selected under a budget constraint. The paper's additament core builds on earlier notions and implies the core in the approval setting. This notion guarantees that when any subset of voters propose a set of projects they can afford, a strict Pareto improvement can be ruled out by adding a single project to the chosen solution. Justified additament core can guarantee that the added project comes from the affordable set proposed by the deviating coalition of voters. Lindahl1 is a further strengthening of justified additament core, which makes the solution an approximate Lindahl equilibrium. Core+ variants protect against fractional deviations. The main result is that a solution in the additament core+ always exists. This strictly generalizes the core existence theorem of [Becker, Greger, and Peters (2026)](https://arxiv.org/abs/2609.11912v2) from approval-based committee selection to cardinal participatory budgeting. [Definitions](../../Library/Voting/ParticipatoryBudgeting/Core.lean)
 
-| Theorem | Result |
-| --- | --- |
-| 1. Simultaneous Additament Core+ and 6-Lindahl1| For every election, one committee is in the additament core+ and is 6-Lindahl1 at the Droop quota. It is also in the core up to one and the 6-justified additament core, and it satisfies core+ on approval ballots. With unit costs and an integer budget $k$ no greater than the number of candidates, it has exactly $k$ members. [Lean proof](Proofs/Prices/Simultaneous.lean) |
-| 2. 4-Lindahl1 | Every election has a 4-Lindahl1 committee at the Droop quota, which is also in the 4-justified additament core. [Lean proof](Proofs/Prices/Completion.lean) |
-| 3. Impossibility of justified additament core approximation below 2         | For every $1\leq \alpha<2$, a unit-cost election with budget 34 has empty $\alpha$-justified additament core at both quotas, even when objections must propose committees disjoint from the selected one. [Copy reduction](Proofs/Ordinal/CopyReduction.lean) · [Budget-34 witness](../../Library/Voting/Ordinal/Budget34Witness.lean) |
-| 4. Justified additament core approximation below 4 improves undominated set  | If a factor $1\leq \alpha<4$ always suffices for the Hare justified additament core with unit costs, every ordinal election with at least $k>0$ candidates has a $4/k$-undominated set of exactly $k$ candidates. [Lean proof](Proofs/Ordinal/CopyReduction.lean) |
-| 5. The limit of harmonic entropy  | Harmonic entropy has a winner in every election. Each winner is in the core up to one and the $(1+c_0)$-additament core at the Hare quota, for $c_0=3/(\pi^2-6)<0.776$. The factor is tight even with a unique winner, utilities in $\{0,1/n,1\}$, and costs in $\{1,n\}$, where $n$ counts voters. [Guarantees](Proofs/Entropy/Bounds.lean) · [Sharpness](Proofs/Entropy/Sharpness.lean) |
-| 6. A strongly polynomial time algorithm | A fixed rational RAM program returns a committee in the Hare additament core+ and the Droop additament core. For unit costs, the instruction count is polynomial in the numbers of voters and candidates and intermediate scalar and address widths are polynomial in the input length. For integral costs and budget $b$, the instruction and width bounds are polynomial in the input length plus $b$. The input has rational utilities and an integral budget. [Computation contract](Proofs/Computation/Contract.lean) · [Fixed-program proof](Proofs/Computation/FinalSearchRAM.lean) |
+[Theorem statements](Theorems.lean)
+
+| Result | Statement | Lean source |
+| --- | --- | --- |
+| Theorem 1 | For every election, one committee is in the additament core+ and is 6-Lindahl1 at the Droop quota. It is also in the core up to one and the 6-justified additament core, and it satisfies core+ on approval ballots. With unit costs and an integer budget $k$ no greater than the number of candidates, it has exactly $k$ members. | [Lean proof](Proofs/Prices/Simultaneous.lean) |
+| Theorem 2 | Every election has a 4-Lindahl1 committee at the Droop quota, which is also in the 4-justified additament core. | [Lean proof](Proofs/Prices/Completion.lean) |
+| Theorem 3 | For every $1\leq \alpha<2$, a unit-cost election with budget 34 has empty $\alpha$-justified additament core at both quotas, even when objections must propose committees disjoint from the selected one. | [Copy reduction](Proofs/Ordinal/CopyReduction.lean) · [Budget-34 witness](../../Library/Voting/Ordinal/Budget34Witness.lean) |
+| Theorem 4 | If a factor $1\leq \alpha<4$ always suffices for the Hare justified additament core with unit costs, every ordinal election with at least $k>0$ candidates has a $4/k$-undominated set of exactly $k$ candidates. | [Lean proof](Proofs/Ordinal/CopyReduction.lean) |
+| Theorem 5 | Harmonic entropy has a winner in every election. Each winner is in the core up to one and the $(1+c_0)$-additament core at the Hare quota, for $c_0=3/(\pi^2-6)<0.776$. The factor is tight even with a unique winner, utilities in $\{0,1/n,1\}$, and costs in $\{1,n\}$, where $n$ counts voters. | [Guarantees](Proofs/Entropy/Bounds.lean) · [Sharpness](Proofs/Entropy/Sharpness.lean) |
+| Theorem 6 | A fixed rational RAM program returns a committee in the Hare additament core+ and the Droop additament core. For unit costs, the instruction count is polynomial in the numbers of voters and candidates and intermediate scalar and address widths are polynomial in the input length. For integral costs and budget $b$, the instruction and width bounds are polynomial in the input length plus $b$. The input has rational utilities and an integral budget. | [Computation contract](Proofs/Computation/Contract.lean) · [Fixed-program proof](Proofs/Computation/FinalSearchRAM.lean) |
 
 ## Reusable models and external results formalized
 
@@ -35,7 +37,7 @@ With Git, Python 3, and elan installed, run this command from the repository roo
 python3 lean/scripts/verify-paper.py AdditamentCore
 ```
 
-### Restore the compiled certificate
+## Restore the compiled proofs
 
 Check out the source tagged `AdditamentCore` and download `additament-core-cache-lean-4.35.0-darwin-arm64.tar` and `SHA256SUMS` from the same release. The archive was tested on macOS 15.7.4 with Apple silicon and Lean 4.35.0. [AdditamentCore release](https://github.com/nisarg89/Lean/releases/tag/AdditamentCore) · [Dependency pins](../../lean/lake-manifest.json)
 
