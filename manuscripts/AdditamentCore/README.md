@@ -1,8 +1,8 @@
-# Existence of Additament Core for Participatory Budgeting
+# Core with Additaments Exists for Participatory Budgeting
 
 Lean 4 formalization of
 
-- [Existence of Additament Core for Participatory Budgeting](https://www.cs.toronto.edu/~nisarg/papers/additament-core-pb.pdf) with results developed by OpenAI models under the human supervision of Benjamin Cookson, Jakob de Raaij, Nisarg Shah, and Piotr Skowron. [Lean certificate](Certificate.lean)
+- [Core with Additaments Exists for Participatory Budgeting](https://www.cs.toronto.edu/~nisarg/papers/additament-core-pb.pdf) with results developed by OpenAI models under the human supervision of Benjamin Cookson, Jakob de Raaij, Nisarg Shah, and Piotr Skowron. [Lean certificate](Certificate.lean)
 
 ## Results formalized
 

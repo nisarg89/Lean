@@ -2,7 +2,7 @@
 
 Lean 4 formalization of
 
-- [Draw, Then Draw: The Metric Distortion of Random-Size Stable Lotteries](https://arxiv.org/abs/2608.29308v3) by Nisarg Shah, with AI assistance as described in the paper. [Lean certificate](Certificate.lean)
+- [Draw, Then Draw: The Metric Distortion of Random-Size Stable Lotteries](https://www.cs.toronto.edu/~nisarg/papers/metric-distortion.pdf) by Nisarg Shah, with AI assistance as described in the paper. [Lean certificate](Certificate.lean)
 
 ## Results formalized
 
@@ -84,8 +84,6 @@ lake --no-cache --rehash --no-build build Voting +MetricDistortion.StarCertifica
 
 The last command checks whether Lake considers the restored artifacts fresh;
 it does not rebuild them. The verification script above can then run the audits.
-
-## License and credits
 
 See the repository's [license](../../LICENSE) and
 [third-party credits](../../THIRD_PARTY.md).
