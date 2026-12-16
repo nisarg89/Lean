@@ -5,6 +5,26 @@
     {
       "type": "path",
       "scope": "",
+      "name": "PaperLib",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "third_party/santa-paperlib",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "TauCeti",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "third_party/santa-tauceti",
+      "copy": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
       "name": "GameTheoryComplexity",
       "manifestFile": "lake-manifest.json",
       "inherited": false,
@@ -59,7 +79,7 @@
     {
       "type": "path",
       "scope": "",
-      "name": "\u00abfixed-point-theorems\u00bb",
+      "name": "«fixed-point-theorems»",
       "manifestFile": "lake-manifest.json",
       "inherited": false,
       "dir": "third_party/fixed-point-theorems",

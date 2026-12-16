@@ -1,0 +1,20 @@
+name = "PaperLib"
+platformIndependent = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "TauCeti"
+path = "../santa-tauceti"
+
+[[lean_lib]]
+name = "PaperLib"
+globs = ["PaperLib.+"]
+
+[[lean_lib]]
+name = "PaperLibSantaGenus"
+roots = ["Papers.arxiv_1807_01166.GarciaStichtenothGenus"]
+globs = ["Papers.arxiv_1807_01166.GarciaStichtenothGenus"]

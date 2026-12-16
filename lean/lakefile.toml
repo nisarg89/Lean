@@ -90,6 +90,14 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
+[[require]]
+name = "TauCeti"
+path = "third_party/santa-tauceti"
+
+[[require]]
+name = "PaperLib"
+path = "third_party/santa-paperlib"
+
 [[lean_lib]]
 name = "FairDivisionFacade"
 srcDir = "."
@@ -344,3 +352,17 @@ globs = [
 leanOptions = { relaxedAutoImplicit = true, maxSynthPendingDepth = 1 }
 moreLeanArgs = ["-s", "65536"]
 weakLeanArgs = ["-j1", "-DElab.async=false", "-Dlinter.all=false"]
+
+[[lean_lib]]
+name = "SCShared"
+srcDir = "../Library"
+roots = ["FairDivision.SC", "Algorithms.SC"]
+globs = ["FairDivision.SC.+", "Algorithms.SC.+"]
+moreLeanArgs = ["-Ddebug.byAsSorry=false", "-Ddebug.proofAsSorry=false", "-Ddebug.skipKernelTC=false"]
+
+[[lean_lib]]
+name = "SantaClaus"
+srcDir = "../manuscripts"
+roots = ["SantaClaus"]
+globs = ["SantaClaus.+"]
+moreLeanArgs = ["-Ddebug.byAsSorry=false", "-Ddebug.proofAsSorry=false", "-Ddebug.skipKernelTC=false"]

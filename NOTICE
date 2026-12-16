@@ -64,6 +64,14 @@ This release includes the following upstream work:
    identified repository-wide software license. THIRD_PARTY.md gives
    the exact sources, revisions, retained notices and adaptations.
 
+7. Approximating Santa Claus with Additive Valuations
+   The algebraic geometry code construction uses TauCeti and adaptations
+   of Google DeepMind's PaperLib and Garcia–Stichtenoth genus proof.
+   The width-three SAT reduction uses OpenAI's sparsification proofs.
+   The Birkhoff decomposition adapts Mathlib's proof by Bhavik Mehta
+   (Copyright (c) 2024 Bhavik Mehta). These sources use Apache-2.0.
+   THIRD_PARTY.md identifies the revisions, adaptations and licenses.
+
 The build uses Lean and Mathlib and their pinned companion packages.
 They are fetched separately and retain their own licenses and notices.
 Those packages use Apache-2.0 except lean4-cli (Cli), which uses MIT and

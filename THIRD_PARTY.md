@@ -1,6 +1,6 @@
 # Third-party sources and dependencies
 
-This repository contains the Lean certificates accompanying *Balanced Fair Division* and its addendum, *Improving Randomized Metric Distortion to 2.1361*, *Computing Fair and Efficient Allocations of Indivisible Goods*, *Proportional Cake Cutting in Linear Expected Queries*, *Proportional Cake and Burnt Cake Cutting With Linear Cuts and Near-Linear Evaluations*, *Existence of Additament Core for Participatory Budgeting*, and *Balanced EF1 and fPO* and its mixed-manna addendum.
+This repository contains the Lean certificates accompanying *Balanced Fair Division* and its addendum, *Improving Randomized Metric Distortion to 2.1361*, *Computing Fair and Efficient Allocations of Indivisible Goods*, *Proportional Cake Cutting in Linear Expected Queries*, *Proportional Cake and Burnt Cake Cutting With Linear Cuts and Near-Linear Evaluations*, *Existence of Additament Core for Participatory Budgeting*, *Approximating Santa Claus with Additive Valuations*, and *Balanced EF1 and fPO* and its mixed-manna addendum.
 Original project code is distributed under Apache-2.0; see the repository
 `LICENSE` and `lean/LICENSE`. Borrowed sources and external dependencies retain
 their own licenses and notices. No claim of authorship of upstream work is made.
@@ -125,6 +125,14 @@ The fixed-agent threshold search follows CSLib's monadic merge and comparison-co
 **Budget threshold and computational bounds.** The certificate uses the subset-sum correctness and operation-count proofs from Lean4CStheory, revision `7f0a215d60c83906e15cbc753f7dc7e7a5d3f935`, and CSLib's sorting and cost libraries at the revision recorded above. Its verified implementation also uses OpenAI's rational RAM, the rational-height bounds used by the EF1FPO certificate, and the Lax rational-size proofs. [Upstream subset-sum proof](https://github.com/Lean4CStheory/Lean4CStheory-Library/blob/7f0a215d60c83906e15cbc753f7dc7e7a5d3f935/Lean4CStheory/Algorithms/DynamicProgramming/SubsetSum.lean) · [CSLib](https://github.com/leanprover/cslib/tree/94ea80f41a5678fce997a004f0d8d12dbe47cc4b)
 
 The vendored source directories record the upstream paths and changes for the release toolchain. [Fixed-point proofs](lean/third_party/fixed-point-theorems/SOURCE-PROVENANCE.md) · [Condorcet proofs and data](lean/third_party/hexagon-condorcet-dimension-4/SOURCE-PROVENANCE.md) · [Lean4CStheory](lean/third_party/lean4cstheory/SOURCE-PROVENANCE.md) · [CSLib](lean/third_party/cslib-additament/SOURCE-PROVENANCE.md)
+
+## Approximating Santa Claus with Additive Valuations
+
+**Algebraic geometry codes.** The construction uses 230 unchanged modules from [TauCeti v4.35.0](lean/third_party/santa-tauceti/SOURCE-PROVENANCE.md). The local package configuration selects that import closure and the repository’s Mathlib revision. Five modules from Google DeepMind’s PaperLib and the Garcia–Stichtenoth genus proof from its 2018 paper collection were adapted to the pinned Lean and TauCeti interfaces. The [compatibility module](lean/third_party/santa-paperlib/PaperLib/FieldTheory/FunctionField/TauCetiCompat.lean) adapts selected lemmas from a [later TauCeti revision](https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0). [PaperLib and genus proof revisions](lean/third_party/santa-paperlib/SOURCE-PROVENANCE.md) · [TauCeti license](lean/third_party/santa-tauceti/LICENSE) · [PaperLib license](lean/third_party/santa-paperlib/LICENSE)
+
+**SAT sparsification.** The width-three SAT reduction uses 118 additional modules from [OpenAI’s Lean proofs](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean). The [source manifest](lean/third_party/openai-math/UPSTREAM-CLOSURE.json) records the revision and checksums separately from the earlier import. [OpenAI license](lean/third_party/openai-math/LICENSE)
+
+**Birkhoff decomposition.** The [counted decomposition](Library/FairDivision/LinearAlgebra/CountedBirkhoff.lean) and [permutation loop](manuscripts/SantaClaus/Appendix/PermutationLoop.lean) adapt the support-decreasing argument from Bhavik Mehta’s [Mathlib proof](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Convex/Birkhoff.lean) to record a decomposition trace and bound the number of steps. Copyright (c) 2024 Bhavik Mehta. All sources in this section use Apache-2.0.
 
 ## Lean and Mathlib
 

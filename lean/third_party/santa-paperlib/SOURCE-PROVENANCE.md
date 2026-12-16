@@ -1,0 +1,3 @@
+# PaperLib source provenance
+
+The retained function field and coding files are adapted from [PaperLib](https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86). The paper-local genus file comes from [the 2018 formalization](https://github.com/google-deepmind/formal-papers-2018/blob/50bbdd6a664477fda99ab454706c2f2d338da42b/arxiv/1807.01166/Papers/arxiv_1807_01166/GarciaStichtenothGenus.lean). The adaptations bridge Lean and TauCeti APIs to the workbench pins, using the retained TauCeti 4.35.0 source. The source headers preserve Apache-2.0 notices and original paper attributions.
