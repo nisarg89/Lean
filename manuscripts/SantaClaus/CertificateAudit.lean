@@ -29,3 +29,4 @@ import SantaClaus.Certificate
 #print axioms SantaClaus.satTable
 #print axioms SantaClaus.listConsequences
 #print axioms SantaClaus.gridConstant
+#print axioms SantaClaus.submodularApproximation

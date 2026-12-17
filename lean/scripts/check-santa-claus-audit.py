@@ -13,7 +13,7 @@ def main():
     parser.add_argument("--expected", type=Path, required=True)
     args = parser.parse_args()
     try:
-        check(args.log, args.expected, expected_count=27)
+        check(args.log, args.expected, expected_count=28)
     except (OSError, ValueError) as error:
         print(f"Santa Claus audit failed: {error}", file=sys.stderr)
         return 1

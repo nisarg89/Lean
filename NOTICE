@@ -64,7 +64,7 @@ This release includes the following upstream work:
    identified repository-wide software license. THIRD_PARTY.md gives
    the exact sources, revisions, retained notices and adaptations.
 
-7. Approximating Santa Claus with Additive Valuations
+7. It Ain't Easy Being Santa Claus
    The algebraic geometry code construction uses TauCeti and adaptations
    of Google DeepMind's PaperLib and Garcia–Stichtenoth genus proof.
    The width-three SAT reduction uses OpenAI's sparsification proofs.

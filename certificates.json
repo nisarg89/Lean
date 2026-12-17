@@ -169,7 +169,7 @@
       ]
     },
     "SantaClaus": {
-      "title": "Approximating Santa Claus with Additive Valuations",
+      "title": "It Ain't Easy Being Santa Claus",
       "reader": "manuscripts/SantaClaus/README.md",
       "status": "build-and-axiom-audit-passed",
       "regression_required": true,

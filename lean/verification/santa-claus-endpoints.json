@@ -25,5 +25,6 @@
   "SantaClaus.quantitativeHardness",
   "SantaClaus.satTable",
   "SantaClaus.listConsequences",
-  "SantaClaus.gridConstant"
+  "SantaClaus.gridConstant",
+  "SantaClaus.submodularApproximation"
 ]

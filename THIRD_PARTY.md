@@ -1,6 +1,6 @@
 # Third-party sources and dependencies
 
-This repository contains the Lean certificates accompanying *Balanced Fair Division* and its addendum, *Improving Randomized Metric Distortion to 2.1361*, *Computing Fair and Efficient Allocations of Indivisible Goods*, *Proportional Cake Cutting in Linear Expected Queries*, *Proportional Cake and Burnt Cake Cutting With Linear Cuts and Near-Linear Evaluations*, *Existence of Additament Core for Participatory Budgeting*, *Approximating Santa Claus with Additive Valuations*, and *Balanced EF1 and fPO* and its mixed-manna addendum.
+This repository contains the Lean certificates accompanying *Balanced Fair Division* and its addendum, *Improving Randomized Metric Distortion to 2.1361*, *Computing Fair and Efficient Allocations of Indivisible Goods*, *Proportional Cake Cutting in Linear Expected Queries*, *Proportional Cake and Burnt Cake Cutting With Linear Cuts and Near-Linear Evaluations*, *Existence of Additament Core for Participatory Budgeting*, *It Ain't Easy Being Santa Claus*, and *Balanced EF1 and fPO* and its mixed-manna addendum.
 Original project code is distributed under Apache-2.0; see the repository
 `LICENSE` and `lean/LICENSE`. Borrowed sources and external dependencies retain
 their own licenses and notices. No claim of authorship of upstream work is made.
@@ -126,7 +126,7 @@ The fixed-agent threshold search follows CSLib's monadic merge and comparison-co
 
 The vendored source directories record the upstream paths and changes for the release toolchain. [Fixed-point proofs](lean/third_party/fixed-point-theorems/SOURCE-PROVENANCE.md) · [Condorcet proofs and data](lean/third_party/hexagon-condorcet-dimension-4/SOURCE-PROVENANCE.md) · [Lean4CStheory](lean/third_party/lean4cstheory/SOURCE-PROVENANCE.md) · [CSLib](lean/third_party/cslib-additament/SOURCE-PROVENANCE.md)
 
-## Approximating Santa Claus with Additive Valuations
+## It Ain't Easy Being Santa Claus
 
 **Algebraic geometry codes.** The construction uses 230 unchanged modules from [TauCeti v4.35.0](lean/third_party/santa-tauceti/SOURCE-PROVENANCE.md). The local package configuration selects that import closure and the repository’s Mathlib revision. Five modules from Google DeepMind’s PaperLib and the Garcia–Stichtenoth genus proof from its 2018 paper collection were adapted to the pinned Lean and TauCeti interfaces. The [compatibility module](lean/third_party/santa-paperlib/PaperLib/FieldTheory/FunctionField/TauCetiCompat.lean) adapts selected lemmas from a [later TauCeti revision](https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0). [PaperLib and genus proof revisions](lean/third_party/santa-paperlib/SOURCE-PROVENANCE.md) · [TauCeti license](lean/third_party/santa-tauceti/LICENSE) · [PaperLib license](lean/third_party/santa-paperlib/LICENSE)
 
